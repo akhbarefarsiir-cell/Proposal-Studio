@@ -1082,7 +1082,7 @@ const DEMO_STRUCTURED={
 };
 function loadDemoData(template='technical',force=false){
  if(!force&&filledCount()>0&&!confirm('اطلاعات فعلی با داده‌های نمونه جایگزین می‌شود. در صورت نیاز ابتدا خروجی JSON بگیرید. ادامه می‌دهید؟'))return;
- state.specialValues={};
+ $('#specialFields').innerHTML='';state.specialValues={};
  Object.entries(DEMO_DATA).forEach(([key,value])=>set(key,value));
  const titleByType={
   technical:'Technical & Commercial Proposal / پیشنهاد فنی و مالی',
