@@ -31,9 +31,10 @@ try {
 
   // Editing a field must update diagnosis and progress immediately.
   const before = startup.filled;
-  await page.locator('textarea[data-k="idea"]').fill("تغییر آزمایشی برای بررسی تحلیل زنده");
+  await page.locator('textarea[data-k="problem"]').fill("");
   const after = await page.locator("#filled").textContent();
-  assert.notEqual(after, before, "editing a field should refresh the live completion count");
+  assert.notEqual(after, before, "clearing a completed field should refresh the live completion count");
+  assert.match(await page.locator("#liveAnalysis").textContent(), /مسئله، نیاز یا فرصت/, "live diagnosis should identify the newly missing problem field");
 
   // All four workflow stages must be navigable in both directions.
   for (let step = 0; step < 4; step++) {
