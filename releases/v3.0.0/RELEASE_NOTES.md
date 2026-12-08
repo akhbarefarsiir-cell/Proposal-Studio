@@ -22,7 +22,7 @@
 
 ### Demonstration workspace
 - The HTML opens with a fictional sample project and sample values across the main form, active specialist paths, and all structured registers.
-- The sample ribbon warns that names, amounts, dates, roles, and targets are illustrative only.
+- The sample ribbon warns that names, amounts, dates, roles, and targets are illustrative only. Sample values cover all 66 main form fields and all 62 conditional specialist fields; only context-relevant tracks are shown at a time.
 - Quality checklist items remain unchecked; sample data does not count as verification.
 
 ## Important limitations
