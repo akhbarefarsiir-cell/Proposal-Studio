@@ -283,7 +283,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
   <button class="stepbtn" data-step="1" onclick="go(1)">۲. طرح و امکان‌سنجی<small>Plan · Scope · Feasibility</small></button>
   <button class="stepbtn" data-step="2" onclick="go(2)">۳. پروپوزال و اقناع<small>Proposal · Value · Ask</small></button>
   <button class="stepbtn" data-step="3" onclick="go(3)">۴. برنامه اجرایی<small>Implementation · Control</small></button>
- </div><div class="progress"><span id="progress"></span></div>
+ </div><div class="progress" role="progressbar" aria-label="پیشرفت تکمیل فرم" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progress"></span></div>
 </div></nav>
 
 <div class="library-overlay" id="libraryPanel" role="dialog" aria-modal="true" aria-labelledby="libraryTitle">
@@ -480,7 +480,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 <div class="footer">نسخه مستقل آفلاین · داده‌ها به اینترنت ارسال نمی‌شوند · کتابخانه و نسخه‌ها فقط در همین مرورگر ذخیره می‌شوند · برای انتقال بین دستگاه‌ها از فایل JSON استفاده کنید</div>
 </main>
 <aside class="side">
- <div class="sidecard"><h3>تحلیل زنده پروژه</h3><div class="metric"><span>پیشرفت تکمیل</span><strong id="percent">۰٪</strong></div><div class="bar"><span id="sideProgress"></span></div><div class="metric"><span>فیلدهای تکمیل‌شده</span><strong id="filled">۰</strong></div><div class="metric"><span>موارد نیازمند توجه</span><strong id="issues">۰</strong></div><div class="metric"><span>نوع سند محتمل</span><strong id="docType">در انتظار داده</strong></div><div id="liveAnalysis" class="livebox">با وارد کردن ایده، سامانه نوع سند و اطلاعات ناقص را تحلیل می‌کند.</div></div>
+ <div class="sidecard"><h3>تحلیل زنده پروژه</h3><div class="metric"><span>پیشرفت تکمیل</span><strong id="percent">۰٪</strong></div><div class="bar" role="progressbar" aria-label="پیشرفت تکمیل پروژه" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="sideProgress"></span></div><div class="metric"><span>فیلدهای تکمیل‌شده</span><strong id="filled">۰</strong></div><div class="metric"><span>موارد نیازمند توجه</span><strong id="issues">۰</strong></div><div class="metric"><span>نوع سند محتمل</span><strong id="docType">در انتظار داده</strong></div><div id="liveAnalysis" class="livebox">با وارد کردن ایده، سامانه نوع سند و اطلاعات ناقص را تحلیل می‌کند.</div></div>
  <div class="sidecard"><h3>پیشنهاد سامانه</h3><div id="recommendations" class="livebox">پس از ثبت هدف، حوزه و مخاطب، پیشنهادها نمایش داده می‌شوند.</div></div>
  <div class="sidecard"><h3>چک‌لیست سریع</h3><div id="quickList" class="livebox"></div></div>
 </aside>
@@ -555,8 +555,11 @@ function ensureSpecial(){
 }
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function getAll(){let o={};$$('[data-k]').forEach(e=>o[e.dataset.k]=e.value);o.goals=group('goal');o.quality=checks();o.specialAnswers={...state.specialValues};$$('#specialFields [data-k]').forEach(e=>o.specialAnswers[e.dataset.k]=e.value);return o}
-function filledCount(){let vals=$('[data-k]').filter(e=>e.dataset.k!=='structuredData').map(e=>e.value.trim()).filter(Boolean);return vals.length+Object.values(structured).reduce((n,rows)=>n+rows.length,0)}
-function allFieldCount(){return $('[data-k]').filter(e=>e.dataset.k!=='structuredData').length}
+function structuredRowHasValue(row){return row&&typeof row==='object'&&Object.values(row).some(v=>v!==null&&v!==undefined&&String(v).trim()!=='')}
+function structuredRowCount(){return Object.values(structured).reduce((n,rows)=>n+rows.length,0)}
+function filledStructuredRowCount(){return Object.values(structured).reduce((n,rows)=>n+rows.filter(structuredRowHasValue).length,0)}
+function filledCount(){const fields=$('[data-k]').filter(e=>e.dataset.k!=='structuredData');return fields.filter(e=>e.value.trim()!=='').length+filledStructuredRowCount()}
+function allFieldCount(){return $('[data-k]').filter(e=>e.dataset.k!=='structuredData').length+structuredRowCount()}
 function diagnose(){
  const types=activeTypes(),d=types.map(t=>special[t].label).join(' + '),goals=group('goal'),issues=[],contradictions=[];
  const financialRelevant=types.some(t=>['business','investment','grant','project','tender','feasibility'].includes(t))||/بودجه|سرمایه|هزینه|پرداخت|تأمین مالی/.test(get('ask'));
@@ -586,8 +589,8 @@ function diagnose(){
  return {types,d,issues,contradictions,financialRelevant,executionRelevant};
 }
 function renderLive(){
- let a=filledCount(),n=allFieldCount(),pct=n?Math.round(a/n*100):0,d=diagnose(),all=d.issues.length+d.contradictions.length;
- $('#percent').textContent=pct+'٪';$('#filled').textContent=a+' از '+n;$('#issues').textContent=all;$('#docType').textContent=(get('selfDoc')?get('selfDoc')+' — ':'')+(d.d||'در انتظار داده');$('#progress').style.width=pct+'%';$('#sideProgress').style.width=pct+'%';
+ let a=filledCount(),n=allFieldCount(),pct=n?Math.max(0,Math.min(100,Math.round(a/n*100))):0,d=diagnose(),all=d.issues.length+d.contradictions.length;
+ $('#percent').textContent=pct.toLocaleString('fa-IR')+'٪';$('#filled').textContent=a.toLocaleString('fa-IR')+' از '+n.toLocaleString('fa-IR');$('#issues').textContent=all.toLocaleString('fa-IR');$('#docType').textContent=(get('selfDoc')?get('selfDoc')+' — ':'')+(d.d||'در انتظار داده');$('#progress').style.width=pct+'%';$('#sideProgress').style.width=pct+'%';$('.progress').setAttribute('aria-valuenow',String(pct));$('.bar').setAttribute('aria-valuenow',String(pct));
  $('#liveAnalysis').innerHTML=`<div class="statusrow"><span class="pill ${all?'warn':'good'}">${all?'نیازمند تکمیل':'وضعیت اولیه مناسب'}</span><span class="pill">${d.types.length} مسیر تخصصی</span></div><b>موارد ناقص:</b><ul>${d.issues.slice(0,6).map(x=>'<li>'+esc(x)+'</li>').join('')||'<li>خلأ اصلی شناسایی نشد.</li>'}</ul>${d.contradictions.length?'<b>تناقض‌های احتمالی:</b><ul>'+d.contradictions.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':''}`;
  let rec=d.types.map(t=>`<div class="reco"><strong>${special[t].label}</strong><small>${t==='research'?'سؤالات، شکاف دانش، روش تحقیق، جامعه و نمونه، تحلیل و اخلاق پژوهش':t==='business'?'مشتری، بازار، رقبا، مدل درآمدی و اقتصاد واحد':t==='investment'?'ساختار سرمایه، جریان نقدی، بازده و سناریوهای ریسک':t==='technical'?'معماری، نیازمندی‌ها، امنیت، یکپارچگی و آزمون':t==='grant'?'شرایط احراز، گروه هدف، اثرگذاری و آورده متقاضی':t==='partnership'?'نقش طرفین، منافع مشترک، حکمرانی و مالکیت فکری':'مراحل، تحویل‌دادنی‌ها، مسئولیت و کنترل تغییرات'}</small></div>`).join('');
  $('#recommendations').innerHTML=rec||'هنوز داده کافی برای پیشنهاد وجود ندارد.';
