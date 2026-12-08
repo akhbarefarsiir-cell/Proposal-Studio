@@ -466,11 +466,17 @@ function getEmbeddedFontCSS(){
  Array.from(document.styleSheets).forEach(sheet=>{
   try{
    Array.from(sheet.cssRules||[]).forEach(rule=>{
-    if(rule.type===5&&/@font-face/i.test(rule.cssText)&&/font-family\\s*:\\s*["']?Darvish/i.test(rule.cssText))faces.push(rule.cssText);
+    const family=rule.style?.getPropertyValue('font-family')?.replace(/["']/g,'').trim().toLowerCase();
+    if(rule.type===5&&family==='darvish')faces.push(rule);
    });
   }catch(e){/* Ignore stylesheets that the browser does not allow to inspect. */}
  });
- return faces.sort((a,b)=>Number((a.match(/font-weight:\\s*(\\d+)/i)||[])[1]||400)-Number((b.match(/font-weight:\\s*(\\d+)/i)||[])[1]||400)).join("\\n");
+ faces.sort((a,b)=>{
+  const aw=parseInt(a.style.getPropertyValue('font-weight')||'400',10);
+  const bw=parseInt(b.style.getPropertyValue('font-weight')||'400',10);
+  return aw-bw;
+ });
+ return faces.map(rule=>rule.cssText).join('\n');
 }
 function generatePrompt(){
  let d=diagnose(),o=getAll(),lines=[];
