@@ -477,7 +477,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
  <button class="btn secondary" onclick="prev()">مرحله قبل</button>
  <div class="right"><button class="btn" id="nextBtn" onclick="next()">مرحله بعد</button></div>
 </div>
-<div class="footer">نسخه مستقل آفلاین · داده‌ها به اینترنت ارسال نمی‌شوند · ذخیره و بازیابی اطلاعات فقط با اقدام مستقیم شما از طریق فایل JSON انجام می‌شود</div>
+<div class="footer">نسخه مستقل آفلاین · داده‌ها به اینترنت ارسال نمی‌شوند · کتابخانه و نسخه‌ها فقط در همین مرورگر ذخیره می‌شوند · برای انتقال بین دستگاه‌ها از فایل JSON استفاده کنید</div>
 </main>
 <aside class="side">
  <div class="sidecard"><h3>تحلیل زنده پروژه</h3><div class="metric"><span>پیشرفت تکمیل</span><strong id="percent">۰٪</strong></div><div class="bar"><span id="sideProgress"></span></div><div class="metric"><span>فیلدهای تکمیل‌شده</span><strong id="filled">۰</strong></div><div class="metric"><span>موارد نیازمند توجه</span><strong id="issues">۰</strong></div><div class="metric"><span>نوع سند محتمل</span><strong id="docType">در انتظار داده</strong></div><div id="liveAnalysis" class="livebox">با وارد کردن ایده، سامانه نوع سند و اطلاعات ناقص را تحلیل می‌کند.</div></div>
@@ -555,8 +555,8 @@ function ensureSpecial(){
 }
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function getAll(){let o={};$$('[data-k]').forEach(e=>o[e.dataset.k]=e.value);o.goals=group('goal');o.quality=checks();o.specialAnswers={...state.specialValues};$$('#specialFields [data-k]').forEach(e=>o.specialAnswers[e.dataset.k]=e.value);return o}
-function filledCount(){let vals=$$('[data-k]').map(e=>e.value.trim()).filter(Boolean);return vals.length}
-function allFieldCount(){return $$('[data-k]').length}
+function filledCount(){let vals=$('[data-k]').filter(e=>e.dataset.k!=='structuredData').map(e=>e.value.trim()).filter(Boolean);return vals.length+Object.values(structured).reduce((n,rows)=>n+rows.length,0)}
+function allFieldCount(){return $('[data-k]').filter(e=>e.dataset.k!=='structuredData').length}
 function diagnose(){
  const types=activeTypes(),d=types.map(t=>special[t].label).join(' + '),goals=group('goal'),issues=[],contradictions=[];
  const financialRelevant=types.some(t=>['business','investment','grant','project','tender','feasibility'].includes(t))||/بودجه|سرمایه|هزینه|پرداخت|تأمین مالی/.test(get('ask'));
@@ -1000,7 +1000,7 @@ const DEMO_DATA={
  outcomes:'پیامد مورد انتظار: افزایش قابلیت پیگیری درخواست و بهبود انضباط رسیدگی؛ مقدار هدف در KPIها نمونه است و باید پس از تعیین خط مبنا تصویب شود.',
  impact:'اثر بلندمدت احتمالی: ارتقای کیفیت خدمات داخلی و پاسخگویی سازمانی؛ تحقق آن به توسعه، پذیرش کاربران و استمرار مدیریت فرایند وابسته است.',
  kpis:'شاخص‌های نمونه، خط مبنا و هدف در جدول KPI آمده‌اند؛ اعداد فرضی‌اند و باید با داده واقعی جایگزین شوند.',
- budget:'برآورد نمایشی: جمع ردیف‌های جدول بودجه؛ واحد پول و مقادیر فرضی‌اند و برآورد رسمی محسوب نمی‌شوند.',
+ budget:'۲۳۴٬۰۰۰٬۰۰۰ تومان (جمع نمونه فرضی ردیف‌های جدول بودجه؛ نه قیمت یا برآورد رسمی)',
  fundingModel:'سناریوی نمونه: تأمین هزینه پایلوت از بودجه تحول دیجیتال سازمان؛ مدل واقعی نیازمند تأیید مالی است.',
  budgetDetails:'جزئیات ردیف‌ها، مقدار، نرخ، زمان پرداخت و مبنای محاسبه در جدول بودجه ثبت شده است. مالیات و ذخیره احتیاطی باید پس از تعیین دامنه و مقررات بررسی شوند.',
  commitments:'تعهد مجری در نمونه: تحویل اقلام مصوب و گزارش پیشرفت؛ تعهد مخاطب: معرفی مالک فرایند، ارائه دسترسی‌های مجاز و مشارکت در آزمون. متن قراردادی نیازمند بازبینی حقوقی است.',
