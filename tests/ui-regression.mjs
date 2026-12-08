@@ -42,7 +42,7 @@ try {
   await page.locator('.stepbtn[data-step="0"]').click();
 
   // Specialist fields must appear after changing the selected document type.
-  await page.locator('select[data-k="selfDoc"]').selectOption({ label: /Feasibility Study/ });
+  await page.locator('select[data-k="selfDoc"]').selectOption({ label: "Feasibility Study / مطالعه امکان‌سنجی" });
   await page.locator(".stepbtn[data-step='1']").click();
   assert.ok(await page.locator('#specialFields textarea[data-k="feasibilityMarket"]').count(), "feasibility specialist fields should be rendered");
 
