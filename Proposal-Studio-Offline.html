@@ -74,6 +74,8 @@ body{
  opacity:1;
 }
 .top-actions{position:relative;z-index:1}
+.data-transfer-help{position:relative;z-index:1;display:block;margin:10px 0 0!important;max-width:920px!important;padding:8px 12px;border-right:3px solid var(--theme-accent);background:rgba(254,235,212,.12);color:var(--theme-cream)!important;border-radius:0 10px 0 10px;font-size:12px;line-height:1.9}
+#exportJsonBtn,#importJsonBtn{font-weight:800;letter-spacing:0}
 .btn{
  background:var(--theme-primary);
  color:var(--theme-cream);
@@ -212,11 +214,12 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
  <p>سامانه تک‌صفحه‌ای تشخیص نوع سند، تکمیل چهار مرحله، تحلیل زنده اطلاعات، شناسایی خلأها و تناقض‌ها و تولید پرامپت جامع برای ساخت پروپوزال نهایی.</p>
  <div class="top-actions">
   <button class="btn secondary" onclick="downloadApp()">دانلود نسخه مستقل HTML آفلاین</button>
-  <button class="btn ghost" onclick="exportData()">خروجی اطلاعات پروژه (JSON)</button>
-  <button class="btn ghost" onclick="document.getElementById('importFile').click()">بازیابی اطلاعات</button>
+  <button class="btn ghost" id="exportJsonBtn" onclick="exportData()" title="دانلود نسخه پشتیبان از تمام اطلاعات و پاسخ‌های فرم">⬇ دانلود فایل پشتیبان JSON</button>
+  <button class="btn ghost" id="importJsonBtn" onclick="document.getElementById('importFile').click()" title="بازیابی اطلاعات فرم از یک فایل پشتیبان JSON">⬆ ورود اطلاعات از فایل JSON</button>
   <input id="importFile" type="file" accept=".json,application/json" class="hidden" onchange="importData(event)">
   <button class="btn ghost" onclick="window.print()">چاپ چک‌لیست</button>
  </div>
+ <p class="data-transfer-help">برای ادامه کار در دستگاه یا مرورگر دیگر، ابتدا «دانلود فایل پشتیبان JSON» را بزنید. در فرم دیگر، فایل را با «ورود اطلاعات از فایل JSON» انتخاب کنید؛ پاسخ‌ها و مسیرهای تخصصی شما بازیابی می‌شوند.</p>
 </header>
 <nav class="sticky"><div class="stickyin">
  <div class="steps">
@@ -495,16 +498,48 @@ function saveLocal(){
  try{const data={schema_version:2,saved_at:new Date().toISOString(),project:getAll()};localStorage.setItem('proposalStudioData',JSON.stringify(data));alert('اطلاعات در حافظه همین مرورگر ذخیره شد. برای پشتیبان مستقل، خروجی JSON هم بگیرید.');}
  catch(e){alert('ذخیره در مرورگر ممکن نشد (احتمالاً محدودیت فضای ذخیره‌سازی یا تنظیمات حریم خصوصی). از خروجی JSON استفاده کنید.');}
 }
+function normalizeProjectData(data){
+ if(!data||typeof data!=='object'||Array.isArray(data))throw new Error('ساختار فایل JSON معتبر نیست.');
+ let obj=data;
+ if(data.schema!==undefined){
+  if(data.schema!=='proposal-studio-project')throw new Error('این فایل، فایل پشتیبان Proposal Studio نیست.');
+  const version=Number(data.schema_version||0);
+  if(![2,3].includes(version))throw new Error('نسخه فایل پشتیبان پشتیبانی نمی‌شود.');
+  obj=data.project;
+ }else if(data.project&&typeof data.project==='object'&&!Array.isArray(data.project)){
+  obj=data.project;
+ }
+ if(!obj||typeof obj!=='object'||Array.isArray(obj))throw new Error('بخش اطلاعات پروژه در فایل وجود ندارد.');
+ const allowed=new Set([
+  ...$('[data-k]').map(e=>e.dataset.k),
+  ...Object.values(special).flatMap(group=>group.fields.map(field=>field[0]))
+ ]);
+ const hasKnown=Object.keys(obj).some(k=>allowed.has(k))||['goals','quality','specialAnswers'].some(k=>Object.prototype.hasOwnProperty.call(obj,k));
+ if(!hasKnown)throw new Error('هیچ فیلد شناخته‌شده‌ای از فرم در این فایل پیدا نشد.');
+ if(obj.goals!==undefined&&(!Array.isArray(obj.goals)||!obj.goals.every(v=>typeof v==='string')))throw new Error('ساختار فهرست هدف‌ها معتبر نیست.');
+ if(obj.quality!==undefined&&(!Array.isArray(obj.quality)||!obj.quality.every(v=>typeof v==='string')))throw new Error('ساختار چک‌لیست معتبر نیست.');
+ if(obj.specialAnswers!==undefined){
+  if(!obj.specialAnswers||typeof obj.specialAnswers!=='object'||Array.isArray(obj.specialAnswers))throw new Error('ساختار پاسخ‌های تخصصی معتبر نیست.');
+  for(const [k,v] of Object.entries(obj.specialAnswers)){
+   if(!/^[a-zA-Z][a-zA-Z0-9_-]{0,79}$/.test(k)||typeof v!=='string')throw new Error('یکی از پاسخ‌های تخصصی فایل ساختار نامعتبر دارد.');
+  }
+ }
+ for(const [k,v] of Object.entries(obj)){
+  if(allowed.has(k)&&typeof v!=='string')throw new Error('مقدار یکی از فیلدهای فرم از نوع معتبر نیست: '+k);
+ }
+ return obj;
+}
 function applyProjectData(data){
- if(!data||typeof data!=='object'||Array.isArray(data))throw new Error('ساختار داده معتبر نیست.');
- const obj=data.project&&typeof data.project==='object'?data.project:data;
- // Prevent previous form values from overwriting imported specialized answers.
+ const obj=normalizeProjectData(data);
+ // Clear the current form only after the imported file has passed validation.
+ $('[data-k]').forEach(e=>{e.value='';});
+ $('[data-group="goal"],[data-q]').forEach(e=>{e.checked=false;});
  $('#specialFields').innerHTML='';state.specialValues={};
- if(obj.specialAnswers&&typeof obj.specialAnswers==='object'){Object.entries(obj.specialAnswers).forEach(([k,v])=>{if(typeof v==='string')state.specialValues[k]=v;});}
+ if(obj.specialAnswers){Object.entries(obj.specialAnswers).forEach(([k,v])=>{state.specialValues[k]=v;});}
  Object.entries(obj).forEach(([k,v])=>{
-   if(k==='goals'&&Array.isArray(v))$$('[data-group="goal"]').forEach(x=>x.checked=v.includes(x.value));
-   else if(k==='quality'&&Array.isArray(v))$$('[data-q]').forEach(x=>x.checked=v.includes(x.dataset.q));
-   else if(k!=='specialAnswers'&&k!=='schema_version'&&k!=='saved_at'&&typeof v==='string')set(k,v);
+  if(k==='goals'&&Array.isArray(v))$('[data-group="goal"]').forEach(x=>x.checked=v.includes(x.value));
+  else if(k==='quality'&&Array.isArray(v))$('[data-q]').forEach(x=>x.checked=v.includes(x.dataset.q));
+  else if(k!=='specialAnswers'&&k!=='schema_version'&&k!=='saved_at'&&typeof v==='string')set(k,v);
  });
  ensureSpecial();update();
 }
@@ -513,14 +548,33 @@ function loadLocal(){
  catch(e){console.warn('Saved project could not be restored:',e);}
 }
 function exportData(){
- const payload={schema:'proposal-studio-project',schema_version:2,exported_at:new Date().toISOString(),project:getAll()};
- downloadBlob(JSON.stringify(payload,null,2),'proposal-studio-project.json','application/json;charset=utf-8');
+ try{
+  const project=getAll();
+  const payload={schema:'proposal-studio-project',schema_version:3,app:'Proposal Studio',exported_at:new Date().toISOString(),project_title:project.title||'',project};
+  const base=(project.title||'proposal-studio-project').replace(/[\\/:*?"<>|]+/g,'-').replace(/\s+/g,'-').slice(0,60)||'proposal-studio-project';
+  downloadBlob(JSON.stringify(payload,null,2),base+'-backup.json','application/json;charset=utf-8');
+  alert('فایل پشتیبان JSON دانلود شد. آن را در محل امن نگهداری کنید و برای بازیابی در فرم دیگر استفاده کنید.');
+ }catch(e){alert('ساخت فایل پشتیبان ممکن نشد: '+e.message);}
 }
 function importData(ev){
  const file=ev.target.files?.[0];if(!file)return;
  if(file.size>5*1024*1024){alert('حجم فایل بیش از ۵ مگابایت است.');ev.target.value='';return;}
- const reader=new FileReader();reader.onload=()=>{try{const parsed=JSON.parse(reader.result);applyProjectData(parsed);alert('اطلاعات بازیابی شد. پیش از ادامه، داده‌های بازیابی‌شده را مرور کنید.');}catch(e){alert('فایل JSON معتبر یا سازگار نیست: '+e.message);}finally{ev.target.value='';}};
- reader.onerror=()=>{alert('خواندن فایل ممکن نشد.');ev.target.value='';};reader.readAsText(file);
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   const parsed=JSON.parse(reader.result);
+   const project=normalizeProjectData(parsed);
+   const hasCurrent=filledCount()>0||Object.values(state.specialValues).some(v=>String(v||'').trim())||group('goal').length>0||checks().length>0;
+   if(hasCurrent&&!confirm('اطلاعات فایل JSON جایگزین اطلاعات فعلی این فرم می‌شود. برای جلوگیری از حذف اطلاعات فعلی، ابتدا از آن خروجی JSON بگیرید. آیا از جایگزینی مطمئن هستید؟'))return;
+   applyProjectData(project);
+   try{localStorage.setItem('proposalStudioData',JSON.stringify({schema_version:3,saved_at:new Date().toISOString(),project:getAll()}));}catch(storageError){console.warn('Imported data could not be cached locally:',storageError);}
+   const count=Object.keys(project).filter(k=>typeof project[k]==='string'&&project[k].trim()).length+Object.values(project.specialAnswers||{}).filter(v=>String(v).trim()).length;
+   alert('اطلاعات با موفقیت بازیابی شد. '+count+' مورد دارای محتوا به فرم منتقل شد. می‌توانید مراحل را مرور و ادامه دهید.');
+  }catch(e){alert('فایل JSON معتبر یا سازگار نیست: '+e.message);}
+  finally{ev.target.value='';}
+ };
+ reader.onerror=()=>{alert('خواندن فایل ممکن نشد.');ev.target.value='';};
+ reader.readAsText(file);
 }
 
 document.addEventListener('input',e=>{if(e.target.matches('[data-k]'))update()});document.addEventListener('change',e=>{if(e.target.matches('[data-k],[data-group],[data-q]')){if(e.target.matches('[data-k]')&&state.step===0)ensureSpecial();update()}});
