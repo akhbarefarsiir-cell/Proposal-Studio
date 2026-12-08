@@ -511,7 +511,7 @@ function normalizeProjectData(data){
  }
  if(!obj||typeof obj!=='object'||Array.isArray(obj))throw new Error('بخش اطلاعات پروژه در فایل وجود ندارد.');
  const allowed=new Set([
-  ...$('[data-k]').map(e=>e.dataset.k),
+  ...$$('[data-k]').map(e=>e.dataset.k),
   ...Object.values(special).flatMap(group=>group.fields.map(field=>field[0]))
  ]);
  const hasKnown=Object.keys(obj).some(k=>allowed.has(k))||['goals','quality','specialAnswers'].some(k=>Object.prototype.hasOwnProperty.call(obj,k));
@@ -532,13 +532,13 @@ function normalizeProjectData(data){
 function applyProjectData(data){
  const obj=normalizeProjectData(data);
  // Clear the current form only after the imported file has passed validation.
- $('[data-k]').forEach(e=>{e.value='';});
- $('[data-group="goal"],[data-q]').forEach(e=>{e.checked=false;});
+ $$('[data-k]').forEach(e=>{e.value='';});
+ $$('[data-group="goal"],[data-q]').forEach(e=>{e.checked=false;});
  $('#specialFields').innerHTML='';state.specialValues={};
  if(obj.specialAnswers){Object.entries(obj.specialAnswers).forEach(([k,v])=>{state.specialValues[k]=v;});}
  Object.entries(obj).forEach(([k,v])=>{
-  if(k==='goals'&&Array.isArray(v))$('[data-group="goal"]').forEach(x=>x.checked=v.includes(x.value));
-  else if(k==='quality'&&Array.isArray(v))$('[data-q]').forEach(x=>x.checked=v.includes(x.dataset.q));
+  if(k==='goals'&&Array.isArray(v))$$('[data-group="goal"]').forEach(x=>x.checked=v.includes(x.value));
+  else if(k==='quality'&&Array.isArray(v))$$('[data-q]').forEach(x=>x.checked=v.includes(x.dataset.q));
   else if(k!=='specialAnswers'&&k!=='schema_version'&&k!=='saved_at'&&typeof v==='string')set(k,v);
  });
  ensureSpecial();update();
