@@ -10,6 +10,7 @@ page.on("pageerror", error => pageErrors.push(error.message));
 try {
   await page.goto(baseURL, { waitUntil: "load" });
   await page.waitForSelector("#liveAnalysis");
+  assert.deepEqual(pageErrors, [], "startup JavaScript errors: " + pageErrors.join(" | "));
 
   // Startup: demo data, live diagnosis and both progress indicators must render.
   const startup = await page.evaluate(() => ({
