@@ -99,11 +99,13 @@
 - proposal_list_templates
 - proposal_build_ai_handoff
 
-این سرور از STDIO استفاده می‌کند و برای اتصال محلی به Claude Code یا کلاینت دسکتاپ سازگار طراحی شده است. راهنمای نصب در integrations/mcp-server/README.md و نمونه تنظیمات در integrations/mcp-server/.mcp.json.example قرار دارد.
+این سرور از STDIO استفاده می‌کند و برای اتصال محلی به Claude Code یا کلاینت دسکتاپ سازگار طراحی شده است. راهنمای نصب در integrations/mcp-server/README.md و نمونه تنظیمات در فایل ریشه .mcp.json.example و نیز integrations/mcp-server/.mcp.json.example قرار دارد.
 
 ### 6. Claude Code Skill
 
-مسیر: integrations/claude-skill/SKILL.md
+مسیر فعال در پروژه Claude Code: .claude/skills/proposal-studio/SKILL.md
+
+نسخه مرجع: integrations/claude-skill/SKILL.md
 
 این Skill قواعد تشخیص نوع سند، حفظ تمایزهای مفهومی، کنترل شواهد، پرسش مرحله‌ای، حریم خصوصی و تولید HTML مستقل با فونت Darvish را تعریف می‌کند.
 
