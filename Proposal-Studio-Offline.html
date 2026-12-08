@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="سامانه آفلاین تشخیص نیاز، طراحی ساختار و آماده‌سازی پرامپت تخصصی برای انواع اسناد و پروپوزال‌ها">
+<title>Proposal Studio | سامانه تشخیص نیاز و طراحی پروپوزال</title>
+<style>
+:root{--bg:#f4f6fb;--paper:#fff;--ink:#172033;--muted:#667085;--line:#e4e8f0;--brand:#3949ab;--brand2:#6574d8;--soft:#eef0ff;--good:#087e5b;--warn:#a15c00;--bad:#b42318;--shadow:0 12px 35px rgba(27,39,80,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,"Segoe UI",sans-serif;line-height:1.85}button,input,textarea,select{font:inherit}button{cursor:pointer}.top{background:linear-gradient(125deg,#182451,#3949ab 65%,#6675d9);color:white;padding:28px max(20px,calc((100% - 1220px)/2)) 34px}.top .eyebrow{opacity:.8;font-size:12px;letter-spacing:.5px}.top h1{font-size:clamp(23px,3vw,34px);margin:7px 0}.top p{margin:0;color:#e5e9ff;max-width:850px}.top-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.btn{border:1px solid transparent;border-radius:10px;padding:9px 14px;font-weight:700;font-size:13px;background:var(--brand);color:white}.btn.secondary{background:#fff;color:#27356e;border-color:#d8defa}.btn.ghost{background:transparent;color:white;border-color:#aab5f4}.btn.danger{background:#fff1f0;color:#a52a21;border-color:#ffd2ce}.btn:disabled{opacity:.4;cursor:not-allowed}
+.sticky{position:sticky;top:0;z-index:10;background:#ffffffed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);box-shadow:0 3px 14px #1d2b5510}.stickyin{max-width:1220px;margin:auto;padding:10px 18px}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.stepbtn{border:0;background:#f0f2f8;color:#667085;border-radius:10px;padding:8px 10px;text-align:right;font-size:12px;font-weight:700}.stepbtn.active{background:var(--soft);color:var(--brand);outline:1px solid #c8ceff}.stepbtn.done{color:var(--good);background:#eaf7f2}.stepbtn small{display:block;font-weight:400;opacity:.8}.progress{height:5px;background:#e8eaf2;border-radius:10px;margin-top:9px;overflow:hidden}.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--brand),#8490ed);width:0;transition:.25s}
+.wrap{max-width:1220px;margin:22px auto;padding:0 18px 90px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px}.main{min-width:0}.panel,.sidecard{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow);margin-bottom:16px}.panel h2{margin:0 0 5px;font-size:21px}.sub{color:var(--muted);font-size:13px;margin:0 0 18px}.section-title{font-size:15px;margin:22px 0 10px;padding-bottom:7px;border-bottom:1px solid var(--line)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.field{min-width:0}.field.full{grid-column:1/-1}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:5px}.hint{font-size:11px;color:var(--muted);display:block;font-weight:400}.field input,.field textarea,.field select{width:100%;border:1px solid #d8deea;border-radius:9px;background:#fff;padding:10px 11px;color:var(--ink);outline:none}.field input:focus,.field textarea:focus,.field select:focus{border-color:#7885e7;box-shadow:0 0 0 3px #7885e722}.field textarea{min-height:88px;resize:vertical}.field textarea.tall{min-height:135px}.checks{display:flex;flex-wrap:wrap;gap:8px}.check{display:flex;align-items:flex-start;gap:7px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:#fff;font-size:12px;min-width:150px;flex:1}.check input{accent-color:var(--brand);margin-top:5px}.choice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.choice label{display:flex;gap:8px;padding:11px;border:1px solid var(--line);border-radius:10px;font-size:12px;cursor:pointer}.choice input{accent-color:var(--brand)}.hidden{display:none!important}.note{border-right:4px solid #7180dd;background:#f3f5ff;padding:11px 13px;border-radius:8px;font-size:12px;color:#36417e;margin:13px 0}.warning{border-right-color:#e0a13c;background:#fff8e9;color:#754500}.statusrow{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.pill{font-size:11px;border-radius:20px;padding:4px 9px;background:#f0f2f8;color:#475467}.pill.good{background:#e8f7f0;color:#087e5b}.pill.warn{background:#fff4df;color:#945600}.pill.bad{background:#fff0ee;color:#b42318}.side{position:sticky;top:96px;align-self:start}.sidecard h3{font-size:14px;margin:0 0 10px}.metric{display:flex;justify-content:space-between;font-size:12px;padding:7px 0;border-bottom:1px solid #eff1f5}.metric strong{color:var(--brand)}.livebox{font-size:12px;color:#475467}.livebox ul{padding-right:18px;margin:6px 0}.bar{height:7px;background:#edf0f7;border-radius:9px;overflow:hidden;margin:6px 0 12px}.bar span{display:block;background:var(--brand2);height:100%;width:0}.actions{display:flex;justify-content:space-between;gap:8px;margin-top:20px;flex-wrap:wrap}.actions .right{display:flex;gap:8px}.reco{border:1px solid #dfe3fa;background:#f8f9ff;border-radius:11px;padding:13px;margin:8px 0}.reco strong{display:block}.reco small{color:var(--muted)}.prompt{width:100%;min-height:360px;direction:rtl;white-space:pre-wrap;font:12px/2 Tahoma;border:1px solid var(--line);border-radius:10px;padding:14px;background:#fbfcff}.footer{color:var(--muted);font-size:11px;text-align:center;margin:20px 0}.mini{font-size:11px;color:var(--muted)}.divider{border:0;border-top:1px solid var(--line);margin:20px 0}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}.side{position:static;order:-1}.sidecard{padding:14px}.grid{grid-template-columns:1fr}.steps{gap:4px}.stepbtn{font-size:10px;padding:7px 5px}.stepbtn small{font-size:9px}.panel{padding:16px}}
+@media print{.top-actions,.sticky,.side,.actions,.btn{display:none!important}.wrap{display:block;margin:0}.panel{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="eyebrow">PROPOSAL STUDIO · OFFLINE WORKSPACE</div>
+ <h1>از ایده خام تا پیشنهاد قابل دفاع</h1>
+<p class="note" role="note">نسخه مستقل و آفلاین: اطلاعات در همین مرورگر پردازش می‌شود و به‌صورت خودکار برای هیچ سرویس یا مدل هوش مصنوعی ارسال نمی‌شود. برای انتقال اطلاعات، ابتدا خروجی را بررسی و سپس آگاهانه کپی یا دانلود کنید. داده‌های مهم را به‌صورت JSON پشتیبان بگیرید.</p>
+ <p>سامانه تک‌صفحه‌ای تشخیص نوع سند، تکمیل چهار مرحله، تحلیل زنده اطلاعات، شناسایی خلأها و تناقض‌ها و تولید پرامپت جامع برای ساخت پروپوزال نهایی.</p>
+ <div class="top-actions">
+  <button class="btn secondary" onclick="downloadApp()">دانلود نسخه مستقل HTML آفلاین</button>
+  <button class="btn ghost" onclick="exportData()">خروجی اطلاعات پروژه (JSON)</button>
+  <button class="btn ghost" onclick="document.getElementById('importFile').click()">بازیابی اطلاعات</button>
+  <input id="importFile" type="file" accept=".json,application/json" class="hidden" onchange="importData(event)">
+  <button class="btn ghost" onclick="window.print()">چاپ چک‌لیست</button>
+ </div>
+</header>
+<nav class="sticky"><div class="stickyin">
+ <div class="steps">
+  <button class="stepbtn active" data-step="0" onclick="go(0)">۱. ایده و تشخیص<small>Idea · Need · Audience</small></button>
+  <button class="stepbtn" data-step="1" onclick="go(1)">۲. طرح و امکان‌سنجی<small>Plan · Scope · Feasibility</small></button>
+  <button class="stepbtn" data-step="2" onclick="go(2)">۳. پروپوزال و اقناع<small>Proposal · Value · Ask</small></button>
+  <button class="stepbtn" data-step="3" onclick="go(3)">۴. برنامه اجرایی<small>Implementation · Control</small></button>
+ </div><div class="progress"><span id="progress"></span></div>
+</div></nav>
+<div class="wrap">
+<main class="main">
+<section class="panel stage" id="stage0">
+ <h2>مرحله اول — ایده، نیاز و تشخیص نوع سند</h2><p class="sub">هدف: روشن کنیم چه چیزی دارید، چه تصمیمی می‌خواهید و برای چه مخاطبی. لازم نیست همه پاسخ‌ها از ابتدا قطعی باشند؛ موارد نامشخص را صریح ثبت کنید.</p>
+ <div class="grid">
+  <div class="field full"><label>عنوان موقت پروژه / ایده</label><input data-k="title" placeholder="مثلاً ایجاد مرکز نوآوری و توسعه فناوری"></div>
+  <div class="field full"><label>شرح خام ایده یا درخواست <span class="hint">با زبان خودتان بنویسید؛ حتی اگر هنوز کامل و منظم نیست.</span></label><textarea class="tall" data-k="idea" placeholder="چه چیزی در ذهن دارید؟ چه می‌خواهید ایجاد، حل، مطالعه یا ارائه کنید؟"></textarea></div>
+  <div class="field"><label>وضعیت فعلی ایده</label><select data-k="maturity"><option value="">انتخاب کنید</option><option>ایده خام و اولیه</option><option>مفهوم اولیه تعریف شده</option><option>طرح اولیه و اجزای آن مشخص است</option><option>پروژه آماده اجرا</option><option>محصول یا خدمت موجود</option><option>پژوهش در حال طراحی یا اجرا</option></select></div>
+  <div class="field"><label>مرحله‌ای که اکنون در آن هستید</label><select data-k="current"><option value="">انتخاب کنید</option><option>شناخت و تعریف مسئله</option><option>طراحی ایده و طرح</option><option>آماده‌سازی برای ارائه به مخاطب</option><option>مذاکره و اخذ موافقت</option><option>پس از تصویب و آماده اجرا</option><option>اصلاح یا توسعه پروژه موجود</option></select></div>
+  <div class="field"><label>حوزه اصلی</label><select data-k="domain"><option value="">انتخاب کنید</option><option>علمی و پژوهشی</option><option>کسب‌وکار و تجاری</option><option>فناوری و نوآوری</option><option>صنعتی و تولیدی</option><option>اجتماعی و فرهنگی</option><option>آموزشی و مهارتی</option><option>سلامت و خدمات</option><option>زیرساخت و عمرانی</option><option>سازمانی و مدیریتی</option><option>محیط‌زیست و کشاورزی</option><option>چندحوزه‌ای / ترکیبی</option></select></div>
+  <div class="field"><label>ماهیت اصلی کار</label><select data-k="nature"><option value="">انتخاب کنید</option><option>انجام پژوهش یا مطالعه</option><option>طراحی و اجرای پروژه</option><option>ایجاد محصول یا سامانه</option><option>ارائه خدمت</option><option>راه‌اندازی کسب‌وکار یا مرکز</option><option>توسعه زیرساخت یا ظرفیت</option><option>حل مسئله سازمانی</option><option>ایجاد همکاری یا مشارکت</option><option>درخواست حمایت، مجوز یا منابع</option><option>ترکیبی از موارد بالا</option></select></div>
+  <div class="field full"><label>مسئله، نیاز یا فرصت اصلی چیست؟</label><textarea data-k="problem" placeholder="چه مشکلی وجود دارد؟ برای چه کسی؟ در کجا؟ چه شواهدی دارید؟ اگر مسئله‌ای نیست، فرصت را توضیح دهید."></textarea></div>
+  <div class="field full"><label>پیامد ادامه وضعیت موجود / از دست رفتن فرصت</label><textarea data-k="consequence" placeholder="هزینه، اتلاف زمان، افت کیفیت، شکاف علمی، از دست رفتن بازار یا فرصت..."></textarea></div>
+  <div class="field"><label>چرا اکنون؟ فوریت یا پنجره فرصت</label><textarea data-k="urgency" placeholder="چه چیزی زمان اقدام را مهم کرده است؟"></textarea></div>
+  <div class="field"><label>محدوده جغرافیایی / محل اجرا</label><input data-k="location" placeholder="کشور، استان، شهر، سایت یا محدوده پژوهش"></div>
+  <div class="field"><label>مخاطب / سازمان دریافت‌کننده</label><input data-k="audience" placeholder="نام سازمان، نهاد، شرکت، دانشگاه یا سرمایه‌گذار"></div>
+  <div class="field"><label>نوع مخاطب</label><select data-k="audienceType"><option value="">انتخاب کنید</option><option>وزارتخانه یا نهاد دولتی</option><option>شهرداری یا نهاد عمومی</option><option>شرکت خصوصی / مشتری</option><option>سرمایه‌گذار / صندوق</option><option>دانشگاه / مرکز پژوهشی</option><option>نهاد حمایتی / تأمین‌کننده مالی</option><option>شریک اجرایی / تجاری</option><option>مدیریت داخلی سازمان</option><option>چند مخاطب با منافع متفاوت</option><option>هنوز مشخص نیست</option></select></div>
+  <div class="field"><label>تصمیم‌گیرنده نهایی و نقش او</label><input data-k="decisionMaker" placeholder="نام سمت یا کمیته تصمیم‌گیر، در صورت اطلاع"></div>
+  <div class="field"><label>نوع ارتباط با مخاطب</label><select data-k="solicitation"><option value="">انتخاب کنید</option><option>درخواستی؛ مخاطب فراخوان یا درخواست داده</option><option>غیردرخواستی؛ پیشنهاد ابتکاری ماست</option><option>در پاسخ به مذاکره یا جلسه</option><option>در پاسخ به RFP / فراخوان رسمی</option><option>هنوز مشخص نیست</option></select></div>
+  <div class="field full"><label>هدف نهایی از ارائه چیست؟ <span class="hint">چند مورد را می‌توانید انتخاب کنید.</span></label><div class="checks">
+   <label class="check"><input type="checkbox" data-group="goal" value="تصویب یا موافقت اصولی">تصویب / موافقت اصولی</label>
+   <label class="check"><input type="checkbox" data-group="goal" value="تأمین مالی یا بودجه">تأمین مالی / بودجه</label>
+   <label class="check"><input type="checkbox" data-group="goal" value="مجوز یا دسترسی">مجوز / دسترسی</label>
+   <label class="check"><input type="checkbox" data-group="goal" value="همکاری و مشارکت">همکاری / مشارکت</label>
+   <label class="check"><input type="checkbox" data-group="goal" value="فروش محصول یا خدمت">فروش محصول / خدمت</label>
+   <label class="check"><input type="checkbox" data-group="goal" value="سرمایه‌گذاری">سرمایه‌گذاری</label>
+   <label class="check"><input type="checkbox" data-group="goal" value="سفارش یا واگذاری پروژه">سفارش / واگذاری پروژه</label>
+   <label class="check"><input type="checkbox" data-group="goal" value="تفاهم‌نامه یا قرارداد">تفاهم‌نامه / قرارداد</label>
+   <label class="check"><input type="checkbox" data-group="goal" value="تأیید علمی یا دانشگاهی">تأیید علمی / دانشگاهی</label>
+   <label class="check"><input type="checkbox" data-group="goal" value="معرفی و جلب توجه">معرفی / جلب توجه</label>
+  </div></div>
+  <div class="field full"><label>دقیقاً چه چیزی از مخاطب می‌خواهید؟ (The Ask)</label><textarea data-k="ask" placeholder="مثلاً تخصیص بودجه، تأمین مکان، معرفی نماینده، خرید خدمت، تأیید پروتکل، مشارکت در اجرا..."></textarea></div>
+  <div class="field full"><label>نوع سندی که خودتان تصور می‌کنید لازم است (اختیاری)</label><select data-k="selfDoc"><option value="">به تشخیص سامانه واگذار می‌کنم</option><option>Research Proposal / پروپوزال پژوهشی</option><option>Project Proposal / پروپوزال پروژه</option><option>Business Proposal / پروپوزال تجاری</option><option>Technical Proposal / پیشنهاد فنی</option><option>Investment Proposal / پیشنهاد سرمایه‌گذاری</option><option>Grant / Funding Proposal / درخواست حمایت مالی</option><option>Partnership Proposal / پیشنهاد مشارکت</option><option>Business Plan / طرح کسب‌وکار</option><option>Feasibility Study / مطالعه امکان‌سنجی</option><option>Concept Note / یادداشت مفهومی</option><option>Company Profile / پروفایل سازمانی</option><option>Capability Statement / بیانیه توانمندی</option><option>One Pager / خلاصه یک‌صفحه‌ای</option><option>ترکیبی / هنوز مطمئن نیستم</option></select></div>
+ </div>
+ <div class="note">یادآوری منبع‌محور: طرح (Plan) نقشه انجام کار است؛ پروپوزال (Proposal) پیشنهاد مستدل برای جلب موافقت یا اقدام مخاطب است. ممکن است خروجی مناسب، ترکیبی از چند سند باشد و الزاماً «پروپوزال» تنها سند لازم نباشد.</div>
+</section>
+<section class="panel stage hidden" id="stage1">
+ <h2>مرحله دوم — طراحی طرح، راهکار و امکان‌سنجی</h2><p class="sub">هدف: نشان دهید پیشنهاد چگونه به یک برنامه روشن تبدیل می‌شود؛ محدوده، روش، منابع و امکان تحقق را مشخص کنید.</p>
+ <div class="grid">
+  <div class="field full"><label>راهکار / مفهوم پیشنهادی</label><textarea data-k="solution" placeholder="چه راهکاری پیشنهاد می‌کنید؟ چگونه به مسئله پاسخ می‌دهد؟"></textarea></div>
+  <div class="field full"><label>شرح محصول، خدمت، پژوهش یا ظرفیت نهایی</label><textarea data-k="outputDescription" placeholder="در پایان دقیقاً چه چیزی ایجاد یا انجام خواهد شد؟"></textarea></div>
+  <div class="field full"><label>اهداف کلی</label><textarea data-k="generalObjective" placeholder="هدف اصلی و تغییر مورد انتظار را بنویسید."></textarea></div>
+  <div class="field full"><label>اهداف اختصاصی و قابل سنجش</label><textarea data-k="specificObjectives" placeholder="هر هدف را در یک خط بنویسید؛ تا حد امکان SMART: مشخص، قابل اندازه‌گیری، دست‌یافتنی، مرتبط و زمان‌مند."></textarea></div>
+  <div class="field"><label>گروه‌های هدف و کاربران</label><textarea data-k="targetGroups" placeholder="مشتری، جامعه هدف، کاربران، ذی‌نفعان و بهره‌برداران"></textarea></div>
+  <div class="field"><label>ذی‌نفعان کلیدی و منافع آنان</label><textarea data-k="stakeholders" placeholder="چه کسانی اثر می‌پذیرند یا بر پروژه اثر دارند؟"></textarea></div>
+  <div class="field full"><label>محدوده کار — داخل پروژه (In Scope)</label><textarea data-k="inScope" placeholder="فعالیت‌ها، خدمات، مناطق، قابلیت‌ها یا فازهایی که متعهد می‌شوید انجام دهید."></textarea></div>
+  <div class="field full"><label>خارج از محدوده کار (Out of Scope)</label><textarea data-k="outScope" placeholder="چه مواردی صراحتاً در این پیشنهاد نیستند؟"></textarea></div>
+  <div class="field full"><label>روش‌شناسی / رویکرد انجام کار</label><textarea data-k="method" placeholder="روش علمی، فنی، اجرایی، تجاری یا مدیریتی را گام‌به‌گام شرح دهید."></textarea></div>
+  <div class="field full"><label>مراحل و فعالیت‌های اصلی</label><textarea data-k="phases" placeholder="مثلاً نیازسنجی، طراحی، توسعه، آزمایش، استقرار، آموزش و ارزیابی؛ خروجی هر مرحله را بنویسید."></textarea></div>
+  <div class="field"><label>نیروی انسانی و تخصص‌های لازم</label><textarea data-k="humanResources" placeholder="نقش، تعداد، تخصص و میزان درگیری"></textarea></div>
+  <div class="field"><label>تجهیزات، فناوری و زیرساخت</label><textarea data-k="technicalResources" placeholder="تجهیزات، نرم‌افزار، داده، مکان، زیرساخت و مجوزها"></textarea></div>
+  <div class="field"><label>منابع مالی و سایر منابع</label><textarea data-k="resources" placeholder="منابع نقدی و غیرنقدی، آورده خودتان و نیاز از مخاطب"></textarea></div>
+  <div class="field"><label>مدل بهره‌برداری / پایداری</label><textarea data-k="sustainability" placeholder="پس از راه‌اندازی چگونه اداره، نگهداری یا تأمین مالی می‌شود؟"></textarea></div>
+  <div class="field"><label>مدت کل و تاریخ‌های کلیدی</label><input data-k="duration" placeholder="مثلاً ۹ ماه؛ شروع پس از ابلاغ"></div>
+  <div class="field"><label>وابستگی‌ها و پیش‌نیازها</label><textarea data-k="dependencies" placeholder="داده، مجوز، مکان، تأییدیه، همکاری واحدها و..."></textarea></div>
+  <div class="field full"><label>ریسک‌ها، محدودیت‌ها و فرضیات</label><textarea data-k="risks" placeholder="ریسک / احتمال و اثر / راهکار کاهش؛ محدودیت‌ها و فرضیات کلیدی"></textarea></div>
+  <div class="field full"><label>امکان‌سنجی و گزینه‌های جایگزین</label><textarea data-k="feasibility" placeholder="امکان‌پذیری فنی، اقتصادی، اجرایی، حقوقی، عملیاتی؛ گزینه‌های جایگزین و دلیل انتخاب راهکار"></textarea></div>
+ </div>
+ <div id="conditional" class="note"></div>
+ <div class="section-title">پرسش‌های تخصصی بر اساس سرنخ نوع پروپوزال</div>
+ <div id="specialFields" class="grid"></div>
+</section>
+<section class="panel stage hidden" id="stage2">
+ <h2>مرحله سوم — پروپوزال، اقناع و درخواست</h2><p class="sub">هدف: پیشنهاد را برای مخاطب خاص قابل فهم، متقاعدکننده، مستند و قابل تصمیم‌گیری کنید.</p>
+ <div class="grid">
+  <div class="field"><label>نام پیشنهاددهنده / سازمان مجری</label><input data-k="proposer" placeholder="نام فرد، شرکت، دانشگاه یا کنسرسیوم"></div>
+  <div class="field"><label>مسئول اصلی / نماینده تماس</label><input data-k="contact" placeholder="نام، سمت، ایمیل یا تلفن (در صورت تمایل)"></div>
+  <div class="field full"><label>معرفی توانمندی‌ها و مزیت پیشنهاددهنده</label><textarea data-k="capability" placeholder="تخصص‌ها، تجربه، مجوزها، منابع، تجهیزات و صلاحیت‌های مرتبط"></textarea></div>
+  <div class="field full"><label>سوابق، نمونه‌کارها و پروژه‌های مشابه</label><textarea data-k="trackRecord" placeholder="نمونه پروژه، کارفرما، نتیجه، تاریخ و نقش شما؛ اگر ندارید صریحاً بنویسید."></textarea></div>
+  <div class="field full"><label>شناخت مخاطب و اولویت‌های او</label><textarea data-k="audienceNeeds" placeholder="مأموریت، اولویت‌ها، دغدغه‌ها، معیارهای پذیرش و محدودیت‌های مخاطب"></textarea></div>
+  <div class="field full"><label>ارزش پیشنهادی برای مخاطب (Value Proposition)</label><textarea data-k="value" placeholder="چرا این پیشنهاد برای همین مخاطب ارزشمند است؟ چه منفعتی ایجاد می‌کند؟"></textarea></div>
+  <div class="field full"><label>منافع مورد انتظار</label><textarea data-k="benefits" placeholder="اقتصادی، عملیاتی، مدیریتی، علمی، اجتماعی، فناورانه، اعتباری یا زیست‌محیطی"></textarea></div>
+  <div class="field full"><label>شواهد و مستندات پشتیبان</label><textarea data-k="evidence" placeholder="آمار، گزارش رسمی، پژوهش، داده بازار، نظرسنجی، نمونه موفق، مستند فنی، تحلیل مالی؛ منبع و تاریخ را ثبت کنید."></textarea></div>
+  <div class="field full"><label>وضعیت داده‌ها و منابع</label><textarea data-k="sources" placeholder="منابع در دسترس، پیوندها/عنوان‌ها، سال انتشار، داده‌های تأییدنشده یا اطلاعاتی که باید بعداً بررسی شوند."></textarea></div>
+  <div class="field full"><label>خروجی‌های مستقیم (Outputs)</label><textarea data-k="deliverables" placeholder="محصولات و تحویل‌دادنی‌های قابل مشاهده: گزارش، سامانه، نمونه اولیه، مقاله، دوره، زیرساخت..."></textarea></div>
+  <div class="field full"><label>پیامدها و اثرات مورد انتظار (Outcomes / Impact)</label><textarea data-k="outcomes" placeholder="چه تغییری پس از استفاده از خروجی ایجاد می‌شود؟ اثر بلندمدت چیست؟"></textarea></div>
+  <div class="field full"><label>شاخص‌های کلیدی موفقیت (KPIs) و خط مبنا</label><textarea data-k="kpis" placeholder="شاخص، مقدار فعلی، هدف، روش اندازه‌گیری، منبع داده و دوره سنجش"></textarea></div>
+  <div class="field"><label>بودجه کل / واحد پول</label><input data-k="budget" placeholder="مبلغ و واحد پول یا «نیازمند برآورد»"></div>
+  <div class="field"><label>مدل تأمین مالی / آورده طرفین</label><input data-k="fundingModel" placeholder="درخواست از مخاطب، آورده مجری، سرمایه‌گذار، درآمد عملیاتی..."></div>
+  <div class="field full"><label>جزئیات هزینه‌ها و منطق برآورد</label><textarea data-k="budgetDetails" placeholder="هزینه نیروی انسانی، تجهیزات، مواد، فناوری، پیمانکار، سربار، نگهداری و مبنای برآورد"></textarea></div>
+  <div class="field full"><label>تعهدات پیشنهادهنده و مخاطب</label><textarea data-k="commitments" placeholder="چه چیزی را شما متعهد می‌شوید؟ از مخاطب چه تعهد یا تسهیلاتی لازم است؟"></textarea></div>
+  <div class="field full"><label>شرایط، مفروضات و موارد نیازمند مذاکره</label><textarea data-k="conditions" placeholder="مالکیت فکری، محرمانگی، دسترسی، پرداخت، ضمانت، مجوزها، تغییر محدوده و..."></textarea></div>
+  <div class="field full"><label>دستورالعمل یا قالب اجباری سازمان دریافت‌کننده</label><textarea data-k="guidelines" placeholder="حداکثر صفحات، سرفصل‌های اجباری، معیار ارزیابی، مهلت، شیوه ارجاع، فرم‌ها و الزامات فراخوان"></textarea></div>
+  <div class="field full"><label>پیوست‌های موجود یا قابل تهیه</label><textarea data-k="appendices" placeholder="رزومه، مجوز، نامه حمایت، نمودار، نقشه، برآورد، مقاله، نمونه محصول و..."></textarea></div>
+ </div>
+ <div class="section-title">چک‌لیست کنترل کیفیت پیش از تولید سند</div>
+ <div class="checks" id="qualityChecks">
+  <label class="check"><input type="checkbox" data-q="مسئله با شواهد روشن شده است">مسئله با شواهد روشن شده است</label>
+  <label class="check"><input type="checkbox" data-q="اهداف با مسئله و روش اجرا هم‌راستا هستند">اهداف با مسئله و روش اجرا هم‌راستا هستند</label>
+  <label class="check"><input type="checkbox" data-q="درخواست نهایی مشخص و قابل اقدام است">درخواست نهایی مشخص و قابل اقدام است</label>
+  <label class="check"><input type="checkbox" data-q="منافع متناسب با اولویت مخاطب توضیح داده شده است">منافع متناسب با اولویت مخاطب توضیح داده شده است</label>
+  <label class="check"><input type="checkbox" data-q="هزینه‌ها به فعالیت‌ها و خروجی‌ها متصل‌اند">هزینه‌ها به فعالیت‌ها و خروجی‌ها متصل‌اند</label>
+  <label class="check"><input type="checkbox" data-q="خروجی، پیامد و اثر از هم تفکیک شده‌اند">خروجی، پیامد و اثر تفکیک شده‌اند</label>
+  <label class="check"><input type="checkbox" data-q="شواهد و منابع قابل پیگیری هستند">شواهد و منابع قابل پیگیری هستند</label>
+  <label class="check"><input type="checkbox" data-q="محدوده داخل و خارج پروژه روشن است">محدوده داخل و خارج پروژه روشن است</label>
+  <label class="check"><input type="checkbox" data-q="ریسک‌ها و راهکارهای کاهش ثبت شده‌اند">ریسک‌ها و راهکارهای کاهش ثبت شده‌اند</label>
+  <label class="check"><input type="checkbox" data-q="الزامات مخاطب و فراخوان بررسی شده‌اند">الزامات مخاطب و فراخوان بررسی شده‌اند</label>
+ </div>
+</section>
+<section class="panel stage hidden" id="stage3">
+ <h2>مرحله چهارم — برنامه اجرایی و آمادگی اجرا</h2><p class="sub">این مرحله به‌ویژه پس از موافقت اهمیت دارد؛ اما ثبت طرح اولیه آن، اعتبار پروپوزال را افزایش می‌دهد.</p>
+ <div class="grid">
+  <div class="field full"><label>برنامه اقدام مرحله‌ای</label><textarea class="tall" data-k="implementation" placeholder="برای هر فعالیت بنویسید: عنوان فعالیت | زمان شروع/مدت | مسئول | منابع | خروجی قابل تحویل"></textarea></div>
+  <div class="field full"><label>ساختار تیم و حاکمیت پروژه</label><textarea data-k="governance" placeholder="حامی پروژه، کمیته راهبری، مدیر پروژه، مجری، ناظر، مسئول تأیید و مسیر گزارش‌دهی"></textarea></div>
+  <div class="field full"><label>تقسیم مسئولیت‌ها (RACI یا مشابه)</label><textarea data-k="responsibilities" placeholder="فعالیت / مسئول اجرا / پاسخگوی نهایی / مشاور / مطلع"></textarea></div>
+  <div class="field"><label>نقاط عطف و دروازه‌های تصمیم</label><textarea data-k="milestones" placeholder="تحویل‌های میانی و معیار عبور به مرحله بعد"></textarea></div>
+  <div class="field"><label>نظام پایش و گزارش‌دهی</label><textarea data-k="monitoring" placeholder="تناوب گزارش، قالب، مسئول، داشبورد و مسیر تصعید مسئله"></textarea></div>
+  <div class="field"><label>کنترل کیفیت و پذیرش تحویل‌دادنی‌ها</label><textarea data-k="acceptance" placeholder="معیار پذیرش، آزمون، بازبینی و تأیید نهایی"></textarea></div>
+  <div class="field"><label>آموزش، انتقال دانش و پشتیبانی</label><textarea data-k="training" placeholder="آموزش کاربران، مستندات، گارانتی، نگهداری و پشتیبانی"></textarea></div>
+  <div class="field full"><label>برنامه مدیریت تغییر و تداوم پس از اجرا</label><textarea data-k="changeManagement" placeholder="مدیریت تغییر محدوده، ارتباطات، پذیرش کاربران، توسعه آتی و تأمین منابع پایدار"></textarea></div>
+  <div class="field full"><label>تصمیم‌ها یا اطلاعات باز باقی‌مانده</label><textarea data-k="openIssues" placeholder="چه مواردی باید قبل از تصویب یا شروع اجرا تعیین تکلیف شوند؟ چه کسی و تا چه زمانی؟"></textarea></div>
+ </div>
+ <div class="note warning">برنامه اجرایی با پروپوزال یکی نیست: پروپوزال برای پذیرش پیشنهاد و تصمیم‌گیری است؛ برنامه اجرایی برای هدایت فعالیت‌ها، مسئولیت‌ها، منابع و کنترل انجام کار. در پروژه‌های بزرگ، خلاصه‌ای از برنامه اجرا می‌تواند ضمیمه پروپوزال شود.</div>
+</section>
+<section class="panel hidden" id="outputPanel">
+ <h2>خروجی نهایی — پرامپت جامع تولید پروپوزال</h2><p class="sub">این متن، اطلاعات تکمیل‌شده، اطلاعات آزاد، تشخیص سند، پیشنهاد ساختار، موارد ناقص و تناقض‌های احتمالی را منتقل می‌کند. آن را در مدل هوش مصنوعی دلخواه کپی کنید.</p>
+ <div class="statusrow" id="outputStatus"></div>
+ <textarea id="promptOutput" class="prompt" readonly></textarea>
+ <div class="actions"><button class="btn" onclick="copyPrompt()">کپی پرامپت جامع</button><div class="right"><button class="btn secondary" onclick="downloadPrompt()">دانلود TXT</button><button class="btn secondary" onclick="go(0)">بازگشت و اصلاح</button></div></div>
+ <div class="note">این فایل HTML کاملاً آفلاین است و خودش به مدل هوش مصنوعی وصل نمی‌شود. تحلیل تشخیصی، اعتبارسنجی، ذخیره محلی و تولید پرامپت در مرورگر انجام می‌شود؛ برای نگارش پروپوزال نهایی، پرامپت را در یک مدل هوش مصنوعی اجرا کنید.</div>
+</section>
+<div class="actions">
+ <button class="btn secondary" onclick="prev()">مرحله قبل</button>
+ <div class="right"><button class="btn secondary" onclick="saveLocal()">ذخیره در این مرورگر</button><button class="btn" id="nextBtn" onclick="next()">مرحله بعد</button></div>
+</div>
+<div class="footer">نسخه مستقل آفلاین · داده‌ها به اینترنت ارسال نمی‌شوند · ذخیره خودکار اختیاری در حافظه همین مرورگر</div>
+</main>
+<aside class="side">
+ <div class="sidecard"><h3>تحلیل زنده پروژه</h3><div class="metric"><span>پیشرفت تکمیل</span><strong id="percent">۰٪</strong></div><div class="bar"><span id="sideProgress"></span></div><div class="metric"><span>فیلدهای تکمیل‌شده</span><strong id="filled">۰</strong></div><div class="metric"><span>موارد نیازمند توجه</span><strong id="issues">۰</strong></div><div class="metric"><span>نوع سند محتمل</span><strong id="docType">در انتظار داده</strong></div><div id="liveAnalysis" class="livebox">با وارد کردن ایده، سامانه نوع سند و اطلاعات ناقص را تحلیل می‌کند.</div></div>
+ <div class="sidecard"><h3>پیشنهاد سامانه</h3><div id="recommendations" class="livebox">پس از ثبت هدف، حوزه و مخاطب، پیشنهادها نمایش داده می‌شوند.</div></div>
+ <div class="sidecard"><h3>چک‌لیست سریع</h3><div id="quickList" class="livebox"></div></div>
+</aside>
+</div>
+<script>
+const state={step:0,specialValues:{}};
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const get=k=>{const el=document.querySelector(`[data-k="${k}"]`);return el?el.value.trim():''};
+const set=(k,v)=>{const el=document.querySelector(`[data-k="${k}"]`);if(el)el.value=v??''};
+const group=g=>$$(`[data-group="${g}"]:checked`).map(x=>x.value);
+const checks=()=>$$('[data-q]:checked').map(x=>x.dataset.q);
+const special={
+ research:{label:'پژوهشی / علمی',fields:[['researchQuestion','سؤال یا سؤالات پژوهش','مسئله علمی را به سؤال قابل بررسی تبدیل کنید.'],['researchGap','شکاف دانش و مرور پیشینه','مطالعات پیشین چه گفته‌اند و خلأ دقیق کجاست؟'],['hypothesis','فرضیه‌ها یا گزاره‌های پژوهش','در صورت تناسب؛ اگر پژوهش اکتشافی است، توضیح دهید.'],['researchDesign','نوع و طرح تحقیق','کیفی، کمی، ترکیبی، آزمایشی، پیمایشی، مطالعه موردی و...'],['population','جامعه، نمونه و روش نمونه‌گیری','جامعه هدف، حجم نمونه و منطق انتخاب'],['dataCollection','ابزار و فرایند گردآوری داده','پرسشنامه، مصاحبه، آزمایش، داده ثانویه و...'],['dataAnalysis','روش تحلیل داده','روش آماری، تحلیل کیفی، نرم‌افزار و اعتبارسنجی'],['ethics','ملاحظات اخلاقی و مجوزها','رضایت آگاهانه، محرمانگی، کمیته اخلاق و...'],['scientificContribution','نوآوری و سهم علمی','دانش یا کاربرد جدید پژوهش چیست؟']]},
+ business:{label:'تجاری / کسب‌وکار',fields:[['market','بازار هدف و اندازه بازار','بخش‌بندی مشتری، TAM/SAM/SOM در صورت وجود داده'],['customer','مشتری و مسئله مشتری','مشتری چه کسی است و چه نیازی دارد؟'],['competitors','رقبا و جایگزین‌ها','رقبای مستقیم و غیرمستقیم و مزیت رقابتی'],['revenue','مدل درآمدی و قیمت‌گذاری','جریان درآمد، قیمت، کانال فروش و چرخه فروش'],['unitEconomics','اقتصاد واحد و شاخص‌های مالی','هزینه جذب مشتری، حاشیه سود، نقطه سربه‌سر؛ در صورت دسترسی'],['goToMarket','ورود به بازار و بازاریابی','کانال، شرکای فروش، جذب و نگهداشت مشتری']]},
+ investment:{label:'سرمایه‌گذاری / طرح کسب‌وکار',fields:[['capital','مبلغ سرمایه و ساختار سرمایه','سرمایه موردنیاز، آورده مؤسس، بدهی/سهام'],['cashflow','جریان نقدی و پیش‌بینی مالی','فرضیات درآمد، هزینه، نقدینگی و دوره پیش‌بینی'],['return','بازده و خروج سرمایه‌گذار','ROI/IRR/دوره بازگشت فقط با فرضیات شفاف'],['valuation','ارزش‌گذاری و سهم پیشنهادی','روش ارزش‌گذاری، درصد سهام یا شرایط مشارکت'],['investmentRisk','ریسک‌های سرمایه‌گذاری و سناریوها','سناریوی پایه، خوش‌بینانه و بدبینانه']]},
+ technical:{label:'فنی / فناورانه',fields:[['architecture','معماری و اجزای فنی','زیرسامانه‌ها، جریان داده، یکپارچگی و فناوری'],['requirements','نیازمندی‌های عملکردی و غیرعملکردی','کارکرد، ظرفیت، کارایی، دسترس‌پذیری، مقیاس‌پذیری'],['security','امنیت، حریم خصوصی و مالکیت داده','تهدیدها، کنترل دسترسی، پشتیبان‌گیری و الزامات قانونی'],['integration','یکپارچگی و وابستگی‌های فنی','API، سامانه‌های موجود، استانداردها و محدودیت‌ها'],['testing','آزمون، استقرار و نگهداری','محیط آزمون، معیار پذیرش، پشتیبانی و SLA']]},
+ grant:{label:'حمایتی / تأمین مالی',fields:[['fundingBody','نهاد حمایتی و برنامه تأمین مالی','نام فراخوان، اولویت‌ها و شرایط احراز'],['eligibility','شرایط احراز و انطباق','متقاضی واجد شرایط است؟ چه مدارکی لازم است؟'],['beneficiaries','گروه هدف و دامنه اثر','تعداد، ویژگی‌ها، محل و روش انتخاب بهره‌مندان'],['impact','اثر اجتماعی/اقتصادی و پایداری','شاخص‌های اثر و تداوم پس از پایان حمایت'],['cofunding','مشارکت مالی یا غیرمالی متقاضی','آورده نقدی، نیروی انسانی، فضا، تجهیزات و...']]},
+ partnership:{label:'مشارکت / همکاری',fields:[['partnerRoles','نقش و آورده هر طرف','مسئولیت، منابع، تخصص و اختیار هر شریک'],['sharedValue','منافع مشترک و منافع اختصاصی','ارزش برای هر طرف و هم‌افزایی'],['governanceModel','مدل حکمرانی و تصمیم‌گیری','کمیته مشترک، رأی، حل اختلاف و گزارش‌دهی'],['ipOwnership','مالکیت فکری و داده‌ها','مالکیت خروجی‌ها، مجوز بهره‌برداری و محرمانگی'],['exitTerms','مدت، تمدید و خاتمه همکاری','شرایط خروج، فسخ، انتقال و تعهدات باقی‌مانده']]},
+ project:{label:'پروژه‌ای / اجرایی',fields:[['acceptanceCriteria','معیارهای پذیرش پروژه','معیار کمی و کیفی تحویل و تأیید'],['procurement','تدارکات و تأمین‌کنندگان','خرید، پیمانکار، زمان تأمین و ریسک زنجیره'],['changeControl','کنترل تغییرات محدوده','فرایند درخواست، ارزیابی اثر و تصویب تغییر']]},
+ feasibility:{label:'امکان‌سنجی / توجیه تصمیم',fields:[['feasibilityMarket','امکان‌سنجی بازار و تقاضا','مشتری/بهره‌بردار، اندازه بازار و شواهد تقاضا'],['feasibilityTechnical','امکان‌سنجی فنی و فناوری','فناوری، ظرفیت، زیرساخت و محدودیت فنی'],['feasibilityOperational','امکان‌سنجی عملیاتی و سازمانی','نیروی انسانی، فرایندها، نگهداری و آمادگی سازمان'],['feasibilityLegal','امکان‌سنجی حقوقی و مقرراتی','مجوزها، مقررات، مالکیت و الزامات قراردادی'],['feasibilityOptions','گزینه‌های جایگزین و تحلیل هزینه-فایده','گزینه عدم اقدام، گزینه‌های جایگزین و معیار انتخاب']]},
+ tender:{label:'مناقصه / پاسخ به RFP',fields:[['rfpCompliance','ماتریس انطباق با RFP','هر الزام، پاسخ، مدرک اثبات و محل درج در پیشنهاد'],['evaluationCriteria','معیارهای ارزیابی و وزن‌ها','معیارهای فنی، مالی، صلاحیت و وزن/حدنصاب رسمی'],['bidExceptions','انحراف‌ها و استثناهای پیشنهاد','موارد عدم انطباق، شرط‌ها و درخواست شفاف‌سازی'],['bidTeam','تیم و سوابق مرتبط با مناقصه','نقش‌ها، رزومه‌های کلیدی و تجربه قابل اثبات']]},
+ policy:{label:'سیاست‌گذاری / برنامه راهبردی',fields:[['policyContext','زمینه و مسئله سیاستی','وضعیت موجود، گروه‌های متأثر و شواهد'],['policyOptions','گزینه‌های سیاستی','گزینه‌ها، مزایا، هزینه‌ها و پیامدهای ناخواسته'],['policyImpact','تحلیل آثار و ذی‌نفعان','آثار اقتصادی، اجتماعی، حقوقی و توزیعی'],['policyGovernance','حکمرانی و اجرای سیاست','مسئولیت نهادی، ابزار اجرا، پایش و پاسخگویی']]},
+ social:{label:'اجتماعی / توسعه‌ای',fields:[['socialTarget','گروه هدف و نیازسنجی','ویژگی گروه هدف، اندازه، دسترسی و مشارکت'],['theoryOfChange','نظریه تغییر و زنجیره نتایج','ورودی، فعالیت، خروجی، پیامد و اثر'],['socialSafeguards','حفاظت و ملاحظات اخلاقی','عدالت دسترسی، رضایت، آسیب احتمالی و حفاظت از داده'],['socialEvaluation','پایش و ارزیابی اثر','خط مبنا، شاخص، روش ارزیابی و پایداری']]},
+ profile:{label:'معرفی سازمان / توانمندی',fields:[['orgMission','مأموریت و هویت سازمان','مأموریت، حوزه فعالیت، ساختار و محدوده خدمت'],['orgCapacity','ظرفیت‌ها و منابع قابل اثبات','تیم، تجهیزات، زیرساخت، مجوزها و منابع'],['orgEvidence','شواهد اعتبار و عملکرد','سوابق، مشتریان/کارفرمایان، نتایج و گواهی‌ها'],['orgDifferentiators','تمایز و ارزش پیشنهادی','مزیت قابل اثبات نسبت به گزینه‌های جایگزین']]},
+ concept:{label:'یادداشت مفهومی / معرفی فرصت',fields:[['conceptRationale','منطق و ضرورت ایده','چرا ایده اکنون ارزش بررسی دارد؟'],['conceptApproach','رویکرد اولیه و فرضیه اصلی','راه‌حل در سطح مفهوم، نه طراحی تفصیلی'],['conceptStakeholders','ذی‌نفعان و حمایت موردنیاز','ذی‌نفعان اولیه، شریک‌ها و اقدام بعدی مورد انتظار']]},
+};
+function activeTypes(){
+ const text=[get('domain'),get('nature'),get('idea'),get('title'),get('problem'),get('selfDoc'),group('goal').join(' ')].join(' ').toLowerCase();
+ const t=[];
+ const add=(key,rx)=>{if(rx.test(text))t.push(key)};
+ add('research',/پژوهش|علمی|دانشگاه|تحقیق|مقاله|فرضیه|مطالعه|research proposal/);
+ add('business',/کسب.?وکار|تجار|بازار|مشتری|فروش|خدمت|شرکت|محصول|business proposal/);
+ add('investment',/سرمایه.?گذار|سرمایه.?گذاری|بازده|سهام|جذب سرمایه|investment proposal|business plan/);
+ add('technical',/فناور|فنی|سامانه|نرم.?افزار|دیجیتال|زیرساخت|مهندس|تجهیز|technical proposal/);
+ add('grant',/حمایت|گرنت|یارانه|کمک.?هزینه|صندوق|تأمین مالی|funding proposal|grant proposal/);
+ add('partnership',/مشارکت|همکار|شریک|تفاهم|کنسرسیوم|partnership proposal|joint venture/);
+ add('project',/پروژه|اجرا|راه.?اندازی|ایجاد|توسعه|پیاده|project proposal|implementation plan/);
+ add('feasibility',/امکان.?سنجی|توجیه اقتصادی|feasibility study|business case/);
+ add('tender',/مناقصه|مزایده|درخواست پیشنهاد|rfp|rfq|tender|bid proposal/);
+ add('policy',/سیاست.?گذاری|سیاست عمومی|راهبردی|آیین.?نامه|policy proposal/);
+ add('social',/اجتماعی|توسعه.?ای|خیریه|جامعه هدف|اثر اجتماعی|social proposal/);
+ add('profile',/پروفایل سازمانی|معرفی سازمان|بیانیه توانمندی|capability statement|company profile|portfolio/);
+ add('concept',/یادداشت مفهومی|معرفی فرصت|concept note|opportunity brief/);
+ return [...new Set(t.length?t:['project'])];
+}
+function ensureSpecial(){
+ const box=$('#specialFields');
+ // Preserve answers for a specialization even when its conditional fields are temporarily hidden.
+ box.querySelectorAll('[data-k]').forEach(e=>{state.specialValues[e.dataset.k]=e.value;});
+ const types=activeTypes();
+ $('#conditional').textContent='مسیرهای تخصصی محتمل (تشخیص مقدماتی و قابل بازبینی): '+types.map(t=>special[t].label).join('، ')+'. این سرنخ‌ها تشخیص قطعی نیستند؛ می‌توانید نوع سند را در مرحله اول اصلاح کنید.';
+ let markup='';
+ types.forEach(t=>special[t].fields.forEach(([k,l,h])=>{
+   const v=state.specialValues[k]??get(k);
+   markup+=`<div class="field"><label>${l}<span class="hint">${h}</span></label><textarea data-k="${k}" placeholder="در صورت اطلاع وارد کنید...">${esc(v)}</textarea></div>`;
+ }));
+ box.innerHTML=markup;
+ box.querySelectorAll('[data-k]').forEach(e=>e.addEventListener('input',()=>{state.specialValues[e.dataset.k]=e.value;update();}));
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function getAll(){let o={};$$('[data-k]').forEach(e=>o[e.dataset.k]=e.value);o.goals=group('goal');o.quality=checks();o.specialAnswers={...state.specialValues};$$('#specialFields [data-k]').forEach(e=>o.specialAnswers[e.dataset.k]=e.value);return o}
+function filledCount(){let vals=$$('[data-k]').map(e=>e.value.trim()).filter(Boolean);return vals.length}
+function allFieldCount(){return $$('[data-k]').length}
+function diagnose(){
+ const types=activeTypes(),d=types.map(t=>special[t].label).join(' + '),goals=group('goal'),issues=[],contradictions=[];
+ const financialRelevant=types.some(t=>['business','investment','grant','project','tender','feasibility'].includes(t))||/بودجه|سرمایه|هزینه|پرداخت|تأمین مالی/.test(get('ask'));
+ const executionRelevant=types.some(t=>['project','technical','investment','grant','tender','social','feasibility'].includes(t));
+ if(!get('title')&&!get('idea'))issues.push('عنوان یا شرح اولیه موضوع ثبت نشده است.');
+ if(!get('problem'))issues.push('مسئله، نیاز یا فرصت هنوز توضیح داده نشده است.');
+ if(!get('audience')&&!get('audienceType'))issues.push('مخاطب یا گروه تصمیم‌گیرنده مشخص نشده است.');
+ if(!goals.length&&!get('ask'))issues.push('هدف ارائه یا درخواست نهایی روشن نیست.');
+ if(!get('solution')&&!get('outputDescription'))issues.push('راهکار یا خروجی پیشنهادی تعریف نشده است.');
+ if(!get('generalObjective')&&!get('specificObjectives'))issues.push('اهداف کلی یا اختصاصی ثبت نشده‌اند.');
+ if(executionRelevant&&!get('method')&&!get('phases'))issues.push('روش یا مراحل اجرا (در صورت نیاز) مشخص نشده است.');
+ if(financialRelevant&&!get('budget')&&!get('budgetDetails')&&!get('resources'))issues.push('اطلاعات مالی/منابع هنوز ثبت نشده است؛ اگر برآورد ممکن نیست، صریحاً «نیازمند برآورد» درج کنید.');
+ if(!get('evidence')&&!get('sources'))issues.push('شواهد و منابع پشتیبان ثبت نشده‌اند؛ ادعاهای مهم باید راستی‌آزمایی شوند.');
+ if(executionRelevant&&!get('risks'))issues.push('ریسک‌ها و پاسخ‌های پیشنهادی هنوز ثبت نشده‌اند.');
+ if(/ایده خام/.test(get('maturity'))&&(/آماده اجرا|استقرار|تحویل نهایی/.test(get('phases')+' '+get('implementation'))))contradictions.push('بلوغ پروژه «ایده خام» است اما فعالیت اجرایی/تحویل نهایی ثبت شده؛ سطح بلوغ یا شرح مراحل را بازبینی کنید.');
+ if(/هنوز مشخص نیست/.test(get('audienceType'))&&get('audience'))contradictions.push('نوع مخاطب نامشخص انتخاب شده ولی نام مخاطب درج شده است؛ نوع سازمان را تعیین کنید.');
+ if(/غیردرخواستی/.test(get('solicitation'))&&/RFP|RFQ|فراخوان رسمی|مناقصه/i.test(get('guidelines')))contradictions.push('ارتباط غیردرخواستی انتخاب شده اما به RFP/فراخوان رسمی اشاره شده؛ مبنای درخواست را روشن کنید.');
+ if(/پروپوزال پژوهشی/.test(get('selfDoc'))&&!types.includes('research'))contradictions.push('نوع سند انتخابی پژوهشی است، اما در داده‌های فعلی سرنخ روشن پژوهشی دیده نمی‌شود.');
+ if(/نیازمند برآورد/.test(get('budget'))&&get('budgetDetails')&&/مبلغ قطعی|نهایی|تأییدشده/.test(get('budgetDetails')))contradictions.push('بودجه نیازمند برآورد اعلام شده اما جزئیات، مبلغ قطعی را القا می‌کند؛ وضعیت اعداد را یکسان‌سازی کنید.');
+ if(/Business Plan|طرح کسب.?وکار/.test(get('selfDoc'))&&/فقط فروش یک خدمت|یک قرارداد مشخص/.test(get('idea')+' '+get('problem')))contradictions.push('ممکن است Business Proposal برای یک معامله مشخص مناسب‌تر از Business Plan جامع باشد؛ هدف سند را بررسی کنید.');
+ return {types,d,issues,contradictions,financialRelevant,executionRelevant};
+}
+function renderLive(){
+ let a=filledCount(),n=allFieldCount(),pct=n?Math.round(a/n*100):0,d=diagnose(),all=d.issues.length+d.contradictions.length;
+ $('#percent').textContent=pct+'٪';$('#filled').textContent=a+' از '+n;$('#issues').textContent=all;$('#docType').textContent=d.d||'در انتظار داده';$('#progress').style.width=pct+'%';$('#sideProgress').style.width=pct+'%';
+ $('#liveAnalysis').innerHTML=`<div class="statusrow"><span class="pill ${all?'warn':'good'}">${all?'نیازمند تکمیل':'وضعیت اولیه مناسب'}</span><span class="pill">${d.types.length} مسیر تخصصی</span></div><b>موارد ناقص:</b><ul>${d.issues.slice(0,6).map(x=>'<li>'+esc(x)+'</li>').join('')||'<li>خلأ اصلی شناسایی نشد.</li>'}</ul>${d.contradictions.length?'<b>تناقض‌های احتمالی:</b><ul>'+d.contradictions.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':''}`;
+ let rec=d.types.map(t=>`<div class="reco"><strong>${special[t].label}</strong><small>${t==='research'?'سؤالات، شکاف دانش، روش تحقیق، جامعه و نمونه، تحلیل و اخلاق پژوهش':t==='business'?'مشتری، بازار، رقبا، مدل درآمدی و اقتصاد واحد':t==='investment'?'ساختار سرمایه، جریان نقدی، بازده و سناریوهای ریسک':t==='technical'?'معماری، نیازمندی‌ها، امنیت، یکپارچگی و آزمون':t==='grant'?'شرایط احراز، گروه هدف، اثرگذاری و آورده متقاضی':t==='partnership'?'نقش طرفین، منافع مشترک، حکمرانی و مالکیت فکری':'مراحل، تحویل‌دادنی‌ها، مسئولیت و کنترل تغییرات'}</small></div>`).join('');
+ $('#recommendations').innerHTML=rec||'هنوز داده کافی برای پیشنهاد وجود ندارد.';
+ $('#quickList').innerHTML=['عنوان و ایده','مسئله و ضرورت','مخاطب و تصمیم‌گیرنده','هدف و درخواست مشخص','راهکار و محدوده','روش، زمان و منابع','شواهد و ریسک','خروجی و شاخص موفقیت'].map(x=>`<div class="metric"><span>${x}</span><strong>${quickOk(x)?'✓':'○'}</strong></div>`).join('');
+ $$('.stepbtn').forEach((b,i)=>{b.classList.toggle('active',i===state.step);b.classList.toggle('done',i<state.step)});
+}
+function quickOk(x){let map={'عنوان و ایده':['title','idea'],'مسئله و ضرورت':['problem','consequence'],'مخاطب و تصمیم‌گیرنده':['audience','audienceType'],'هدف و درخواست مشخص':['ask'],'راهکار و محدوده':['solution','inScope'],'روش، زمان و منابع':['method','duration','resources'],'شواهد و ریسک':['evidence','risks'],'خروجی و شاخص موفقیت':['deliverables','kpis']};return map[x].some(k=>get(k))}
+function update(){renderLive()}
+function go(i){state.step=Math.max(0,Math.min(3,i));$$('.stage').forEach((e,j)=>e.classList.toggle('hidden',j!==state.step));$('#outputPanel').classList.add('hidden');$('#nextBtn').textContent=state.step===3?'تولید پرامپت جامع':'مرحله بعد';if(state.step===1)ensureSpecial();renderLive();window.scrollTo({top:0,behavior:'smooth'})}
+function prev(){if(state.step>0)go(state.step-1)}
+function next(){if(state.step<3){go(state.step+1)}else generatePrompt()}
+function generatePrompt(){
+ let d=diagnose(),o=getAll(),lines=[];
+ const add=(label,key)=>{if(o[key])lines.push(`### ${label}\n${o[key]}`)};
+ let typeNames=d.types.map(t=>special[t].label+' ('+t+')').join('، ');
+ let allSpecial=[];d.types.forEach(t=>special[t].fields.forEach(([k,l])=>{if(o[k])allSpecial.push(`${l}: ${o[k]}`)}));
+ let missing=d.issues.concat(d.contradictions);
+ let sections=[
+ ['عنوان','title'],['شرح ایده','idea'],['بلوغ و مرحله فعلی','maturity'],['مرحله فعلی فرایند','current'],['حوزه','domain'],['ماهیت','nature'],['مسئله / نیاز / فرصت','problem'],['پیامد وضعیت موجود','consequence'],['فوریت','urgency'],['محدوده جغرافیایی','location'],['مخاطب','audience'],['نوع مخاطب','audienceType'],['تصمیم‌گیرنده','decisionMaker'],['نوع ارتباط','solicitation'],['درخواست نهایی','ask'],['نوع سند موردنظر کاربر','selfDoc'],
+ ['راهکار','solution'],['شرح خروجی','outputDescription'],['هدف کلی','generalObjective'],['اهداف اختصاصی','specificObjectives'],['گروه هدف','targetGroups'],['ذی‌نفعان','stakeholders'],['داخل محدوده','inScope'],['خارج محدوده','outScope'],['روش‌شناسی','method'],['مراحل','phases'],['منابع انسانی','humanResources'],['منابع فنی','technicalResources'],['منابع مالی','resources'],['پایداری','sustainability'],['مدت','duration'],['پیش‌نیازها','dependencies'],['ریسک‌ها','risks'],['امکان‌سنجی','feasibility'],
+ ['پیشنهاددهنده','proposer'],['مسئول تماس','contact'],['توانمندی','capability'],['سوابق','trackRecord'],['نیازهای مخاطب','audienceNeeds'],['ارزش پیشنهادی','value'],['منافع','benefits'],['شواهد','evidence'],['منابع اطلاعاتی','sources'],['خروجی‌ها','deliverables'],['پیامدها و اثر','outcomes'],['شاخص‌ها','kpis'],['بودجه','budget'],['مدل تأمین مالی','fundingModel'],['جزئیات بودجه','budgetDetails'],['تعهدات','commitments'],['شرایط','conditions'],['الزامات مخاطب','guidelines'],['پیوست‌ها','appendices'],
+ ['برنامه اجرایی','implementation'],['حاکمیت','governance'],['مسئولیت‌ها','responsibilities'],['نقاط عطف','milestones'],['پایش','monitoring'],['معیار پذیرش','acceptance'],['آموزش و پشتیبانی','training'],['مدیریت تغییر','changeManagement'],['مسائل باز','openIssues']
+ ];
+ sections.forEach(([l,k])=>{if(o[k])lines.push(`### ${l}\n${o[k]}`)});
+ if(allSpecial.length)lines.push('### اطلاعات تخصصی مسیرهای فعال\n'+allSpecial.join('\n'));
+ let prompt=`نقش شما: مشاور ارشد طراحی طرح، امکان‌سنجی و تدوین پروپوزال تخصصی در حوزه مرتبط با پروژه. بر اساس داده‌های زیر یک سند حرفه‌ای، دقیق، منسجم، بصری و قابل تصمیم‌گیری تهیه کن.\n\n## قواعد الزامی\n۱) ابتدا نوع سند را مستقل از انتخاب اولیه کاربر ارزیابی کن. تشخیص فعلی سامانه صرفاً سرنخ اولیه مبتنی بر کلیدواژه‌هاست و حکم قطعی یا طبقه‌بندی استاندارد رسمی نیست. تشخیص را با هدف، مخاطب، درخواست، ماهیت کار و اسناد مرجع راستی‌آزمایی کن؛ اگر چند نوع سند لازم است، سند اصلی و اسناد مکمل را با دلیل مشخص کن.\n۲) میان Idea، Plan، Proposal و Implementation Plan تمایز بگذار. متن پیشنهاد باید تصمیم یا اقدام مورد انتظار از مخاطب را روشن کند.\n۳) هیچ داده، آمار، منبع، عنوان مقاله، پیوند، سابقه، قیمت، نام، نتیجه، نقل‌قول یا واقعیت تأییدنشده‌ای را جعل نکن. منابع را فقط پس از بررسی واقعی معرفی کن؛ اگر دسترسی به وب یا سند وجود ندارد، صریحاً بگو. هر خلأ را «نیازمند تکمیل/راستی‌آزمایی» و هر فرض را با مالک، دلیل و اثر آن ثبت کن. داده کاربر را بدون اجازه به منبع بیرونی ارسال نکن.\n۴) تناقض‌های احتمالی زیر را حل‌شده فرض نکن؛ در بخش پرسش‌های باز، اثر هر تناقض و راه رفع آن را بنویس.\n۵) ساختار را با حوزه، هدف، مخاطب، نوع تصمیم، فراخوان و دستورالعمل دریافت‌کننده تطبیق بده. هیچ ساختار واحدی برای همه انواع پروپوزال اجباری نیست.\n۶) مسئله را با شواهد، ضرورت را با پیامدهای وضعیت موجود، اهداف را با مسئله، روش را با اهداف، بودجه را با فعالیت‌ها و خروجی‌ها، و شاخص‌ها را با نتایج پیوند بده. میان Budget، Cost Estimate و Financial Model تفاوت بگذار؛ برای هر ردیف هزینه، شرح، مقدار، هزینه واحد، هزینه کل، واحد پول و مبنای محاسبه را مطالبه کن و اعداد نامعلوم را نساز.\n۷) Output، Outcome و Impact را تفکیک کن. KPI باید تعریف، خط مبنا، مقدار هدف، روش سنجش، منبع داده و دوره پایش داشته باشد؛ مقادیر ناموجود را اختراع نکن.\n۸) برای هر فعالیت کلیدی، زمان، مسئول، منابع و خروجی را تا حد اطلاعات موجود مشخص کن. ریسک‌ها را همراه احتمال/اثر و راهکار پاسخ تحلیل کن.\n۹) منافع را متناسب با اولویت مخاطب توضیح بده؛ درخواست نهایی، تعهدات دو طرف، محدوده داخل/خارج، مفروضات، محدودیت‌ها و موارد مذاکره را صریح کن.\n۱۰) اگر پژوهشی است، شکاف دانش، پرسش/فرضیه، پیشینه، طرح تحقیق، جامعه/نمونه، ابزار، تحلیل، اعتبار/روایی و اخلاق را پوشش بده. اگر تجاری است، مشتری، بازار، رقبا، ارزش پیشنهادی، مدل درآمد و اقتصاد کسب‌وکار را پوشش بده. اگر سرمایه‌گذاری است، ساختار سرمایه، جریان نقدی، سناریوها، بازده و ریسک را با فرضیات شفاف بیاور. اگر فنی است، معماری، نیازمندی‌ها، امنیت، یکپارچگی، آزمون و نگهداری را پوشش بده. اگر حمایتی است، انطباق با شرایط نهاد، گروه هدف، اثر و پایداری را پوشش بده. اگر مشارکتی است، نقش‌ها، آورده‌ها، منافع، حکمرانی، مالکیت فکری و خروج را روشن کن.\n۱۱) اگر اطلاعات کافی نیست، به‌جای پرکردن خیالی، نسخه پیش‌نویس مشروط تهیه کن و پرسش‌های اولویت‌دار را در ابتدای سند یا بخش جدا بیاور.\n\n## تشخیص اولیه سامانه\n- مسیرهای فعال: ${typeNames||'نامشخص'}\n- اهداف انتخاب‌شده: ${o.goals.join('، ')||'ثبت نشده'}\n- نوع سند انتخابی کاربر: ${o.selfDoc||'واگذار شده به تشخیص تخصصی'}\n- موارد ناقص و تناقض‌های شناسایی‌شده: ${missing.join(' | ')||'مورد برجسته‌ای شناسایی نشد'}\n\n## اطلاعات پروژه (عیناً مبنای تحلیل قرار بده)\n${lines.join('\n\n')||'اطلاعاتی ثبت نشده است.'}\n\n## ساختار و خروجی مورد انتظار\nالف) یک عنوان دقیق و حرفه‌ای برای سند پیشنهاد بده.\nب) در ابتدای کار «تشخیص نوع سند و دلیل انتخاب» و در صورت لزوم اسناد مکمل را ارائه کن.\nج) یک «خلاصه مدیریتی» تصمیم‌ساز شامل مسئله، راهکار، ارزش، منابع کلیدی و درخواست نهایی بنویس؛ خلاصه را پس از تحلیل سایر بخش‌ها تدوین کن.\nد) متن اصلی را با ساختار متناسب شامل صفحه عنوان، مقدمه/زمینه، بیان مسئله، شواهد و تحلیل، ضرورت، اهداف، راهکار، دامنه، روش‌شناسی، برنامه اجرا، خروجی‌ها و پیامدها، زمان‌بندی، تیم و حکمرانی، منابع و بودجه، ریسک‌ها، پایش و ارزیابی، توانمندی پیشنهاددهنده، درخواست نهایی، منابع و پیوست‌ها سازمان‌دهی کن. بخش‌های نامرتبط را حذف یا با بخش تخصصی جایگزین کن.\nهـ) جداول لازم برای زمان‌بندی، مسئولیت‌ها، بودجه، ریسک و KPI را ایجاد کن؛ فقط داده‌های موجود را درج و خانه‌های نامشخص را علامت‌گذاری کن.\nو) در انتها «موارد نیازمند تصمیم»، «فرضیات»، «اطلاعات ناقص»، «تناقض‌ها»، «پیشنهادهای تقویت مستندات» و «چک‌لیست کنترل کیفیت» را بیاور. الزامات RFP، فراخوان، قرارداد و قالب اجباری مخاطب بر الگوی عمومی اولویت دارند. Company Profile، Capability Statement، Portfolio، Concept Note، Opportunity Brief، Feasibility Study، White Paper، Business Case، Business Plan، Proposal، Request Letter، Pitch Deck، One Pager، Action Plan، Roadmap، SOW و MoU را با هم اشتباه نگیر؛ نوع سند را بر اساس کارکرد واقعی انتخاب کن.\nز) لحن رسمی، حرفه‌ای، روشن و متناسب با مخاطب باشد؛ از ادعاهای تبلیغاتی و تکرار پرهیز کن.\n\n## قالب تحویل — الزام قطعی\nپیش از نگارش، در صورت وجود ابهام مؤثر، حداکثر ۷ سؤال اولویت‌دار را یک‌به‌یک و مکالمه‌ای مطرح کن؛ اگر کاربر خواست با داده موجود ادامه بده، پیش‌نویس مشروط بساز. پس از تأیید معماری و محتوای سند، پروپوزال نهایی را در قالب یک فایل HTML مستقل، کامل و قابل ویرایش مستقیم در مرورگر تولید کن. تمام CSS و JavaScript را داخل همان فایل قرار بده؛ به هیچ کتابخانه، فونت، تصویر، API یا منبع اینترنتی وابسته نباش. صفحه راست‌چین و فارسی‌محور باشد و طراحی بصری حرفه‌ای، سلسله‌مراتب روشن، فهرست مطالب، سربرگ و پابرگ، جداول خوانا، کارت‌های خلاصه، نمودارهای ساده در صورت امکان و نمایش مناسب چاپ داشته باشد. امکان ویرایش مستقیم متن در مرورگر (contenteditable)، ذخیره نسخه HTML از طریق دکمه، چاپ/ذخیره PDF از مرورگر و بازنشانی ویرایش‌ها فراهم شود. در نسخه HTML نهایی، داده‌های ساختگی یا فرضی را به‌عنوان واقعیت نمایش نده. فقط کد کامل HTML را در خروجی نهایی تحویل بده و هیچ توضیحی بیرون از کد ننویس.`;
+ $('#promptOutput').value=prompt;
+ $('#outputStatus').innerHTML=`<span class="pill good">${d.types.length} مسیر تخصصی شناسایی شد</span><span class="pill ${d.issues.length?'warn':'good'}">${d.issues.length} مورد ناقص</span><span class="pill ${d.contradictions.length?'bad':'good'}">${d.contradictions.length} تناقض احتمالی</span><span class="pill">${lines.length} بخش اطلاعات منتقل‌شده</span>`;
+ $('#outputPanel').classList.remove('hidden');$('#outputPanel').scrollIntoView({behavior:'smooth'});$('#nextBtn').textContent='پرامپت تولید شد';
+}
+async function copyPrompt(){
+ const field=$('#promptOutput');const text=field.value;
+ try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);}else{field.focus();field.select();if(!document.execCommand('copy'))throw new Error('copy unavailable');}alert('پرامپت کپی شد.');}
+ catch(err){field.focus();field.select();alert('کپی خودکار ممکن نشد؛ متن انتخاب شده است. آن را با Ctrl+C کپی کنید.');}
+}
+function downloadPrompt(){downloadBlob($('#promptOutput').value,'proposal-studio-prompt.txt','text/plain;charset=utf-8')}
+function downloadBlob(content,name,type){
+ const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();window.setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+function downloadApp(){
+ const clone=document.documentElement.cloneNode(true);
+ clone.querySelectorAll('input,textarea,select').forEach(e=>{e.value='';e.removeAttribute('value');if(e.type==='checkbox'||e.type==='radio'){e.checked=false;e.removeAttribute('checked')}if(e.tagName==='TEXTAREA')e.textContent='';if(e.tagName==='SELECT')e.selectedIndex=0;});
+ clone.querySelectorAll('.stage').forEach((e,i)=>e.classList.toggle('hidden',i!==0));
+ clone.querySelector('#outputPanel')?.classList.add('hidden');
+ const output=clone.querySelector('#promptOutput');if(output){output.value='';output.textContent='';}
+ const source='<!DOCTYPE html>\n'+clone.outerHTML;downloadBlob(source,'Proposal-Studio-Offline.html','text/html;charset=utf-8');
+}
+function saveLocal(){
+ try{const data={schema_version:2,saved_at:new Date().toISOString(),project:getAll()};localStorage.setItem('proposalStudioData',JSON.stringify(data));alert('اطلاعات در حافظه همین مرورگر ذخیره شد. برای پشتیبان مستقل، خروجی JSON هم بگیرید.');}
+ catch(e){alert('ذخیره در مرورگر ممکن نشد (احتمالاً محدودیت فضای ذخیره‌سازی یا تنظیمات حریم خصوصی). از خروجی JSON استفاده کنید.');}
+}
+function applyProjectData(data){
+ if(!data||typeof data!=='object'||Array.isArray(data))throw new Error('ساختار داده معتبر نیست.');
+ const obj=data.project&&typeof data.project==='object'?data.project:data;
+ // Prevent previous form values from overwriting imported specialized answers.
+ $('#specialFields').innerHTML='';state.specialValues={};
+ if(obj.specialAnswers&&typeof obj.specialAnswers==='object'){Object.entries(obj.specialAnswers).forEach(([k,v])=>{if(typeof v==='string')state.specialValues[k]=v;});}
+ Object.entries(obj).forEach(([k,v])=>{
+   if(k==='goals'&&Array.isArray(v))$$('[data-group="goal"]').forEach(x=>x.checked=v.includes(x.value));
+   else if(k==='quality'&&Array.isArray(v))$$('[data-q]').forEach(x=>x.checked=v.includes(x.dataset.q));
+   else if(k!=='specialAnswers'&&k!=='schema_version'&&k!=='saved_at'&&typeof v==='string')set(k,v);
+ });
+ ensureSpecial();update();
+}
+function loadLocal(){
+ try{const raw=localStorage.getItem('proposalStudioData');if(!raw)return;const d=JSON.parse(raw);applyProjectData(d);}
+ catch(e){console.warn('Saved project could not be restored:',e);}
+}
+function exportData(){
+ const payload={schema:'proposal-studio-project',schema_version:2,exported_at:new Date().toISOString(),project:getAll()};
+ downloadBlob(JSON.stringify(payload,null,2),'proposal-studio-project.json','application/json;charset=utf-8');
+}
+function importData(ev){
+ const file=ev.target.files?.[0];if(!file)return;
+ if(file.size>5*1024*1024){alert('حجم فایل بیش از ۵ مگابایت است.');ev.target.value='';return;}
+ const reader=new FileReader();reader.onload=()=>{try{const parsed=JSON.parse(reader.result);applyProjectData(parsed);alert('اطلاعات بازیابی شد. پیش از ادامه، داده‌های بازیابی‌شده را مرور کنید.');}catch(e){alert('فایل JSON معتبر یا سازگار نیست: '+e.message);}finally{ev.target.value='';}};
+ reader.onerror=()=>{alert('خواندن فایل ممکن نشد.');ev.target.value='';};reader.readAsText(file);
+}
+
+document.addEventListener('input',e=>{if(e.target.matches('[data-k]'))update()});document.addEventListener('change',e=>{if(e.target.matches('[data-k],[data-group],[data-q]')){if(e.target.matches('[data-k]')&&state.step===0)ensureSpecial();update()}});
+loadLocal();ensureSpecial();renderLive();
+</script>
+</body></html>
