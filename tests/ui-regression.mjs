@@ -25,7 +25,8 @@ try {
   }));
   console.log("STARTUP DIAGNOSTIC", JSON.stringify(startup));
   assert.match(startup.filled, /[1-9۰-۹]/, "sample fields should be counted");
-  assert.match(startup.percent, /[1-9۰-۹]/, "completion percentage should not remain zero");
+  assert.match(startup.percent, /۱۰۰|100/, "the complete demonstration project should show 100 percent");
+  assert.deepEqual(startup.blankFields, [], "every visible sample field should have a valid selected or entered value");
   assert.match(startup.analysis, /موارد ناقص|وضعیت اولیه مناسب/, "live analysis should render");
   assert.notEqual(startup.topWidth, "0%", "top progress line should advance");
   assert.equal(startup.topWidth, startup.sideWidth, "both progress indicators should agree");
