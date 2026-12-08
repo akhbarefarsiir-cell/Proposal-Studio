@@ -930,7 +930,7 @@ function applySelectedTemplate(){
  const type=document.getElementById('templateSelect').value;
  if(!type){alert('ابتدا یک قالب آغازین انتخاب کنید.');return}
  if(filledCount()&&!confirm('قالب انتخابی جایگزین اطلاعات فعلی می‌شود. در صورت نیاز ابتدا خروجی JSON بگیرید. ادامه می‌دهید؟'))return;
- loadDemoData(type);
+ loadDemoData(type,true);
  document.getElementById('templateSelect').value='';
 }
 function clearProject(){
@@ -1072,7 +1072,9 @@ const DEMO_STRUCTURED={
   {activity:'پذیرش پایلوت',responsible:'کاربران منتخب',accountable:'مالک فرایند',consulted:'کنترل کیفیت',informed:'حامی پروژه'}
  ]
 };
-function loadDemoData(template='technical'){
+function loadDemoData(template='technical',force=false){
+ if(!force&&filledCount()>0&&!confirm('اطلاعات فعلی با داده‌های نمونه جایگزین می‌شود. در صورت نیاز ابتدا خروجی JSON بگیرید. ادامه می‌دهید؟'))return;
+ state.specialValues={};
  Object.entries(DEMO_DATA).forEach(([key,value])=>set(key,value));
  const titleByType={
   technical:'Technical & Commercial Proposal / پیشنهاد فنی و مالی',
