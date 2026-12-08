@@ -102,6 +102,22 @@ try {
   await page.evaluate(() => loadDemoData("technical", true));
   assert.match(await page.locator("#percent").textContent(), /[1-9۰-۹]/);
 
+  // Final release metadata and generated AI prompt requirements.
+  const releaseVersion = await page.locator('meta[name="application-version"]').getAttribute("content");
+  assert.equal(releaseVersion, "3.0.2", "HTML must expose the final application version");
+  await page.evaluate(() => { go(3); generatePrompt(); });
+  const generatedPrompt = await page.locator("#promptOutput").inputValue();
+  assert.ok(generatedPrompt.length > 10000, "generated prompt should contain the complete instruction set and embedded font data");
+  assert.match(generatedPrompt, /ناقص بودن فرم به‌هیچ‌وجه مجوز توقف کار/, "partial form input must still require a complete first proposal");
+  assert.match(generatedPrompt, /بدون پرسیدن سؤال و بدون انتظار برای تأیید کاربر/, "the AI must generate immediately without a question-first gate");
+  assert.match(generatedPrompt, /منوی ناوبری داخلی اجباری است/, "generated HTML must have a mandatory internal navigation menu");
+  assert.match(generatedPrompt, /#1A4350/);
+  assert.match(generatedPrompt, /داده کامل فونت Darvish/);
+  assert.match(generatedPrompt, /ذخیره \/ دانلود HTML/);
+  assert.match(generatedPrompt, /چاپ \/ ذخیره PDF/);
+  assert.doesNotMatch(generatedPrompt, /پیش از نگارش، در صورت وجود ابهام مؤثر/);
+  assert.doesNotMatch(generatedPrompt, /پس از تأیید ساختار و محتوای اصلی/);
+
   assert.deepEqual(pageErrors, [], "browser must not report uncaught JavaScript errors");
   console.log("PASS: startup, live analysis, progress lines, four stages, specialist fields, budget math, JSON validation, local save, clear and demo reload");
 } finally {
