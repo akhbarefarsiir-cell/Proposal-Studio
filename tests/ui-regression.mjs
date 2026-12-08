@@ -20,8 +20,10 @@ try {
     topWidth: document.querySelector("#progress").style.width,
     sideWidth: document.querySelector("#sideProgress").style.width,
     topAria: document.querySelector(".progress").getAttribute("aria-valuenow"),
-    sideAria: document.querySelector(".bar").getAttribute("aria-valuenow")
+    sideAria: document.querySelector(".bar").getAttribute("aria-valuenow"),
+    blankFields: [...document.querySelectorAll("[data-k]")].filter(el => el.dataset.k !== "structuredData" && !String(el.value || "").trim()).map(el => el.dataset.k)
   }));
+  console.log("STARTUP DIAGNOSTIC", JSON.stringify(startup));
   assert.match(startup.filled, /[1-9۰-۹]/, "sample fields should be counted");
   assert.match(startup.percent, /[1-9۰-۹]/, "completion percentage should not remain zero");
   assert.match(startup.analysis, /موارد ناقص|وضعیت اولیه مناسب/, "live analysis should render");
