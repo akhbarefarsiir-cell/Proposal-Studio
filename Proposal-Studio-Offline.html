@@ -706,6 +706,14 @@ function normalizeProjectData(data){
  for(const [k,v] of Object.entries(obj)){
   if(allowed.has(k)&&typeof v!=='string')throw new Error('مقدار یکی از فیلدهای فرم از نوع معتبر نیست: '+k);
  }
+ if(obj.structuredData!==undefined&&obj.structuredData!==''){
+  let parsedStructured;
+  try{parsedStructured=JSON.parse(obj.structuredData)}catch(e){throw new Error('ساختار جدول‌های بودجه، ریسک، KPI و برنامه اجرایی معتبر نیست.');}
+  if(!parsedStructured||typeof parsedStructured!=='object'||Array.isArray(parsedStructured))throw new Error('داده‌های ساختاریافته باید یک شیء JSON باشند.');
+  for(const key of ['budget','risks','kpis','evidence','timeline','raci']){
+   if(parsedStructured[key]!==undefined&&(!Array.isArray(parsedStructured[key])||!parsedStructured[key].every(row=>row&&typeof row==='object'&&!Array.isArray(row))))throw new Error('ساختار جدول '+key+' معتبر نیست.');
+  }
+ }
  return obj;
 }
 function applyProjectData(data){
