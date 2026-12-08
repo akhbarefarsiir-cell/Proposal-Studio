@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "proposal-studio-local": {
+      "command": "node",
+      "args": [
+        "./integrations/mcp-server/server.mjs"
+      ],
+      "env": {
+        "PROPOSAL_STUDIO_DATA_DIR": "./local-data"
+      }
+    }
+  }
+}
