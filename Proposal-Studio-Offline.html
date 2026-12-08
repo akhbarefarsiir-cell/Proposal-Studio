@@ -839,11 +839,11 @@ function updateBudgetSummary(){
 }
 function addStructuredRow(type){
  if(!STRUCTURED_CONFIG[type])return;
- structured[type].push(structuredBlank(type));persistStructured();renderStructured();
+ structured[type].push(structuredBlank(type));persistStructured();renderStructured();update();
 }
 function removeStructuredRow(type,index){
  if(!structured[type])return;
- structured[type].splice(index,1);persistStructured();renderStructured();
+ structured[type].splice(index,1);persistStructured();renderStructured();update();
 }
 document.addEventListener('input',event=>{
  const el=event.target;
@@ -860,6 +860,7 @@ document.addEventListener('input',event=>{
   const tr=el.closest('tr'),cell=tr?.querySelector('.row-total');
   if(cell)cell.textContent=String((Number(structured.risks[index].probability)||0)*(Number(structured.risks[index].impact)||0));
  }
+ update();
 });
 
 /* ===== Phase 3: local project library, version snapshots and templates ===== */
