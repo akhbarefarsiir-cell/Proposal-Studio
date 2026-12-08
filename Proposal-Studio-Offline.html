@@ -760,7 +760,7 @@ function importData(ev){
 }
 
 document.addEventListener('input',e=>{if(e.target.matches('[data-k]'))update()});document.addEventListener('change',e=>{if(e.target.matches('[data-k],[data-group],[data-q]')){if(e.target.matches('[data-k]')&&state.step===0)ensureSpecial();update()}});
-ensureSpecial();renderLive();
+/* Startup is deferred until structured state and demo data are initialized. */
 
 /* ===== Phase 2: structured registers ===== */
 const STRUCTURED_CONFIG={
