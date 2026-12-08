@@ -1,6 +1,6 @@
 # نصب Skill در Claude Code
 
-1. پوشه integrations/claude-skill را به‌عنوان یک Skill در ساختار Skillهای Claude Code قرار دهید یا فایل SKILL.md را در مسیر Skill موجود کپی کنید.
+1. Skill از قبل در مسیر .claude/skills/proposal-studio/SKILL.md قرار گرفته است؛ اگر مخزن را در Claude Code باز کنید، این مسیر پروژه‌ای در دسترس خواهد بود. نسخه مرجع آن در integrations/claude-skill/SKILL.md نیز نگهداری می‌شود.
 2. برای استفاده از ابزارهای پروژه، MCP server را مطابق README پوشه integrations/mcp-server نصب و در تنظیمات Claude Code ثبت کنید.
 3. پس از راه‌اندازی، اتصال MCP را بررسی کنید و فقط پروژه‌ای را باز کنید که کاربر مشخص کرده است.
 4. برای هر پروژه جدید، ابتدا هدف، مخاطب، تصمیم مورد انتظار و شواهد را تشخیص دهید؛ سپس ساختار سند را پیشنهاد کنید.
