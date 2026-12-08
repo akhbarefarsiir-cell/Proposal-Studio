@@ -1,0 +1,99 @@
+import assert from "node:assert/strict";
+import { chromium } from "playwright";
+
+const baseURL = process.env.BASE_URL || "http://127.0.0.1:4173/Proposal-Studio-Offline.html";
+const browser = await chromium.launch({ headless: true });
+const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+const pageErrors = [];
+page.on("pageerror", error => pageErrors.push(error.message));
+
+try {
+  await page.goto(baseURL, { waitUntil: "load" });
+  await page.waitForSelector("#liveAnalysis");
+
+  // Startup: demo data, live diagnosis and both progress indicators must render.
+  const startup = await page.evaluate(() => ({
+    filled: document.querySelector("#filled").textContent,
+    percent: document.querySelector("#percent").textContent,
+    analysis: document.querySelector("#liveAnalysis").textContent,
+    topWidth: document.querySelector("#progress").style.width,
+    sideWidth: document.querySelector("#sideProgress").style.width,
+    topAria: document.querySelector(".progress").getAttribute("aria-valuenow"),
+    sideAria: document.querySelector(".bar").getAttribute("aria-valuenow")
+  }));
+  assert.match(startup.filled, /[1-9۰-۹]/, "sample fields should be counted");
+  assert.match(startup.percent, /[1-9۰-۹]/, "completion percentage should not remain zero");
+  assert.match(startup.analysis, /موارد ناقص|وضعیت اولیه مناسب/, "live analysis should render");
+  assert.notEqual(startup.topWidth, "0%", "top progress line should advance");
+  assert.equal(startup.topWidth, startup.sideWidth, "both progress indicators should agree");
+  assert.equal(startup.topAria, startup.sideAria, "accessible progress values should agree");
+
+  // Editing a field must update diagnosis and progress immediately.
+  const before = startup.filled;
+  await page.locator('textarea[data-k="idea"]').fill("تغییر آزمایشی برای بررسی تحلیل زنده");
+  const after = await page.locator("#filled").textContent();
+  assert.notEqual(after, before, "editing a field should refresh the live completion count");
+
+  // All four workflow stages must be navigable in both directions.
+  for (let step = 0; step < 4; step++) {
+    await page.locator('.stepbtn[data-step="' + step + '"]').click();
+    assert.equal(await page.locator(".stage").nth(step).isVisible(), true, "stage " + step + " should be visible");
+  }
+  await page.locator('.stepbtn[data-step="0"]').click();
+
+  // Specialist fields must appear after changing the selected document type.
+  await page.locator('select[data-k="selfDoc"]').selectOption({ label: /Feasibility Study/ });
+  await page.locator(".stepbtn[data-step='1']").click();
+  assert.ok(await page.locator('#specialFields textarea[data-k="feasibilityMarket"]').count(), "feasibility specialist fields should be rendered");
+
+  // Structured tables: add/edit row and verify budget calculation.
+  await page.evaluate(() => addStructuredRow("budget"));
+  const budgetInputs = page.locator('#budgetRows input[data-field="quantity"]');
+  const budgetIndex = await budgetInputs.count() - 1;
+  await budgetInputs.nth(budgetIndex).fill("2");
+  const costs = page.locator('#budgetRows input[data-field="unitCost"]');
+  await costs.nth(budgetIndex).fill("10");
+  const row = page.locator("#budgetRows tr").nth(budgetIndex);
+  assert.match(await row.locator(".row-total").textContent(), /۲۰|20/, "budget row total should equal quantity times unit cost");
+
+  // Import normalization must accept v4 and reject malformed structured registers.
+  const importCheck = await page.evaluate(() => {
+    const valid = normalizeProjectData({
+      schema: "proposal-studio-project",
+      schema_version: 4,
+      project: { title: "Regression test", idea: "Test", specialAnswers: {}, structuredData: JSON.stringify({ budget: [{ category: "Test" }] }) }
+    });
+    let rejected = false;
+    try {
+      normalizeProjectData({
+        schema: "proposal-studio-project",
+        schema_version: 4,
+        project: { title: "Bad", structuredData: "{broken" }
+      });
+    } catch { rejected = true; }
+    return { title: valid.title, rejected };
+  });
+  assert.equal(importCheck.title, "Regression test");
+  assert.equal(importCheck.rejected, true, "invalid structured JSON must be rejected");
+
+  // Local save and restore should preserve project data.
+  const saved = await page.evaluate(() => {
+    state.projectId = null;
+    return saveLocalProject(false);
+  });
+  assert.equal(saved, true, "local project should save");
+  const libraryCount = await page.evaluate(() => readLocalLibrary().length);
+  assert.ok(libraryCount >= 1, "saved project should exist in local library");
+
+  // Clearing and reloading the sample must work without selector errors.
+  page.on("dialog", dialog => dialog.accept());
+  await page.evaluate(() => clearProject());
+  assert.match(await page.locator("#percent").textContent(), /۰/);
+  await page.evaluate(() => loadDemoData("technical", true));
+  assert.match(await page.locator("#percent").textContent(), /[1-9۰-۹]/);
+
+  assert.deepEqual(pageErrors, [], "browser must not report uncaught JavaScript errors");
+  console.log("PASS: startup, live analysis, progress lines, four stages, specialist fields, budget math, JSON validation, local save, clear and demo reload");
+} finally {
+  await browser.close();
+}
