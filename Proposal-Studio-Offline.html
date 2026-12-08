@@ -356,9 +356,9 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 </section>
 <div class="actions">
  <button class="btn secondary" onclick="prev()">مرحله قبل</button>
- <div class="right"><button class="btn secondary" onclick="saveLocal()">ذخیره در این مرورگر</button><button class="btn" id="nextBtn" onclick="next()">مرحله بعد</button></div>
+ <div class="right"><button class="btn" id="nextBtn" onclick="next()">مرحله بعد</button></div>
 </div>
-<div class="footer">نسخه مستقل آفلاین · داده‌ها به اینترنت ارسال نمی‌شوند · ذخیره خودکار اختیاری در حافظه همین مرورگر</div>
+<div class="footer">نسخه مستقل آفلاین · داده‌ها به اینترنت ارسال نمی‌شوند · ذخیره و بازیابی اطلاعات فقط با اقدام مستقیم شما از طریق فایل JSON انجام می‌شود</div>
 </main>
 <aside class="side">
  <div class="sidecard"><h3>تحلیل زنده پروژه</h3><div class="metric"><span>پیشرفت تکمیل</span><strong id="percent">۰٪</strong></div><div class="bar"><span id="sideProgress"></span></div><div class="metric"><span>فیلدهای تکمیل‌شده</span><strong id="filled">۰</strong></div><div class="metric"><span>موارد نیازمند توجه</span><strong id="issues">۰</strong></div><div class="metric"><span>نوع سند محتمل</span><strong id="docType">در انتظار داده</strong></div><div id="liveAnalysis" class="livebox">با وارد کردن ایده، سامانه نوع سند و اطلاعات ناقص را تحلیل می‌کند.</div></div>
@@ -516,10 +516,6 @@ function downloadApp(){
  const output=clone.querySelector('#promptOutput');if(output){output.value='';output.textContent='';}
  const source='<!DOCTYPE html>\n'+clone.outerHTML;downloadBlob(source,'Proposal-Studio-Offline.html','text/html;charset=utf-8');
 }
-function saveLocal(){
- try{const data={schema_version:2,saved_at:new Date().toISOString(),project:getAll()};localStorage.setItem('proposalStudioData',JSON.stringify(data));alert('اطلاعات در حافظه همین مرورگر ذخیره شد. برای پشتیبان مستقل، خروجی JSON هم بگیرید.');}
- catch(e){alert('ذخیره در مرورگر ممکن نشد (احتمالاً محدودیت فضای ذخیره‌سازی یا تنظیمات حریم خصوصی). از خروجی JSON استفاده کنید.');}
-}
 function normalizeProjectData(data){
  if(!data||typeof data!=='object'||Array.isArray(data))throw new Error('ساختار فایل JSON معتبر نیست.');
  let obj=data;
@@ -565,10 +561,6 @@ function applyProjectData(data){
  });
  ensureSpecial();update();
 }
-function loadLocal(){
- try{const raw=localStorage.getItem('proposalStudioData');if(!raw)return;const d=JSON.parse(raw);applyProjectData(d);}
- catch(e){console.warn('Saved project could not be restored:',e);}
-}
 function exportData(){
  try{
   const project=getAll();
@@ -589,7 +581,6 @@ function importData(ev){
    const hasCurrent=filledCount()>0||Object.values(state.specialValues).some(v=>String(v||'').trim())||group('goal').length>0||checks().length>0;
    if(hasCurrent&&!confirm('اطلاعات فایل JSON جایگزین اطلاعات فعلی این فرم می‌شود. برای جلوگیری از حذف اطلاعات فعلی، ابتدا از آن خروجی JSON بگیرید. آیا از جایگزینی مطمئن هستید؟'))return;
    applyProjectData(project);
-   try{localStorage.setItem('proposalStudioData',JSON.stringify({schema_version:3,saved_at:new Date().toISOString(),project:getAll()}));}catch(storageError){console.warn('Imported data could not be cached locally:',storageError);}
    const count=Object.keys(project).filter(k=>typeof project[k]==='string'&&project[k].trim()).length+Object.values(project.specialAnswers||{}).filter(v=>String(v).trim()).length;
    alert('اطلاعات با موفقیت بازیابی شد. '+count+' مورد دارای محتوا به فرم منتقل شد. می‌توانید مراحل را مرور و ادامه دهید.');
   }catch(e){alert('فایل JSON معتبر یا سازگار نیست: '+e.message);}
@@ -600,6 +591,6 @@ function importData(ev){
 }
 
 document.addEventListener('input',e=>{if(e.target.matches('[data-k]'))update()});document.addEventListener('change',e=>{if(e.target.matches('[data-k],[data-group],[data-q]')){if(e.target.matches('[data-k]')&&state.step===0)ensureSpecial();update()}});
-loadLocal();ensureSpecial();renderLive();
+ensureSpecial();renderLive();
 </script>
 </body></html>
