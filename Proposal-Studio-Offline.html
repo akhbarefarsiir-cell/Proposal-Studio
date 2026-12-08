@@ -558,8 +558,8 @@ function getAll(){let o={};$$('[data-k]').forEach(e=>o[e.dataset.k]=e.value);o.g
 function structuredRowHasValue(row){return row&&typeof row==='object'&&Object.values(row).some(v=>v!==null&&v!==undefined&&String(v).trim()!=='')}
 function structuredRowCount(){return Object.values(structured).reduce((n,rows)=>n+rows.length,0)}
 function filledStructuredRowCount(){return Object.values(structured).reduce((n,rows)=>n+rows.filter(structuredRowHasValue).length,0)}
-function filledCount(){const fields=$('[data-k]').filter(e=>e.dataset.k!=='structuredData');return fields.filter(e=>e.value.trim()!=='').length+filledStructuredRowCount()}
-function allFieldCount(){return $('[data-k]').filter(e=>e.dataset.k!=='structuredData').length+structuredRowCount()}
+function filledCount(){const fields=$$('[data-k]').filter(e=>e.dataset.k!=='structuredData');return fields.filter(e=>e.value.trim()!=='').length+filledStructuredRowCount()}
+function allFieldCount(){return $$('[data-k]').filter(e=>e.dataset.k!=='structuredData').length+structuredRowCount()}
 function diagnose(){
  const types=activeTypes(),d=types.map(t=>special[t].label).join(' + '),goals=group('goal'),issues=[],contradictions=[];
  const financialRelevant=types.some(t=>['business','investment','grant','project','tender','feasibility'].includes(t))||/بودجه|سرمایه|هزینه|پرداخت|تأمین مالی/.test(get('ask'));
@@ -948,8 +948,8 @@ function applySelectedTemplate(){
 }
 function clearProject(){
  if(filledCount()&&!confirm('تمام اطلاعات فرم پاک می‌شود. اگر نسخه‌ای لازم دارید ابتدا خروجی JSON بگیرید. ادامه می‌دهید؟'))return;
- $('[data-k]').forEach(el=>{el.value=''});
- $('[data-q],[data-group]').forEach(el=>{el.checked=false});
+ $$('[data-k]').forEach(el=>{el.value=''});
+ $$('[data-q],[data-group]').forEach(el=>{el.checked=false});
  state.specialValues={};state.projectId=null;
  Object.keys(structured).forEach(k=>structured[k]=[]);
  ensureSpecial();renderStructured();persistStructured();update();go(0);
@@ -1146,7 +1146,7 @@ function loadDemoData(template='technical',force=false){
  ensureSpecial();
  Object.entries(DEMO_SPECIAL).forEach(([key,value])=>{state.specialValues[key]=value;const el=document.querySelector('[data-k="'+key+'"]');if(el)el.value=value;});
  Object.keys(structured).forEach(key=>structured[key]=JSON.parse(JSON.stringify(DEMO_STRUCTURED[key]||[])));
- $('[data-q]').forEach(el=>el.checked=true);
+ $$('[data-q]').forEach(el=>el.checked=true);
  persistStructured();renderStructured();update();go(0);
 }
 
