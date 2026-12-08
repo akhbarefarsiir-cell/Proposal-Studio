@@ -6,7 +6,7 @@
   "description": "Local MCP tools for Proposal Studio project files and AI handoff",
   "scripts": {
     "start": "node server.mjs",
-    "test": "node --test"
+    "test": "node --test && node --check server.mjs"
   },
   "engines": {
     "node": ">=20"
