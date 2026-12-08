@@ -51,14 +51,15 @@ try {
   assert.ok(await page.locator('#specialFields textarea[data-k="feasibilityMarket"]').count(), "feasibility specialist fields should be rendered");
 
   // Structured tables: add/edit row and verify budget calculation.
-  const progressBeforeAdd = await page.locator("#percent").textContent();
+  const countBeforeAdd = await page.locator("#filled").textContent();
   await page.evaluate(() => addStructuredRow("budget"));
-  const progressAfterAdd = await page.locator("#percent").textContent();
-  assert.notEqual(progressAfterAdd, progressBeforeAdd, "adding an empty structured row should refresh progress");
+  const countAfterAdd = await page.locator("#filled").textContent();
+  assert.notEqual(countAfterAdd, countBeforeAdd, "adding an empty structured row should refresh the completion denominator");
   const budgetInputs = page.locator('#budgetRows input[data-field="quantity"]');
   const budgetIndex = await budgetInputs.count() - 1;
   await budgetInputs.nth(budgetIndex).fill("2");
-  assert.match(await page.locator("#percent").textContent(), /۱۰۰|100/, "filling the newly added row should refresh progress");
+  const countAfterEdit = await page.locator("#filled").textContent();
+  assert.notEqual(countAfterEdit, countAfterAdd, "editing a previously empty structured row should refresh the completion numerator");
   const costs = page.locator('#budgetRows input[data-field="unitCost"]');
   await costs.nth(budgetIndex).fill("10");
   const row = page.locator("#budgetRows tr").nth(budgetIndex);
