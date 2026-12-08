@@ -12,6 +12,196 @@
 .wrap{max-width:1220px;margin:22px auto;padding:0 18px 90px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px}.main{min-width:0}.panel,.sidecard{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow);margin-bottom:16px}.panel h2{margin:0 0 5px;font-size:21px}.sub{color:var(--muted);font-size:13px;margin:0 0 18px}.section-title{font-size:15px;margin:22px 0 10px;padding-bottom:7px;border-bottom:1px solid var(--line)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.field{min-width:0}.field.full{grid-column:1/-1}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:5px}.hint{font-size:11px;color:var(--muted);display:block;font-weight:400}.field input,.field textarea,.field select{width:100%;border:1px solid #d8deea;border-radius:9px;background:#fff;padding:10px 11px;color:var(--ink);outline:none}.field input:focus,.field textarea:focus,.field select:focus{border-color:#7885e7;box-shadow:0 0 0 3px #7885e722}.field textarea{min-height:88px;resize:vertical}.field textarea.tall{min-height:135px}.checks{display:flex;flex-wrap:wrap;gap:8px}.check{display:flex;align-items:flex-start;gap:7px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:#fff;font-size:12px;min-width:150px;flex:1}.check input{accent-color:var(--brand);margin-top:5px}.choice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.choice label{display:flex;gap:8px;padding:11px;border:1px solid var(--line);border-radius:10px;font-size:12px;cursor:pointer}.choice input{accent-color:var(--brand)}.hidden{display:none!important}.note{border-right:4px solid #7180dd;background:#f3f5ff;padding:11px 13px;border-radius:8px;font-size:12px;color:#36417e;margin:13px 0}.warning{border-right-color:#e0a13c;background:#fff8e9;color:#754500}.statusrow{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.pill{font-size:11px;border-radius:20px;padding:4px 9px;background:#f0f2f8;color:#475467}.pill.good{background:#e8f7f0;color:#087e5b}.pill.warn{background:#fff4df;color:#945600}.pill.bad{background:#fff0ee;color:#b42318}.side{position:sticky;top:96px;align-self:start}.sidecard h3{font-size:14px;margin:0 0 10px}.metric{display:flex;justify-content:space-between;font-size:12px;padding:7px 0;border-bottom:1px solid #eff1f5}.metric strong{color:var(--brand)}.livebox{font-size:12px;color:#475467}.livebox ul{padding-right:18px;margin:6px 0}.bar{height:7px;background:#edf0f7;border-radius:9px;overflow:hidden;margin:6px 0 12px}.bar span{display:block;background:var(--brand2);height:100%;width:0}.actions{display:flex;justify-content:space-between;gap:8px;margin-top:20px;flex-wrap:wrap}.actions .right{display:flex;gap:8px}.reco{border:1px solid #dfe3fa;background:#f8f9ff;border-radius:11px;padding:13px;margin:8px 0}.reco strong{display:block}.reco small{color:var(--muted)}.prompt{width:100%;min-height:360px;direction:rtl;white-space:pre-wrap;font:12px/2 Tahoma;border:1px solid var(--line);border-radius:10px;padding:14px;background:#fbfcff}.footer{color:var(--muted);font-size:11px;text-align:center;margin:20px 0}.mini{font-size:11px;color:var(--muted)}.divider{border:0;border-top:1px solid var(--line);margin:20px 0}
 @media(max-width:900px){.wrap{grid-template-columns:1fr}.side{position:static;order:-1}.sidecard{padding:14px}.grid{grid-template-columns:1fr}.steps{gap:4px}.stepbtn{font-size:10px;padding:7px 5px}.stepbtn small{font-size:9px}.panel{padding:16px}}
 @media print{.top-actions,.sticky,.side,.actions,.btn{display:none!important}.wrap{display:block;margin:0}.panel{box-shadow:none;break-inside:avoid}}
+
+/* Reference design system: RahyabTV proposal theme */
+:root{
+ --bg:#F9F5EE;
+ --paper:#FFFCF7;
+ --ink:#1A4350;
+ --muted:#60767A;
+ --line:rgba(26,67,80,.18);
+ --brand:#1A4350;
+ --brand2:#A64932;
+ --soft:#FEEBD4;
+ --good:#276A56;
+ --warn:#8F6025;
+ --bad:#A64932;
+ --shadow:0 12px 32px rgba(26,67,80,.09);
+ --theme-primary:#1A4350;
+ --theme-cream:#FEEBD4;
+ --theme-paper:#F9F5EE;
+ --theme-accent:#A64932;
+}
+html{background:var(--theme-paper)}
+body{
+ background:var(--theme-paper);
+ color:var(--theme-primary);
+ font-family:Darvish,Tahoma,"Segoe UI",sans-serif;
+}
+.top{
+ position:relative;
+ isolation:isolate;
+ overflow:hidden;
+ background:var(--theme-primary);
+ color:var(--theme-cream);
+ border-bottom:3px solid var(--theme-cream);
+}
+.top::before{
+ content:"";
+ position:absolute;
+ z-index:-1;
+ inset:0;
+ pointer-events:none;
+ opacity:.7;
+ background:
+  radial-gradient(ellipse at 87% 14%,rgba(254,235,212,.13),transparent 34%),
+  repeating-linear-gradient(132deg,transparent 0 47px,rgba(254,235,212,.045) 48px 49px,transparent 50px 90px);
+}
+.top .eyebrow{color:var(--theme-cream);opacity:.84;letter-spacing:1px}
+.top h1{color:var(--theme-cream);letter-spacing:-.3px}
+.top p:not(.note){color:#F9F5EE}
+.top .note{
+ color:var(--theme-primary)!important;
+ background:var(--theme-cream)!important;
+ border:0;
+ border-right:5px solid var(--theme-accent);
+ border-radius:0 18px 0 18px;
+ box-shadow:0 8px 22px rgba(0,0,0,.12);
+ padding:12px 15px;
+ line-height:1.9;
+ font-size:13px;
+ font-weight:600;
+ opacity:1;
+}
+.top-actions{position:relative;z-index:1}
+.btn{
+ background:var(--theme-primary);
+ color:var(--theme-cream);
+ border-color:rgba(254,235,212,.35);
+ border-radius:0 13px 0 13px;
+ transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(0,0,0,.14)}
+.btn.secondary{
+ background:var(--theme-cream);
+ color:var(--theme-primary);
+ border-color:var(--theme-cream);
+}
+.btn.ghost{background:transparent;color:var(--theme-cream);border-color:rgba(254,235,212,.62)}
+.btn.danger{background:#fff1e9;color:#873923;border-color:#e9b9a7}
+.sticky{
+ background:rgba(249,245,238,.96);
+ border-bottom:1px solid var(--line);
+ box-shadow:0 5px 18px rgba(26,67,80,.08);
+}
+.stepbtn{
+ background:#EFE8DC;
+ color:#5F7478;
+ border-radius:0 13px 0 13px;
+}
+.stepbtn.active{
+ background:var(--theme-primary);
+ color:var(--theme-cream);
+ outline:2px solid rgba(166,73,50,.24);
+}
+.stepbtn.done{color:#276A56;background:#E6EFE8}
+.progress{background:#E8E0D4;border-radius:0 8px 0 8px}
+.progress span{background:linear-gradient(90deg,var(--theme-primary),var(--theme-accent))}
+.wrap{max-width:1260px}
+.panel,.sidecard{
+ background:var(--theme-cream);
+ border:1px solid rgba(26,67,80,.13);
+ border-radius:0 24px 0 24px;
+ box-shadow:var(--shadow);
+}
+.sidecard{background:#FFFCF7;border-radius:24px 0 24px 0}
+.panel h2,.sidecard h3{color:var(--theme-primary)}
+.panel h2{font-size:clamp(20px,2.2vw,24px);line-height:1.6}
+.sub{color:#5C7276;line-height:1.9}
+.section-title{
+ color:var(--theme-primary);
+ border-bottom:1px solid rgba(26,67,80,.23);
+ position:relative;
+}
+.section-title::after{
+ content:"";
+ display:block;
+ width:48px;
+ height:3px;
+ background:var(--theme-accent);
+ position:absolute;
+ right:0;
+ bottom:-2px;
+}
+.field label{color:var(--theme-primary)}
+.hint,.mini{color:#63777A}
+.field input,.field textarea,.field select{
+ background:#FFFCF7;
+ color:var(--theme-primary);
+ border:1px solid rgba(26,67,80,.24);
+ border-radius:0 11px 0 11px;
+}
+.field input:focus,.field textarea:focus,.field select:focus{
+ border-color:var(--theme-accent);
+ box-shadow:0 0 0 3px rgba(166,73,50,.12);
+}
+.check,.choice label{
+ background:#FFFCF7;
+ border:1px solid rgba(26,67,80,.17);
+ border-radius:0 13px 0 13px;
+ color:var(--theme-primary);
+}
+.check input,.choice input{accent-color:var(--theme-accent)}
+.note{
+ background:#F9F5EE;
+ color:var(--theme-primary);
+ border-right:4px solid var(--theme-primary);
+ border-radius:0 15px 0 15px;
+}
+.note.warning{
+ background:#F8E8D8;
+ color:#754321;
+ border-right-color:var(--theme-accent);
+}
+.pill{background:#EDE7DC;color:#355B63}
+.pill.good{background:#E4EFE7;color:#276A56}
+.pill.warn{background:#F8EAD2;color:#86571E}
+.pill.bad{background:#F5E2DA;color:#963F2C}
+.metric{border-bottom-color:rgba(26,67,80,.12)}
+.metric strong{color:var(--theme-accent)}
+.livebox{color:#476267}
+.bar{background:#E7DFD3;border-radius:0 8px 0 8px}
+.bar span{background:var(--theme-accent)}
+.reco{
+ background:#FFFCF7;
+ border:1px solid rgba(26,67,80,.18);
+ border-radius:0 18px 0 18px;
+}
+.reco strong{color:var(--theme-primary)}
+.prompt{
+ background:#FFFCF7;
+ color:#1A4350;
+ border:1px solid rgba(26,67,80,.22);
+ border-radius:0 18px 0 18px;
+ font-family:Darvish,Tahoma,"Segoe UI",sans-serif;
+}
+.footer{color:#617579}
+.divider{border-top-color:rgba(26,67,80,.2)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{
+ outline:3px solid rgba(166,73,50,.42);
+ outline-offset:2px;
+}
+@media(max-width:900px){
+ .top{padding-top:22px;padding-bottom:27px}
+ .panel,.sidecard{box-shadow:0 7px 20px rgba(26,67,80,.07)}
+}
+@media print{
+ html,body{background:#fff!important;color:#1A4350!important}
+ .panel,.sidecard{background:#fff!important;box-shadow:none!important;border:1px solid #c9d2cf}
+ .top{background:#1A4350!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .top .note{background:#FEEBD4!important;color:#1A4350!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
 </style>
 </head>
 <body>
@@ -278,7 +468,7 @@ function generatePrompt(){
  ];
  sections.forEach(([l,k])=>{if(o[k])lines.push(`### ${l}\n${o[k]}`)});
  if(allSpecial.length)lines.push('### اطلاعات تخصصی مسیرهای فعال\n'+allSpecial.join('\n'));
- let prompt=`نقش شما: مشاور ارشد طراحی طرح، امکان‌سنجی و تدوین پروپوزال تخصصی در حوزه مرتبط با پروژه. بر اساس داده‌های زیر یک سند حرفه‌ای، دقیق، منسجم، بصری و قابل تصمیم‌گیری تهیه کن.\n\n## قواعد الزامی\n۱) ابتدا نوع سند را مستقل از انتخاب اولیه کاربر ارزیابی کن. تشخیص فعلی سامانه صرفاً سرنخ اولیه مبتنی بر کلیدواژه‌هاست و حکم قطعی یا طبقه‌بندی استاندارد رسمی نیست. تشخیص را با هدف، مخاطب، درخواست، ماهیت کار و اسناد مرجع راستی‌آزمایی کن؛ اگر چند نوع سند لازم است، سند اصلی و اسناد مکمل را با دلیل مشخص کن.\n۲) میان Idea، Plan، Proposal و Implementation Plan تمایز بگذار. متن پیشنهاد باید تصمیم یا اقدام مورد انتظار از مخاطب را روشن کند.\n۳) هیچ داده، آمار، منبع، عنوان مقاله، پیوند، سابقه، قیمت، نام، نتیجه، نقل‌قول یا واقعیت تأییدنشده‌ای را جعل نکن. منابع را فقط پس از بررسی واقعی معرفی کن؛ اگر دسترسی به وب یا سند وجود ندارد، صریحاً بگو. هر خلأ را «نیازمند تکمیل/راستی‌آزمایی» و هر فرض را با مالک، دلیل و اثر آن ثبت کن. داده کاربر را بدون اجازه به منبع بیرونی ارسال نکن.\n۴) تناقض‌های احتمالی زیر را حل‌شده فرض نکن؛ در بخش پرسش‌های باز، اثر هر تناقض و راه رفع آن را بنویس.\n۵) ساختار را با حوزه، هدف، مخاطب، نوع تصمیم، فراخوان و دستورالعمل دریافت‌کننده تطبیق بده. هیچ ساختار واحدی برای همه انواع پروپوزال اجباری نیست.\n۶) مسئله را با شواهد، ضرورت را با پیامدهای وضعیت موجود، اهداف را با مسئله، روش را با اهداف، بودجه را با فعالیت‌ها و خروجی‌ها، و شاخص‌ها را با نتایج پیوند بده. میان Budget، Cost Estimate و Financial Model تفاوت بگذار؛ برای هر ردیف هزینه، شرح، مقدار، هزینه واحد، هزینه کل، واحد پول و مبنای محاسبه را مطالبه کن و اعداد نامعلوم را نساز.\n۷) Output، Outcome و Impact را تفکیک کن. KPI باید تعریف، خط مبنا، مقدار هدف، روش سنجش، منبع داده و دوره پایش داشته باشد؛ مقادیر ناموجود را اختراع نکن.\n۸) برای هر فعالیت کلیدی، زمان، مسئول، منابع و خروجی را تا حد اطلاعات موجود مشخص کن. ریسک‌ها را همراه احتمال/اثر و راهکار پاسخ تحلیل کن.\n۹) منافع را متناسب با اولویت مخاطب توضیح بده؛ درخواست نهایی، تعهدات دو طرف، محدوده داخل/خارج، مفروضات، محدودیت‌ها و موارد مذاکره را صریح کن.\n۱۰) اگر پژوهشی است، شکاف دانش، پرسش/فرضیه، پیشینه، طرح تحقیق، جامعه/نمونه، ابزار، تحلیل، اعتبار/روایی و اخلاق را پوشش بده. اگر تجاری است، مشتری، بازار، رقبا، ارزش پیشنهادی، مدل درآمد و اقتصاد کسب‌وکار را پوشش بده. اگر سرمایه‌گذاری است، ساختار سرمایه، جریان نقدی، سناریوها، بازده و ریسک را با فرضیات شفاف بیاور. اگر فنی است، معماری، نیازمندی‌ها، امنیت، یکپارچگی، آزمون و نگهداری را پوشش بده. اگر حمایتی است، انطباق با شرایط نهاد، گروه هدف، اثر و پایداری را پوشش بده. اگر مشارکتی است، نقش‌ها، آورده‌ها، منافع، حکمرانی، مالکیت فکری و خروج را روشن کن.\n۱۱) اگر اطلاعات کافی نیست، به‌جای پرکردن خیالی، نسخه پیش‌نویس مشروط تهیه کن و پرسش‌های اولویت‌دار را در ابتدای سند یا بخش جدا بیاور.\n\n## تشخیص اولیه سامانه\n- مسیرهای فعال: ${typeNames||'نامشخص'}\n- اهداف انتخاب‌شده: ${o.goals.join('، ')||'ثبت نشده'}\n- نوع سند انتخابی کاربر: ${o.selfDoc||'واگذار شده به تشخیص تخصصی'}\n- موارد ناقص و تناقض‌های شناسایی‌شده: ${missing.join(' | ')||'مورد برجسته‌ای شناسایی نشد'}\n\n## اطلاعات پروژه (عیناً مبنای تحلیل قرار بده)\n${lines.join('\n\n')||'اطلاعاتی ثبت نشده است.'}\n\n## ساختار و خروجی مورد انتظار\nالف) یک عنوان دقیق و حرفه‌ای برای سند پیشنهاد بده.\nب) در ابتدای کار «تشخیص نوع سند و دلیل انتخاب» و در صورت لزوم اسناد مکمل را ارائه کن.\nج) یک «خلاصه مدیریتی» تصمیم‌ساز شامل مسئله، راهکار، ارزش، منابع کلیدی و درخواست نهایی بنویس؛ خلاصه را پس از تحلیل سایر بخش‌ها تدوین کن.\nد) متن اصلی را با ساختار متناسب شامل صفحه عنوان، مقدمه/زمینه، بیان مسئله، شواهد و تحلیل، ضرورت، اهداف، راهکار، دامنه، روش‌شناسی، برنامه اجرا، خروجی‌ها و پیامدها، زمان‌بندی، تیم و حکمرانی، منابع و بودجه، ریسک‌ها، پایش و ارزیابی، توانمندی پیشنهاددهنده، درخواست نهایی، منابع و پیوست‌ها سازمان‌دهی کن. بخش‌های نامرتبط را حذف یا با بخش تخصصی جایگزین کن.\nهـ) جداول لازم برای زمان‌بندی، مسئولیت‌ها، بودجه، ریسک و KPI را ایجاد کن؛ فقط داده‌های موجود را درج و خانه‌های نامشخص را علامت‌گذاری کن.\nو) در انتها «موارد نیازمند تصمیم»، «فرضیات»، «اطلاعات ناقص»، «تناقض‌ها»، «پیشنهادهای تقویت مستندات» و «چک‌لیست کنترل کیفیت» را بیاور. الزامات RFP، فراخوان، قرارداد و قالب اجباری مخاطب بر الگوی عمومی اولویت دارند. Company Profile، Capability Statement، Portfolio، Concept Note، Opportunity Brief، Feasibility Study، White Paper، Business Case، Business Plan، Proposal، Request Letter، Pitch Deck، One Pager، Action Plan، Roadmap، SOW و MoU را با هم اشتباه نگیر؛ نوع سند را بر اساس کارکرد واقعی انتخاب کن.\nز) لحن رسمی، حرفه‌ای، روشن و متناسب با مخاطب باشد؛ از ادعاهای تبلیغاتی و تکرار پرهیز کن.\n\n## قالب تحویل — الزام قطعی\nپیش از نگارش، در صورت وجود ابهام مؤثر، حداکثر ۷ سؤال اولویت‌دار را یک‌به‌یک و مکالمه‌ای مطرح کن؛ اگر کاربر خواست با داده موجود ادامه بده، پیش‌نویس مشروط بساز. پس از تأیید معماری و محتوای سند، پروپوزال نهایی را حتماً در قالب یک فایل HTML مستقل، کامل، حرفه‌ای و قابل ویرایش مستقیم در مرورگر تولید کن؛ خروجی نهایی نباید صرفاً متن ساده، Markdown، تصویر، PDF غیرقابل‌ویرایش یا پیش‌نمایش باشد. تمام CSS و JavaScript ضروری را داخل همان فایل قرار بده و به هیچ کتابخانه، فونت، تصویر، API یا منبع اینترنتی وابسته نباش. صفحه فارسی و راست‌چین، واکنش‌گرا، دارای طراحی بصری حرفه‌ای، سلسله‌مراتب روشن، فهرست مطالب، سربرگ و پابرگ، جداول خوانا، کارت‌های خلاصه، نمودارهای ساده در صورت امکان و نمایش مناسب چاپ باشد.\n\n### الزامات قطعی ویرایش سند نهایی\n۱) تمام محتوای سند باید پس از تولید قابل ویرایش باشد؛ این الزام شامل عنوان اصلی و فرعی، متن همه بخش‌ها و زیربخش‌ها، خلاصه مدیریتی، پاراگراف‌ها، فهرست‌ها، عنوان و محتوای جدول‌ها، سلول‌های جدول، توضیحات شکل‌ها و نمودارها، پاورقی‌ها، سربرگ و پابرگ و متن پیوست‌هاست. هیچ بخش محتوایی را به‌صورت تصویر ثابت یا غیرقابل ویرایش ارائه نکن. از contenteditable یا سازوکار معادل و قابل اتکا استفاده کن؛ ویرایش نباید به‌هم‌ریختگی غیرقابل کنترل چیدمان ایجاد کند.\n۲) یک نوار ابزار مشخص و قابل فهم در خود سند قرار بده که دست‌کم این عملکردها را داشته باشد: «ذخیره / دانلود HTML»، «چاپ / ذخیره PDF» و «بازنشانی ویرایش‌ها». دکمه‌ها باید واقعاً کار کنند، نه اینکه صرفاً نمایشی باشند.\n۳) عملکرد «ذخیره / دانلود HTML» باید نسخه کامل و مستقل سند را با تمام ویرایش‌های اعمال‌شده توسط کاربر ذخیره کند؛ یعنی متن فعلی DOM و تغییرات contenteditable در فایل دانلودی باقی بماند. فایل ذخیره‌شده باید با باز کردن مجدد در مرورگر همچنان قابل ویرایش و دارای همین امکانات خروجی باشد. نام فایل معنادار و پسوند .html داشته باشد.\n۴) عملکرد «چاپ / ذخیره PDF» باید پنجره چاپ مرورگر را باز کند تا کاربر بتواند مقصد «Save as PDF / ذخیره به‌صورت PDF» را انتخاب کند. CSS چاپ باید صفحه‌بندی A4 مناسب، حاشیه و شکست صفحه منطقی داشته باشد؛ نوار ابزار و دکمه‌ها در نسخه چاپی نمایش داده نشوند و محتوای سند، جدول‌ها و سربرگ‌ها تا حد امکان سالم و خوانا چاپ شوند.\n۵) «بازنشانی ویرایش‌ها» باید فقط پس از تأیید کاربر، سند را به محتوای اولیه زمان تولید برگرداند. در صورت امکان، هشدار خروج از صفحه با ویرایش ذخیره‌نشده نیز نمایش بده.\n۶) تمام دکمه‌ها، ذخیره فایل HTML پس از ویرایش، چاپ و بازگشایی فایل ذخیره‌شده را بررسی کن؛ خطاهای JavaScript و دکمه‌های بی‌عملکرد قابل قبول نیستند. اگر محیط اجرا امکان آزمون واقعی PDF را نمی‌دهد، این محدودیت را صریح اعلام کن.\n\nدر نسخه HTML نهایی، داده‌های ساختگی یا فرضی را به‌عنوان واقعیت نمایش نده؛ فرض‌ها و اطلاعات نیازمند راستی‌آزمایی را با برچسب روشن مشخص کن. فقط کد کامل HTML را در خروجی نهایی تحویل بده و هیچ توضیحی بیرون از کد ننویس.`;
+ let prompt=`نقش شما: مشاور ارشد طراحی طرح، امکان‌سنجی و تدوین پروپوزال تخصصی در حوزه مرتبط با پروژه. بر اساس داده‌های زیر یک سند حرفه‌ای، دقیق، منسجم، بصری و قابل تصمیم‌گیری تهیه کن.\n\n## قواعد الزامی\n۱) ابتدا نوع سند را مستقل از انتخاب اولیه کاربر ارزیابی کن. تشخیص فعلی سامانه صرفاً سرنخ اولیه مبتنی بر کلیدواژه‌هاست و حکم قطعی یا طبقه‌بندی استاندارد رسمی نیست. تشخیص را با هدف، مخاطب، درخواست، ماهیت کار و اسناد مرجع راستی‌آزمایی کن؛ اگر چند نوع سند لازم است، سند اصلی و اسناد مکمل را با دلیل مشخص کن.\n۲) میان Idea، Plan، Proposal و Implementation Plan تمایز بگذار. متن پیشنهاد باید تصمیم یا اقدام مورد انتظار از مخاطب را روشن کند.\n۳) هیچ داده، آمار، منبع، عنوان مقاله، پیوند، سابقه، قیمت، نام، نتیجه، نقل‌قول یا واقعیت تأییدنشده‌ای را جعل نکن. منابع را فقط پس از بررسی واقعی معرفی کن؛ اگر دسترسی به وب یا سند وجود ندارد، صریحاً بگو. هر خلأ را «نیازمند تکمیل/راستی‌آزمایی» و هر فرض را با مالک، دلیل و اثر آن ثبت کن. داده کاربر را بدون اجازه به منبع بیرونی ارسال نکن.\n۴) تناقض‌های احتمالی زیر را حل‌شده فرض نکن؛ در بخش پرسش‌های باز، اثر هر تناقض و راه رفع آن را بنویس.\n۵) ساختار را با حوزه، هدف، مخاطب، نوع تصمیم، فراخوان و دستورالعمل دریافت‌کننده تطبیق بده. هیچ ساختار واحدی برای همه انواع پروپوزال اجباری نیست.\n۶) مسئله را با شواهد، ضرورت را با پیامدهای وضعیت موجود، اهداف را با مسئله، روش را با اهداف، بودجه را با فعالیت‌ها و خروجی‌ها، و شاخص‌ها را با نتایج پیوند بده. میان Budget، Cost Estimate و Financial Model تفاوت بگذار؛ برای هر ردیف هزینه، شرح، مقدار، هزینه واحد، هزینه کل، واحد پول و مبنای محاسبه را مطالبه کن و اعداد نامعلوم را نساز.\n۷) Output، Outcome و Impact را تفکیک کن. KPI باید تعریف، خط مبنا، مقدار هدف، روش سنجش، منبع داده و دوره پایش داشته باشد؛ مقادیر ناموجود را اختراع نکن.\n۸) برای هر فعالیت کلیدی، زمان، مسئول، منابع و خروجی را تا حد اطلاعات موجود مشخص کن. ریسک‌ها را همراه احتمال/اثر و راهکار پاسخ تحلیل کن.\n۹) منافع را متناسب با اولویت مخاطب توضیح بده؛ درخواست نهایی، تعهدات دو طرف، محدوده داخل/خارج، مفروضات، محدودیت‌ها و موارد مذاکره را صریح کن.\n۱۰) اگر پژوهشی است، شکاف دانش، پرسش/فرضیه، پیشینه، طرح تحقیق، جامعه/نمونه، ابزار، تحلیل، اعتبار/روایی و اخلاق را پوشش بده. اگر تجاری است، مشتری، بازار، رقبا، ارزش پیشنهادی، مدل درآمد و اقتصاد کسب‌وکار را پوشش بده. اگر سرمایه‌گذاری است، ساختار سرمایه، جریان نقدی، سناریوها، بازده و ریسک را با فرضیات شفاف بیاور. اگر فنی است، معماری، نیازمندی‌ها، امنیت، یکپارچگی، آزمون و نگهداری را پوشش بده. اگر حمایتی است، انطباق با شرایط نهاد، گروه هدف، اثر و پایداری را پوشش بده. اگر مشارکتی است، نقش‌ها، آورده‌ها، منافع، حکمرانی، مالکیت فکری و خروج را روشن کن.\n۱۱) اگر اطلاعات کافی نیست، به‌جای پرکردن خیالی، نسخه پیش‌نویس مشروط تهیه کن و پرسش‌های اولویت‌دار را در ابتدای سند یا بخش جدا بیاور.\n\n## تشخیص اولیه سامانه\n- مسیرهای فعال: ${typeNames||'نامشخص'}\n- اهداف انتخاب‌شده: ${o.goals.join('، ')||'ثبت نشده'}\n- نوع سند انتخابی کاربر: ${o.selfDoc||'واگذار شده به تشخیص تخصصی'}\n- موارد ناقص و تناقض‌های شناسایی‌شده: ${missing.join(' | ')||'مورد برجسته‌ای شناسایی نشد'}\n\n## اطلاعات پروژه (عیناً مبنای تحلیل قرار بده)\n${lines.join('\n\n')||'اطلاعاتی ثبت نشده است.'}\n\n## ساختار و خروجی مورد انتظار\nالف) یک عنوان دقیق و حرفه‌ای برای سند پیشنهاد بده.\nب) در ابتدای کار «تشخیص نوع سند و دلیل انتخاب» و در صورت لزوم اسناد مکمل را ارائه کن.\nج) یک «خلاصه مدیریتی» تصمیم‌ساز شامل مسئله، راهکار، ارزش، منابع کلیدی و درخواست نهایی بنویس؛ خلاصه را پس از تحلیل سایر بخش‌ها تدوین کن.\nد) متن اصلی را با ساختار متناسب شامل صفحه عنوان، مقدمه/زمینه، بیان مسئله، شواهد و تحلیل، ضرورت، اهداف، راهکار، دامنه، روش‌شناسی، برنامه اجرا، خروجی‌ها و پیامدها، زمان‌بندی، تیم و حکمرانی، منابع و بودجه، ریسک‌ها، پایش و ارزیابی، توانمندی پیشنهاددهنده، درخواست نهایی، منابع و پیوست‌ها سازمان‌دهی کن. بخش‌های نامرتبط را حذف یا با بخش تخصصی جایگزین کن.\nهـ) جداول لازم برای زمان‌بندی، مسئولیت‌ها، بودجه، ریسک و KPI را ایجاد کن؛ فقط داده‌های موجود را درج و خانه‌های نامشخص را علامت‌گذاری کن.\nو) در انتها «موارد نیازمند تصمیم»، «فرضیات»، «اطلاعات ناقص»، «تناقض‌ها»، «پیشنهادهای تقویت مستندات» و «چک‌لیست کنترل کیفیت» را بیاور. الزامات RFP، فراخوان، قرارداد و قالب اجباری مخاطب بر الگوی عمومی اولویت دارند. Company Profile، Capability Statement، Portfolio، Concept Note، Opportunity Brief، Feasibility Study، White Paper، Business Case، Business Plan، Proposal، Request Letter، Pitch Deck، One Pager، Action Plan، Roadmap، SOW و MoU را با هم اشتباه نگیر؛ نوع سند را بر اساس کارکرد واقعی انتخاب کن.\nز) لحن رسمی، حرفه‌ای، روشن و متناسب با مخاطب باشد؛ از ادعاهای تبلیغاتی و تکرار پرهیز کن.\n\n## قالب تحویل — الزام قطعی\nپیش از نگارش، در صورت وجود ابهام مؤثر، حداکثر ۷ سؤال اولویت‌دار را یک‌به‌یک و مکالمه‌ای مطرح کن؛ اگر کاربر خواست با داده موجود ادامه بده، پیش‌نویس مشروط بساز. پس از تأیید معماری و محتوای سند، پروپوزال نهایی را حتماً در قالب یک فایل HTML مستقل، کامل، حرفه‌ای و قابل ویرایش مستقیم در مرورگر تولید کن؛ خروجی نهایی نباید صرفاً متن ساده، Markdown، تصویر، PDF غیرقابل‌ویرایش یا پیش‌نمایش باشد. تمام CSS و JavaScript ضروری را داخل همان فایل قرار بده و به هیچ کتابخانه، فونت، تصویر، API یا منبع اینترنتی وابسته نباش. صفحه فارسی و راست‌چین، واکنش‌گرا و متناسب با موبایل و دسکتاپ باشد و از همان زبان طراحی فایل فرم Proposal Studio و فایل مرجع بصری «RahyabTV-Season-01» استفاده کند؛ صرفاً نام تم را ذکر نکن، بلکه مشخصات زیر را در CSS و اجزای واقعی سند پیاده‌سازی کن. **سامانه رنگ ثابت:** سبزآبی عمیق اصلی #1A4350، کرم گرم #FEEBD4، زمینه شیری #F9F5EE و رنگ تأکیدی آجری #A64932؛ متن روی سطوح روشن باید سبزآبی تیره و متن روی سطح سبزآبی باید کرم روشن باشد. از متن سفید یا کم‌رنگ روی زمینه سفید/روشن مطلقاً استفاده نکن و کنتراست خوانا را در همه حالت‌ها حفظ کن. **زبان بصری:** بخش‌ها با پس‌زمینه‌های متناوب شیری، کرم و در نقاط تأکیدی سبزآبی؛ کارت‌ها و پنل‌ها با گوشه‌های نامتقارن (مانند 0 24px 0 24px یا 24px 0 24px 0)، برچسب‌های هندسی با لبه مورب، خطوط جداکننده ظریف، تأکیدهای آجری محدود و تزئینات بسیار ملایم نقطه‌ای/منحنی؛ تیترها درشت و واضح، متن بدنه با فاصله خطوط کافی، جدول‌های تمیز و کارت‌های اطلاعاتی با فضای تنفس. از گرادیان‌های پررنگ، آبی/بنفش قالب قبلی، سایه‌های سنگین و شلوغی بصری پرهیز کن. اگر فونت فارسی تعبیه‌شده و مجاز فایل مرجع در دسترس است از همان استفاده کن؛ در غیر این صورت از فونت محلی و آفلاین خوانا با fallback مناسب مانند Tahoma استفاده کن و هرگز به فونت CDN وابسته نشو. فرم Proposal Studio و سند نهایی باید یک هویت بصری یکپارچه داشته باشند، اما چیدمان سند نهایی را با ماهیت پروپوزال تطبیق بده و محتوای فایل مرجع را کپی نکن. فهرست مطالب، سربرگ و پابرگ، جداول خوانا، کارت‌های خلاصه و نمودارهای ساده در صورت کاربرد را در همین زبان طراحی قرار بده.\n\n### الزامات قطعی ویرایش سند نهایی\n۱) تمام محتوای سند باید پس از تولید قابل ویرایش باشد؛ این الزام شامل عنوان اصلی و فرعی، متن همه بخش‌ها و زیربخش‌ها، خلاصه مدیریتی، پاراگراف‌ها، فهرست‌ها، عنوان و محتوای جدول‌ها، سلول‌های جدول، توضیحات شکل‌ها و نمودارها، پاورقی‌ها، سربرگ و پابرگ و متن پیوست‌هاست. هیچ بخش محتوایی را به‌صورت تصویر ثابت یا غیرقابل ویرایش ارائه نکن. از contenteditable یا سازوکار معادل و قابل اتکا استفاده کن؛ ویرایش نباید به‌هم‌ریختگی غیرقابل کنترل چیدمان ایجاد کند.\n۲) یک نوار ابزار مشخص و قابل فهم در خود سند قرار بده که دست‌کم این عملکردها را داشته باشد: «ذخیره / دانلود HTML»، «چاپ / ذخیره PDF» و «بازنشانی ویرایش‌ها». دکمه‌ها باید واقعاً کار کنند، نه اینکه صرفاً نمایشی باشند.\n۳) عملکرد «ذخیره / دانلود HTML» باید نسخه کامل و مستقل سند را با تمام ویرایش‌های اعمال‌شده توسط کاربر ذخیره کند؛ یعنی متن فعلی DOM و تغییرات contenteditable در فایل دانلودی باقی بماند. فایل ذخیره‌شده باید با باز کردن مجدد در مرورگر همچنان قابل ویرایش و دارای همین امکانات خروجی باشد. نام فایل معنادار و پسوند .html داشته باشد.\n۴) عملکرد «چاپ / ذخیره PDF» باید پنجره چاپ مرورگر را باز کند تا کاربر بتواند مقصد «Save as PDF / ذخیره به‌صورت PDF» را انتخاب کند. CSS چاپ باید صفحه‌بندی A4 مناسب، حاشیه و شکست صفحه منطقی داشته باشد؛ نوار ابزار و دکمه‌ها در نسخه چاپی نمایش داده نشوند و محتوای سند، جدول‌ها و سربرگ‌ها تا حد امکان سالم و خوانا چاپ شوند.\n۵) «بازنشانی ویرایش‌ها» باید فقط پس از تأیید کاربر، سند را به محتوای اولیه زمان تولید برگرداند. در صورت امکان، هشدار خروج از صفحه با ویرایش ذخیره‌نشده نیز نمایش بده.\n۶) تمام دکمه‌ها، ذخیره فایل HTML پس از ویرایش، چاپ و بازگشایی فایل ذخیره‌شده را بررسی کن؛ خطاهای JavaScript و دکمه‌های بی‌عملکرد قابل قبول نیستند. اگر محیط اجرا امکان آزمون واقعی PDF را نمی‌دهد، این محدودیت را صریح اعلام کن.\n\nدر نسخه HTML نهایی، داده‌های ساختگی یا فرضی را به‌عنوان واقعیت نمایش نده؛ فرض‌ها و اطلاعات نیازمند راستی‌آزمایی را با برچسب روشن مشخص کن. فقط کد کامل HTML را در خروجی نهایی تحویل بده و هیچ توضیحی بیرون از کد ننویس.`;
  $('#promptOutput').value=prompt;
  $('#outputStatus').innerHTML=`<span class="pill good">${d.types.length} مسیر تخصصی شناسایی شد</span><span class="pill ${d.issues.length?'warn':'good'}">${d.issues.length} مورد ناقص</span><span class="pill ${d.contradictions.length?'bad':'good'}">${d.contradictions.length} تناقض احتمالی</span><span class="pill">${lines.length} بخش اطلاعات منتقل‌شده</span>`;
  $('#outputPanel').classList.remove('hidden');$('#outputPanel').scrollIntoView({behavior:'smooth'});$('#nextBtn').textContent='پرامپت تولید شد';
