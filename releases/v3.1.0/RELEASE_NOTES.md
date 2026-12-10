@@ -13,7 +13,7 @@
 - Restoring a historical version first records the current state in its own project (including when switching between projects), then adds a new restored revision linked to the source version.
 - Replaced destructive project deletion in the library UI with soft archive/unarchive controls.
 - Added mandatory append-only version-preservation instructions for AI agents, Claude Code and GitHub workflows.
-- Added product workflow and versioning policy documentation.
+- Added product workflow, versioning policy and provider-neutral AI integration architecture documentation.
 - Updated browser regression tests for six stages, optional contract/launch fields, DOCX ZIP signature and history beyond 40 snapshots.
 - Updated CI to run on feature branches and pull requests.
 
@@ -28,6 +28,7 @@
 
 ## Data and privacy limitations
 - The application remains a single-file offline browser application.
+- Direct API/OAuth connections are not implemented; only external account handoff is available. The AI integration document defines the safe future BYOK/OAuth boundaries.
 - Project data, all independent document drafts and their snapshots remain in localStorage in the same browser profile. There is no account, cloud sync, central database, encryption-at-rest or cross-device history.
 - Browser storage quotas still apply. Export JSON backups regularly. If storage is full, the app reports the failure; it does not prune old versions.
 - The document editor accepts pasted/generated text. This release does not call an AI model directly and does not automatically create eleven separate files. The AI handoff specifies the appropriate independent deliverables; the user can edit the selected document in the editor and export it in four formats.
