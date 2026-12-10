@@ -727,7 +727,7 @@ function downloadApp(){
  clone.querySelectorAll('input,textarea,select').forEach(e=>{e.value='';e.removeAttribute('value');if(e.type==='checkbox'||e.type==='radio'){e.checked=false;e.removeAttribute('checked')}if(e.tagName==='TEXTAREA')e.textContent='';if(e.tagName==='SELECT')e.selectedIndex=0;});
  clone.querySelectorAll('.stage').forEach((e,i)=>e.classList.toggle('hidden',i!==0));
  clone.querySelector('#outputPanel')?.classList.add('hidden');
- const output=clone.querySelector('#promptOutput');if(output){output.value='';output.textContent='';}
+ const output=clone.querySelector('#promptOutput');if(output){output.value='';output.textContent='';}const docType=clone.querySelector('#documentTypeSelect');if(docType)docType.value='final-dossier';
  const source='<!DOCTYPE html>\n'+clone.outerHTML;downloadBlob(source,'Proposal-Studio-Offline.html','text/html;charset=utf-8');
 }
 function normalizeProjectData(data){
@@ -760,6 +760,7 @@ function normalizeProjectData(data){
  for(const [k,v] of Object.entries(obj)){
   if(allowed.has(k)&&typeof v!=='string')throw new Error('مقدار یکی از فیلدهای فرم از نوع معتبر نیست: '+k);
  }
+ if(obj.documentDrafts!==undefined){if(!obj.documentDrafts||typeof obj.documentDrafts!=='object'||Array.isArray(obj.documentDrafts)||Object.entries(obj.documentDrafts).some(([k,v])=>typeof k!=='string'||typeof v!=='string'))throw new Error('ساختار پیش‌نویس اسناد مستقل معتبر نیست.');}
  if(obj.structuredData!==undefined&&obj.structuredData!==''){
   let parsedStructured;
   try{parsedStructured=JSON.parse(obj.structuredData)}catch(e){throw new Error('ساختار جدول‌های بودجه، ریسک، KPI و برنامه اجرایی معتبر نیست.');}
