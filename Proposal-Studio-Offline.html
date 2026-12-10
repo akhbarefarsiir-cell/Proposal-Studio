@@ -760,7 +760,7 @@ function normalizeProjectData(data){
 }
 function applyProjectData(data){
  const obj=normalizeProjectData(data);
- const draft=document.getElementById('documentOutput');if(draft&&typeof obj.documentDraft==='string')draft.value=obj.documentDraft;
+ const draft=document.getElementById('documentOutput');if(draft)draft.value=typeof obj.documentDraft==='string'?obj.documentDraft:'';
  // Clear the current form only after the imported file has passed validation.
  $$('[data-k]').forEach(e=>{e.value='';});
  $$('[data-group="goal"],[data-q]').forEach(e=>{e.checked=false;});
@@ -993,6 +993,7 @@ function clearProject(){
  $$('[data-k]').forEach(el=>{el.value=''});
  $$('[data-q],[data-group]').forEach(el=>{el.checked=false});
  state.specialValues={};state.projectId=null;
+ const draft=document.getElementById('documentOutput');if(draft)draft.value='';
  Object.keys(structured).forEach(k=>structured[k]=[]);
  ensureSpecial();renderStructured();persistStructured();update();go(0);
 }
