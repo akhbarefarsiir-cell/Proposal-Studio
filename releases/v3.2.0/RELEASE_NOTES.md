@@ -11,6 +11,7 @@
 - The HTML remains offline-first and does not request ChatGPT/Claude passwords, session cookies, or API keys.
 - The assistant prepares prompts; actual model execution happens in the user's own ChatGPT or Claude conversation.
 - No direct model API, remote MCP endpoint, public ChatGPT App, Claude Remote Connector, OAuth server, cloud account, or cross-device sync is claimed as operational.
+- Sign in with ChatGPT / ChatGPT plan usage is documented as the preferred local no-API-key route for eligible Plus/Pro users, but is not bundled in 3.2.0. The official OpenAI DevKit is Noncommercial-licensed, so implementation is gated on confirmation that the project use is noncommercial or on separate OpenAI permission.
 - Documentation explains how Apps SDK, Remote MCP, and OAuth can be added after hosting and security decisions.
 
 ## Compatibility
