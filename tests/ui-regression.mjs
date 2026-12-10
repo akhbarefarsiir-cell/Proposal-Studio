@@ -195,7 +195,7 @@ try {
   assert.match(generatedPrompt, /#1A4350/);
   assert.match(generatedPrompt, /گردش کار شش‌مرحله‌ای/);
   assert.match(generatedPrompt, /مسیر خروجی موردنیاز/);
-  assert.match(generatedPrompt, /Draft Contract/);
+  assert.match(generatedPrompt, /Draft-Contract/);
   assert.match(generatedPrompt, /DOCX/);
   assert.match(generatedPrompt, /داده کامل فونت Darvish/);
   assert.match(generatedPrompt, /ذخیره \/ دانلود HTML/);
