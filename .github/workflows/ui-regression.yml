@@ -3,7 +3,13 @@ name: Proposal Studio UI Regression
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
+
+concurrency:
+  group: proposal-studio-ui-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read

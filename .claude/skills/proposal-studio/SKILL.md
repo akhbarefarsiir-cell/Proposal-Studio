@@ -27,10 +27,11 @@ Use this skill to turn a raw idea, need, opportunity, or request into the correc
 2. If the local MCP server is connected, use proposal_list_projects and then proposal_get_project only when the user has identified the relevant project or authorized you to inspect the available list.
 3. Use proposal_inspect_project to identify missing core fields and parse structured registers.
 4. Diagnose the document type from purpose, audience, decision, request, and source instructions. Treat automated classification as a clue, not a verdict.
-5. Identify missing or contradictory information. Ask at most one essential question at a time unless the user requests a complete question list.
-6. Present the proposed document structure and obtain approval before drafting a substantial final document.
-7. Build the document with evidence, timeline, budget, roles, risks, KPIs, and appendices only where relevant.
-8. Run a quality review before delivery. Report unresolved critical issues rather than hiding them.
+5. Use Discovery questions to clarify the idea; the user may answer, skip, or mark unknown. Never make answers or approval a gate for producing a useful first draft when the user asks for an immediate deliverable.
+6. Build a route through the six stages: Idea & Discovery; Solution & Feasibility; Proposal & Persuasion; Execution Planning & Readiness; optional Agreement & Contracting; optional Project Launch, Governance & Evaluation.
+7. Produce only relevant independent deliverables: Idea Brief, Discovery Report, Concept Design, Feasibility Report, Proposal, Execution Plan, Readiness Report, Draft Contract, Agreement Annexes, Project Management Kit and a coherent Final Project Dossier.
+8. Use one canonical content source for HTML, PDF, DOCX and TXT exports. Do not silently diverge the contents between formats.
+9. Run a quality review before delivery. Report unresolved critical issues rather than hiding them.
 
 ## Privacy and external AI
 
@@ -42,3 +43,8 @@ Use this skill to turn a raw idea, need, opportunity, or request into the correc
 ## Output requirements
 
 When HTML is requested, produce a standalone, editable, responsive, Persian RTL document with embedded Darvish Regular and Bold fonts, no external dependencies, and clear print/save controls. Preserve the supplied Proposal Studio visual system. When an editable document is requested in another format, use that format rather than substituting a static image.
+
+
+## Mandatory version preservation
+
+Read `docs/VERSIONING_POLICY.md` before repository changes. Preserve all old code releases, project snapshots and document revisions. Do not cap or truncate revision history. Restore by appending a new revision with its source revision ID. Never delete an old release or force-push. Use feature branches and immutable release archives. Keep private user data out of the public repository.

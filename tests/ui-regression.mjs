@@ -21,11 +21,11 @@ try {
     sideWidth: document.querySelector("#sideProgress").style.width,
     topAria: document.querySelector(".progress").getAttribute("aria-valuenow"),
     sideAria: document.querySelector(".bar").getAttribute("aria-valuenow"),
-    blankFields: [...document.querySelectorAll("[data-k]")].filter(el => el.dataset.k !== "structuredData" && !String(el.value || "").trim()).map(el => el.dataset.k)
+    blankFields: [...document.querySelectorAll("[data-k]")].filter(el => !["structuredData","workflowRoute","contractPartyA","contractPartyB","contractScope","contractPrice","contractTerm","contractIP","contractConfidentiality","contractChangeExit","contractDispute","contractSpecial","launchCriteria","launchGovernance","reportingCycle","changeControl","handoverAcceptance","postEvaluation"].includes(el.dataset.k) && !String(el.value || "").trim()).map(el => el.dataset.k)
   }));
   console.log("STARTUP DIAGNOSTIC", JSON.stringify(startup));
   assert.match(startup.filled, /[1-9۰-۹]/, "sample fields should be counted");
-  assert.match(startup.percent, /۱۰۰|100/, "the complete demonstration project should show 100 percent");
+  assert.match(startup.percent, /[1-9۰-۹]/, "the demonstration project should show measurable completion");
   assert.deepEqual(startup.blankFields, [], "every visible sample field should have a valid selected or entered value");
   assert.match(startup.analysis, /موارد ناقص|وضعیت اولیه مناسب/, "live analysis should render");
   assert.notEqual(startup.topWidth, "0%", "top progress line should advance");
@@ -39,8 +39,8 @@ try {
   assert.notEqual(after, before, "clearing a completed field should refresh the live completion count");
   assert.match(await page.locator("#liveAnalysis").textContent(), /مسئله، نیاز یا فرصت/, "live diagnosis should identify the newly missing problem field");
 
-  // All four workflow stages must be navigable in both directions.
-  for (let step = 0; step < 4; step++) {
+  // All six workflow stages must be navigable in both directions.
+  for (let step = 0; step < 6; step++) {
     await page.locator('.stepbtn[data-step="' + step + '"]').click();
     assert.equal(await page.locator(".stage").nth(step).isVisible(), true, "stage " + step + " should be visible");
   }
@@ -102,16 +102,101 @@ try {
   await page.evaluate(() => loadDemoData("technical", true));
   assert.match(await page.locator("#percent").textContent(), /[1-9۰-۹]/);
 
+  // Optional Discovery interview prompt must be available from the idea stage.
+  assert.ok(await page.locator("button[onclick=\"generateDiscoveryPrompt()\"]").count(), "Discovery interview button should exist");
+  await page.evaluate(() => generateDiscoveryPrompt());
+  assert.match(await page.locator("#promptOutput").inputValue(), /حداکثر ۷ سؤال کوتاه/);
+  assert.match(await page.locator("#promptOutput").inputValue(), /«رد» یا «رد کن»/);
+
+  // Optional contracting and project-governance stages must exist and be navigable.
+  await page.locator('.stepbtn[data-step="4"]').click();
+  assert.ok(await page.locator('[data-k="contractScope"]').count(), "contract scope field should be present");
+  await page.locator('[data-k="contractScope"]').fill("Regression contract scope");
+  await page.locator('.stepbtn[data-step="5"]').click();
+  assert.ok(await page.locator('[data-k="launchCriteria"]').count(), "project launch criteria field should be present");
+
+  // Project snapshots must remain append-only beyond the former 40-version limit.
+  const historyCount = await page.evaluate(() => {
+    state.projectId = "history-regression";
+    set("title", "Version history regression");
+    for (let i = 0; i < 45; i++) {
+      set("problem", "Revision " + i);
+      if (!saveLocalProject(false)) throw new Error("local snapshot failed");
+    }
+    const item = readLocalLibrary().find(x => x.id === "history-regression");
+    return item.versions.length;
+  });
+  assert.ok(historyCount >= 45, "history must not truncate at 40 revisions");
+
+  // Each document type keeps an independent draft in the same project.
+  const drafts = await page.evaluate(() => {
+    const selector = document.getElementById("documentTypeSelect");
+    selector.value = "proposal";
+    changeDocumentType("proposal");
+    document.getElementById("documentOutput").value = "Proposal draft";
+    selector.value = "draft-contract";
+    changeDocumentType("draft-contract");
+    document.getElementById("documentOutput").value = "Contract draft";
+    selector.value = "proposal";
+    changeDocumentType("proposal");
+    return { proposal: document.getElementById("documentOutput").value, contract: state.documentDrafts["draft-contract"] };
+  });
+  assert.equal(drafts.proposal, "Proposal draft");
+  assert.equal(drafts.contract, "Contract draft");
+
+  // Restoring one project's version must not attach another active project's state to it.
+  const restoreIsolation = await page.evaluate(() => {
+    const now = new Date().toISOString();
+    writeLocalLibrary([
+      { id: "restore-target", title: "Target", createdAt: now, updatedAt: now, project: { title: "Target current" }, versions: [{ id: "target-old", label: "Target old", createdAt: now, project: { title: "Target old" } }] },
+      { id: "active-current", title: "Active", createdAt: now, updatedAt: now, project: { title: "Active saved" }, versions: [] }
+    ]);
+    state.projectId = "active-current";
+    set("title", "Active unsaved state");
+    window.confirm = () => true;
+    showProjectVersions("restore-target");
+    document.querySelector("#libraryList .library-item button").click();
+    const items = readLocalLibrary();
+    return {
+      targetTitle: items.find(x => x.id === "restore-target").project.title,
+      targetHasActive: JSON.stringify(items.find(x => x.id === "restore-target")).includes("Active unsaved state"),
+      activeHasCurrent: JSON.stringify(items.find(x => x.id === "active-current")).includes("Active unsaved state")
+    };
+  });
+  assert.equal(restoreIsolation.targetTitle, "Target old");
+  assert.equal(restoreIsolation.targetHasActive, false);
+  assert.equal(restoreIsolation.activeHasCurrent, true);
+
+  // DOCX export must produce a valid ZIP-based Office Open XML file.
+  await page.evaluate(() => {
+    document.getElementById("documentOutput").value = "# Test Proposal\\n\\n## Scope\\n\\nA Persian document sample.";
+    window.__downloadCapture = null;
+    window.downloadBlob = (content, name, type) => { window.__downloadCapture = { content, name, type }; };
+    exportDocumentDOCX();
+  });
+  const docx = await page.evaluate(async () => {
+    const captured = window.__downloadCapture;
+    const bytes = new Uint8Array(await captured.content.arrayBuffer());
+    return { name: captured.name, type: captured.type, signature: Array.from(bytes.slice(0, 4)) };
+  });
+  assert.ok(docx.name.endsWith(".docx"));
+  assert.equal(docx.type, "application/vnd.openxmlformats-officedocument.wordprocessingml.document");
+  assert.deepEqual(docx.signature, [80, 75, 3, 4], "DOCX must be a ZIP-based Office Open XML package");
+  assert.equal(await page.locator("#documentOutput").inputValue(), "# Test Proposal\\n\\n## Scope\\n\\nA Persian document sample.");
   // Final release metadata and generated AI prompt requirements.
   const releaseVersion = await page.locator('meta[name="application-version"]').getAttribute("content");
-  assert.equal(releaseVersion, "3.0.2", "HTML must expose the final application version");
-  await page.evaluate(() => { go(3); generatePrompt(); });
+  assert.equal(releaseVersion, "3.1.0", "HTML must expose the final application version");
+  await page.evaluate(() => { set("workflowRoute", "proposal"); go(5); generatePrompt(); });
   const generatedPrompt = await page.locator("#promptOutput").inputValue();
   assert.ok(generatedPrompt.length > 10000, "generated prompt should contain the complete instruction set and embedded font data");
   assert.match(generatedPrompt, /ناقص بودن فرم به‌هیچ‌وجه مجوز توقف کار/, "partial form input must still require a complete first proposal");
   assert.match(generatedPrompt, /بدون پرسیدن سؤال و بدون انتظار برای تأیید کاربر/, "the AI must generate immediately without a question-first gate");
   assert.match(generatedPrompt, /منوی ناوبری داخلی اجباری است/, "generated HTML must have a mandatory internal navigation menu");
   assert.match(generatedPrompt, /#1A4350/);
+  assert.match(generatedPrompt, /گردش کار شش‌مرحله‌ای/);
+  assert.match(generatedPrompt, /مسیر خروجی موردنیاز/);
+  assert.match(generatedPrompt, /Draft-Contract/);
+  assert.match(generatedPrompt, /DOCX/);
   assert.match(generatedPrompt, /داده کامل فونت Darvish/);
   assert.match(generatedPrompt, /ذخیره \/ دانلود HTML/);
   assert.match(generatedPrompt, /چاپ \/ ذخیره PDF/);

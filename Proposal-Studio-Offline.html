@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta name="application-version" content="3.0.2">
+<meta name="application-version" content="3.1.0">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="سامانه آفلاین تشخیص نیاز، طراحی ساختار و آماده‌سازی پرامپت تخصصی برای انواع اسناد و پروپوزال‌ها">
@@ -241,14 +241,15 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 @media(max-width:700px){.structured-module{padding:12px}.library-item{align-items:flex-start;flex-direction:column}.workspace-tools .btn{flex:1 1 44%}}
 @media print{.workspace-tools,.demo-ribbon,.structured-toolbar,.row-remove,.library-overlay{display:none!important}.structured-module{break-inside:avoid}}
 
+.steps{grid-template-columns:repeat(6,minmax(0,1fr))}#documentOutput{min-height:420px;line-height:2;font-family:Darvish,Tahoma,sans-serif}@media(max-width:1100px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
 <header class="top">
- <div class="eyebrow">PROPOSAL STUDIO · OFFLINE WORKSPACE · نسخه 3.0.2</div>
+ <div class="eyebrow">PROPOSAL STUDIO · OFFLINE WORKSPACE · نسخه 3.1.0</div>
  <h1>از ایده خام تا پیشنهاد قابل دفاع</h1>
 <p class="note" role="note">نسخه مستقل و آفلاین: اطلاعات در همین مرورگر پردازش می‌شود و به‌صورت خودکار برای هیچ سرویس یا مدل هوش مصنوعی ارسال نمی‌شود. برای انتقال اطلاعات، ابتدا خروجی را بررسی و سپس آگاهانه کپی یا دانلود کنید. داده‌های مهم را به‌صورت JSON پشتیبان بگیرید.</p>
- <p>سامانه تک‌صفحه‌ای تشخیص نوع سند، تکمیل چهار مرحله، تحلیل زنده اطلاعات، شناسایی خلأها و تناقض‌ها و تولید پرامپت جامع برای ساخت پروپوزال نهایی.</p>
+ <p>سامانه تک‌صفحه‌ای تشخیص نوع سند، تکمیل شش مرحله، تحلیل زنده اطلاعات، شناسایی خلأها و تناقض‌ها و تولید پرامپت جامع برای ساخت پروپوزال نهایی.</p>
  <div class="top-actions">
   <button class="btn secondary" onclick="downloadApp()">دانلود نسخه مستقل HTML آفلاین</button>
   <button class="btn ghost" id="exportJsonBtn" onclick="exportData()" title="دانلود نسخه پشتیبان از تمام اطلاعات و پاسخ‌های فرم">⬇ دانلود فایل پشتیبان JSON</button>
@@ -283,7 +284,9 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
   <button class="stepbtn active" data-step="0" onclick="go(0)">۱. ایده و تشخیص<small>Idea · Need · Audience</small></button>
   <button class="stepbtn" data-step="1" onclick="go(1)">۲. طرح و امکان‌سنجی<small>Plan · Scope · Feasibility</small></button>
   <button class="stepbtn" data-step="2" onclick="go(2)">۳. پروپوزال و اقناع<small>Proposal · Value · Ask</small></button>
-  <button class="stepbtn" data-step="3" onclick="go(3)">۴. برنامه اجرایی<small>Implementation · Control</small></button>
+  <button class="stepbtn" data-step="3" onclick="go(3)">۴. برنامه اجرایی<small>Execution · Readiness</small></button>
+  <button class="stepbtn" data-step="4" onclick="go(4)">۵. توافق و قرارداد<small>Agreement · Contract</small></button>
+  <button class="stepbtn" data-step="5" onclick="go(5)">۶. شروع و مدیریت<small>Launch · Governance</small></button>
  </div><div class="progress" role="progressbar" aria-label="پیشرفت تکمیل فرم" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progress"></span></div>
 </div></nav>
 
@@ -305,6 +308,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
  <div class="grid">
   <div class="field full"><label>عنوان موقت پروژه / ایده</label><input data-k="title" placeholder="مثلاً ایجاد مرکز نوآوری و توسعه فناوری"></div>
   <div class="field full"><label>شرح خام ایده یا درخواست <span class="hint">با زبان خودتان بنویسید؛ حتی اگر هنوز کامل و منظم نیست.</span></label><textarea class="tall" data-k="idea" placeholder="چه چیزی در ذهن دارید؟ چه می‌خواهید ایجاد، حل، مطالعه یا ارائه کنید؟"></textarea></div>
+  <div class="field full"><button class="btn secondary" type="button" onclick="generateDiscoveryPrompt()">شروع پرسش‌های Discovery با هوش مصنوعی (اختیاری)</button><span class="hint">هوش مصنوعی سؤال‌های کوتاه را یکی‌یکی می‌پرسد؛ می‌توانید پاسخ دهید، رد کنید یا «نمی‌دانم» بنویسید. این کار مانع تولید نسخه اولیه پروپوزال نیست.</span></div>
   <div class="field"><label>وضعیت فعلی ایده</label><select data-k="maturity"><option value="">انتخاب کنید</option><option>ایده خام و اولیه</option><option>مفهوم اولیه تعریف شده</option><option>طرح اولیه و اجزای آن مشخص است</option><option>پروژه آماده اجرا</option><option>محصول یا خدمت موجود</option><option>پژوهش در حال طراحی یا اجرا</option></select></div>
   <div class="field"><label>مرحله‌ای که اکنون در آن هستید</label><select data-k="current"><option value="">انتخاب کنید</option><option>شناخت و تعریف مسئله</option><option>طراحی ایده و طرح</option><option>آماده‌سازی برای ارائه به مخاطب</option><option>مذاکره و اخذ موافقت</option><option>پس از تصویب و آماده اجرا</option><option>اصلاح یا توسعه پروژه موجود</option></select></div>
   <div class="field"><label>حوزه اصلی</label><select data-k="domain"><option value="">انتخاب کنید</option><option>علمی و پژوهشی</option><option>کسب‌وکار و تجاری</option><option>فناوری و نوآوری</option><option>صنعتی و تولیدی</option><option>اجتماعی و فرهنگی</option><option>آموزشی و مهارتی</option><option>سلامت و خدمات</option><option>زیرساخت و عمرانی</option><option>سازمانی و مدیریتی</option><option>محیط‌زیست و کشاورزی</option><option>چندحوزه‌ای / ترکیبی</option></select></div>
@@ -332,6 +336,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
   <div class="field full"><label>دقیقاً چه چیزی از مخاطب می‌خواهید؟ (The Ask)</label><textarea data-k="ask" placeholder="مثلاً تخصیص بودجه، تأمین مکان، معرفی نماینده، خرید خدمت، تأیید پروتکل، مشارکت در اجرا..."></textarea></div>
   <div class="field"><label>خانواده ارتباطی سند <span class="hint">برای روشن شدن کارکرد سند؛ تشخیص نهایی با بررسی هدف و مخاطب انجام می‌شود.</span></label><select data-k="docFamily"><option value="">به تشخیص سامانه واگذار می‌کنم</option><option>معرفی و اعلام موجودیت (Introduction Documents)</option><option>تشریح و تبیین (Explanation & Elaboration Documents)</option><option>پیشنهاد و درخواست (Proposal & Request Documents)</option><option>اقناع و تصمیم‌سازی (Presentation & Decision Documents)</option><option>توافق و تعهد (Agreement & Commitment Documents)</option><option>اجرا و گزارش‌دهی (Implementation & Reporting Documents)</option><option>هنوز مشخص نیست</option></select></div>
   <div class="field"><label>وضعیت کلی اطلاعات ارائه‌شده</label><select data-k="dataStatus"><option value="">هنوز ارزیابی نشده</option><option>مستند و عمدتاً تأییدشده</option><option>ترکیبی از اطلاعات تأییدشده و اولیه</option><option>اطلاعات اولیه و نیازمند راستی‌آزمایی</option><option>بخشی از اطلاعات برآورد یا فرضیه است</option></select></div>
+  <div class="field full"><label>مسیر خروجی موردنیاز (اختیاری)</label><select data-k="workflowRoute"><option value="">به تشخیص هوشمند سامانه واگذار می‌کنم</option><option value="idea">فقط ایده و گزارش شناخت</option><option value="feasibility">طراحی مفهوم و امکان‌سنجی</option><option value="proposal">پروپوزال و اسناد اقناعی</option><option value="execution">برنامه اجرایی و آمادگی اجرا</option><option value="contract">پروپوزال و پیش‌نویس قرارداد</option><option value="launch">بسته شروع و مدیریت پروژه</option><option value="full">پرونده جامع پروژه با اسناد مستقل</option></select></div>
   <div class="field"><label>نوع سندی که خودتان تصور می‌کنید لازم است (اختیاری)</label><select data-k="selfDoc">
    <option value="">به تشخیص سامانه واگذار می‌کنم</option>
    <option>Company Profile / پروفایل سازمانی</option><option>Capability Statement / بیانیه توانمندی</option><option>Portfolio / پورتفولیو</option><option>Service Catalog / کاتالوگ خدمات</option>
@@ -467,10 +472,23 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 
  <div class="note warning">برنامه اجرایی با پروپوزال یکی نیست: پروپوزال برای پذیرش پیشنهاد و تصمیم‌گیری است؛ برنامه اجرایی برای هدایت فعالیت‌ها، مسئولیت‌ها، منابع و کنترل انجام کار. در پروژه‌های بزرگ، خلاصه‌ای از برنامه اجرا می‌تواند ضمیمه پروپوزال شود.</div>
 </section>
+<section class="panel stage hidden" id="stage4"><h2>مرحله پنجم — توافق، مذاکره و پیش‌نویس قرارداد</h2><p class="sub">اختیاری؛ اطلاعات حقوقی نامعلوم نباید حدس زده شوند.</p><div class="grid">
+<div class="field"><label>طرف اول قرارداد</label><textarea data-k="contractPartyA" placeholder="نام حقوقی و مشخصات طرف اول"></textarea></div><div class="field"><label>طرف دوم قرارداد</label><textarea data-k="contractPartyB" placeholder="نام حقوقی و مشخصات طرف دوم"></textarea></div>
+<div class="field full"><label>موضوع و محدوده تعهدات</label><textarea data-k="contractScope" placeholder="موضوع، خدمات، تحویل‌دادنی‌ها، موارد خارج از تعهد و معیار پذیرش"></textarea></div>
+<div class="field"><label>مبلغ و شیوه پرداخت</label><textarea data-k="contractPrice" placeholder="مبلغ یا روش محاسبه، ارز، مالیات و اقساط"></textarea></div><div class="field"><label>مدت و زمان‌بندی قراردادی</label><textarea data-k="contractTerm" placeholder="تاریخ شروع، مدت و نقاط تحویل"></textarea></div>
+<div class="field"><label>مالکیت فکری</label><textarea data-k="contractIP" placeholder="مالکیت کد، محتوا، داده و مجوز بهره‌برداری"></textarea></div><div class="field"><label>محرمانگی و حفاظت داده</label><textarea data-k="contractConfidentiality" placeholder="محدوده محرمانگی، دسترسی و نگهداری"></textarea></div>
+<div class="field"><label>تغییر، فسخ و خاتمه</label><textarea data-k="contractChangeExit" placeholder="فرایند تغییر، تعلیق، فسخ و خاتمه"></textarea></div><div class="field"><label>حل اختلاف و قانون حاکم</label><textarea data-k="contractDispute" placeholder="مرجع حل اختلاف و قانون حاکم؛ نیازمند توافق حقوقی"></textarea></div>
+<div class="field full"><label>شرایط ویژه و پیوست‌ها</label><textarea data-k="contractSpecial" placeholder="ضمانت، سطح خدمت، جریمه، بیمه و پیوست شرح خدمات"></textarea></div></div><div class="note warning">پیش‌نویس جایگزین مشاوره حقوقی نیست؛ پیش از امضا باید توسط متخصص حقوقی بررسی شود.</div></section>
+<section class="panel stage hidden" id="stage5"><h2>مرحله ششم — شروع، مدیریت و ارزیابی پروژه</h2><p class="sub">برای پروژه‌هایی که وارد اجرا می‌شوند.</p><div class="grid">
+<div class="field"><label>شرایط شروع رسمی</label><textarea data-k="launchCriteria" placeholder="مجوزها، تأییدها، پرداخت اولیه و پیش‌نیازها"></textarea></div><div class="field"><label>ساختار راهبری و تصمیم‌گیری</label><textarea data-k="launchGovernance" placeholder="حامی، کمیته راهبری، مدیر پروژه و صاحبان اختیار"></textarea></div>
+<div class="field"><label>چرخه گزارش‌دهی</label><textarea data-k="reportingCycle" placeholder="تناوب، گیرندگان و قالب گزارش"></textarea></div><div class="field"><label>کنترل تغییرات و مسائل</label><textarea data-k="changeControl" placeholder="ثبت، ارزیابی اثر، تأیید و ثبت تصمیم"></textarea></div>
+<div class="field"><label>تحویل و پذیرش</label><textarea data-k="handoverAcceptance" placeholder="مدارک تحویل، معیار پذیرش و رفع نقص"></textarea></div><div class="field"><label>ارزیابی پس از اجرا</label><textarea data-k="postEvaluation" placeholder="نتایج، منافع محقق‌شده و درس‌آموخته‌ها"></textarea></div></div></section>
 <section class="panel hidden" id="outputPanel">
  <h2>خروجی نهایی — پرامپت جامع تولید پروپوزال</h2><p class="sub">این متن، اطلاعات تکمیل‌شده، اطلاعات آزاد، تشخیص سند، پیشنهاد ساختار، موارد ناقص و تناقض‌های احتمالی را منتقل می‌کند. آن را در مدل هوش مصنوعی دلخواه کپی کنید.</p>
  <div class="statusrow" id="outputStatus"></div>
  <textarea id="promptOutput" class="prompt" readonly></textarea>
+ <hr><h2>ویرایش و دریافت سند نهایی</h2><p class="sub">متن سند تولیدشده توسط هوش مصنوعی را اینجا جای‌گذاری و ویرایش کنید. هر چهار قالب از همین متن واحد تولید می‌شوند.</p><div class="field"><label for="documentTypeSelect">سند مستقل برای ویرایش و خروجی</label><select id="documentTypeSelect" onchange="changeDocumentType(this.value)"><option value="idea-brief">01 · Idea Brief — خلاصه ایده</option><option value="discovery-report">02 · Discovery Report — گزارش شناخت</option><option value="concept-design">03 · Concept Design — طراحی مفهوم</option><option value="feasibility-report">04 · Feasibility Report — امکان‌سنجی</option><option value="proposal">05 · Proposal — پروپوزال</option><option value="execution-plan">06 · Execution Plan — برنامه اجرایی</option><option value="project-readiness">07 · Project Readiness — آمادگی اجرا</option><option value="draft-contract">08 · Draft Contract — پیش‌نویس قرارداد</option><option value="agreement-annexes">09 · Agreement Annexes — پیوست‌های توافق</option><option value="project-management-kit">10 · Project Management Kit — بسته مدیریت پروژه</option><option value="final-dossier" selected>11 · Final Project Dossier — پرونده نهایی</option></select></div>
+<textarea id="documentOutput" class="prompt" rows="24" placeholder="متن همین سند را از مدل هوش مصنوعی اینجا قرار دهید یا ویرایش کنید..."></textarea><div class="actions"><button class="btn secondary" onclick="exportDocumentHTML()">دانلود HTML</button><button class="btn secondary" onclick="exportDocumentPDF()">چاپ / ذخیره PDF</button><button class="btn secondary" onclick="exportDocumentDOCX()">دانلود Word (.docx)</button><button class="btn secondary" onclick="exportDocumentTXT()">دانلود TXT</button></div><div class="note warning">PDF از پنجره چاپ مرورگر ساخته می‌شود. برای حفظ نسخه‌های مختلف سند، پیش از جای‌گذاری متن جدید «ثبت نسخه جدید» را بزنید.</div>
  <div class="actions"><button class="btn" onclick="copyPrompt()">کپی پرامپت جامع</button><div class="right"><button class="btn secondary" onclick="downloadPrompt()">دانلود TXT</button><button class="btn secondary" onclick="go(0)">بازگشت و اصلاح</button></div></div>
  <div class="note">این فایل HTML کاملاً آفلاین است و خودش به مدل هوش مصنوعی وصل نمی‌شود. تحلیل تشخیصی، اعتبارسنجی، ذخیره محلی و تولید پرامپت در مرورگر انجام می‌شود؛ برای نگارش پروپوزال نهایی، پرامپت را در یک مدل هوش مصنوعی اجرا کنید.</div>
 </section>
@@ -487,7 +505,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 </aside>
 </div>
 <script>
-const state={step:0,specialValues:{},projectId:null};
+const state={step:0,specialValues:{},projectId:null,documentDrafts:{},activeDocumentType:'final-dossier'};
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const get=k=>{const el=document.querySelector(`[data-k="${k}"]`);return el?el.value.trim():''};
 const set=(k,v)=>{const el=document.querySelector(`[data-k="${k}"]`);if(el)el.value=v??''};
@@ -600,9 +618,9 @@ function renderLive(){
 }
 function quickOk(x){let map={'عنوان و ایده':['title','idea'],'مسئله و ضرورت':['problem','consequence'],'مخاطب و تصمیم‌گیرنده':['audience','audienceType'],'هدف و درخواست مشخص':['ask'],'راهکار و محدوده':['solution','inScope'],'روش، زمان و منابع':['method','duration','resources'],'شواهد و ریسک':['evidence','risks'],'خروجی و شاخص موفقیت':['deliverables','kpis']};return map[x].some(k=>get(k))}
 function update(){renderLive()}
-function go(i){state.step=Math.max(0,Math.min(3,i));$$('.stage').forEach((e,j)=>e.classList.toggle('hidden',j!==state.step));$('#outputPanel').classList.add('hidden');$('#nextBtn').textContent=state.step===3?'تولید پرامپت جامع':'مرحله بعد';if(state.step===1)ensureSpecial();renderLive();window.scrollTo({top:0,behavior:'smooth'})}
+function go(i){state.step=Math.max(0,Math.min(5,i));$$('.stage').forEach((e,j)=>e.classList.toggle('hidden',j!==state.step));$('#outputPanel').classList.add('hidden');$('#nextBtn').textContent=state.step===5?'تولید پرامپت جامع':'مرحله بعد';if(state.step===1)ensureSpecial();renderLive();window.scrollTo({top:0,behavior:'smooth'})}
 function prev(){if(state.step>0)go(state.step-1)}
-function next(){if(state.step<3){go(state.step+1)}else generatePrompt()}
+function next(){if(state.step<5){go(state.step+1)}else generatePrompt()}
 function getEmbeddedFontCSS(){
  const faces=[];
  Array.from(document.styleSheets).forEach(sheet=>{
@@ -620,6 +638,15 @@ function getEmbeddedFontCSS(){
  });
  return faces.map(rule=>rule.cssText).join('\n');
 }
+function generateDiscoveryPrompt(){
+ const project=getAll();
+ const context=JSON.stringify(project,null,2);
+ const prompt='نقش شما: مصاحبه‌گر حرفه‌ای Discovery و تحلیلگر نیاز برای تبدیل ایده خام به طرح قابل بررسی.\n\nقواعد تعامل:\n۱) ابتدا ایده و اطلاعات موجود را بخوان و آنچه را از قبل معلوم است دوباره نپرس.\n۲) حداکثر ۷ سؤال کوتاه، روشن و متناسب با همین پروژه طراحی کن؛ هر بار فقط یک سؤال بپرس و پس از پاسخ کاربر به سؤال بعدی برو.\n۳) کاربر می‌تواند پاسخ دهد، «رد» یا «رد کن» بنویسد، یا «نمی‌دانم» بگوید. ردکردن را بپذیر، سؤال را تکرار نکن و مقدار را نامشخص ثبت کن.\n۴) سؤال‌ها را بر اساس اثرشان بر تصمیم، مخاطب، دامنه، امکان‌پذیری، بودجه، زمان و ریسک اولویت‌بندی کن؛ از پرسش‌های عمومی و تکراری پرهیز کن.\n۵) هیچ واقعیت، عدد، منبع، مبلغ، نام یا تعهدی را حدس نزن. فرض پیشنهادی را از واقعیت تأییدشده جدا کن.\n۶) پس از پایان پاسخ‌ها یا وقتی کاربر گفت «تمام»، یک Idea Brief و Discovery Report ساختاریافته بساز؛ موارد معلوم، نامعلوم، پاسخ‌های ردشده، فرضیات و پرسش‌های باز را جدا کن.\n۷) این مصاحبه اختیاری است و تکمیل آن شرط تولید پروپوزال نیست. اگر کاربر بخواهد، با اطلاعات فعلی و بدون انتظار برای تکمیل فرم، نسخه اولیه پروپوزال را تولید کن.\n\nاطلاعات فعلی پروژه:\n'+context;
+ document.getElementById('promptOutput').value=prompt;
+ document.getElementById('outputStatus').textContent='پرامپت مصاحبه Discovery آماده است؛ آن را در مدل هوش مصنوعی دلخواه اجرا کنید.';
+ document.getElementById('outputPanel').classList.remove('hidden');
+ window.scrollTo({top:document.getElementById('outputPanel').offsetTop-20,behavior:'smooth'});
+}
 function generatePrompt(){
  let d=diagnose(),o=getAll(),lines=[];
  const add=(label,key)=>{if(o[key])lines.push(`### ${label}\n${o[key]}`)};
@@ -628,10 +655,10 @@ function generatePrompt(){
  let missing=d.issues.concat(d.contradictions);
  const fontCSS=getEmbeddedFontCSS();
  let sections=[
- ['عنوان','title'],['شرح ایده','idea'],['بلوغ و مرحله فعلی','maturity'],['مرحله فعلی فرایند','current'],['حوزه','domain'],['ماهیت','nature'],['خانواده ارتباطی سند','docFamily'],['وضعیت کلی اطلاعات','dataStatus'],['زبان سند نهایی','outputLanguage'],['مسئله / نیاز / فرصت','problem'],['پیامد وضعیت موجود','consequence'],['فوریت','urgency'],['محدوده جغرافیایی','location'],['مخاطب','audience'],['نوع مخاطب','audienceType'],['تصمیم‌گیرنده','decisionMaker'],['نوع ارتباط','solicitation'],['درخواست نهایی','ask'],['نوع سند موردنظر کاربر','selfDoc'],
+ ['عنوان','title'],['مسیر خروجی موردنیاز','workflowRoute'],['شرح ایده','idea'],['بلوغ و مرحله فعلی','maturity'],['مرحله فعلی فرایند','current'],['حوزه','domain'],['ماهیت','nature'],['خانواده ارتباطی سند','docFamily'],['وضعیت کلی اطلاعات','dataStatus'],['زبان سند نهایی','outputLanguage'],['مسئله / نیاز / فرصت','problem'],['پیامد وضعیت موجود','consequence'],['فوریت','urgency'],['محدوده جغرافیایی','location'],['مخاطب','audience'],['نوع مخاطب','audienceType'],['تصمیم‌گیرنده','decisionMaker'],['نوع ارتباط','solicitation'],['درخواست نهایی','ask'],['نوع سند موردنظر کاربر','selfDoc'],
  ['راهکار','solution'],['شرح خروجی','outputDescription'],['هدف کلی','generalObjective'],['اهداف اختصاصی','specificObjectives'],['گروه هدف','targetGroups'],['ذی‌نفعان','stakeholders'],['داخل محدوده','inScope'],['خارج محدوده','outScope'],['روش‌شناسی','method'],['مراحل','phases'],['منابع انسانی','humanResources'],['منابع فنی','technicalResources'],['منابع مالی','resources'],['پایداری','sustainability'],['مدت','duration'],['پیش‌نیازها','dependencies'],['ریسک‌ها','risks'],['امکان‌سنجی','feasibility'],
  ['پیشنهاددهنده','proposer'],['مسئول تماس','contact'],['توانمندی','capability'],['سوابق','trackRecord'],['نیازهای مخاطب','audienceNeeds'],['ارزش پیشنهادی','value'],['منافع','benefits'],['شواهد','evidence'],['منابع اطلاعاتی','sources'],['خروجی‌ها','deliverables'],['پیامدها (Outcomes)','outcomes'],['اثر بلندمدت (Impact)','impact'],['شاخص‌ها','kpis'],['بودجه','budget'],['مدل تأمین مالی','fundingModel'],['جزئیات بودجه','budgetDetails'],['تعهدات','commitments'],['شرایط','conditions'],['الزامات مخاطب','guidelines'],['پیوست‌ها','appendices'],
- ['برنامه اجرایی','implementation'],['حاکمیت','governance'],['مسئولیت‌ها','responsibilities'],['نقاط عطف','milestones'],['پایش','monitoring'],['معیار پذیرش','acceptance'],['آموزش و پشتیبانی','training'],['مدیریت تغییر','changeManagement'],['مسائل باز','openIssues']
+ ['برنامه اجرایی','implementation'],['حاکمیت','governance'],['مسئولیت‌ها','responsibilities'],['نقاط عطف','milestones'],['پایش','monitoring'],['معیار پذیرش','acceptance'],['آموزش و پشتیبانی','training'],['مدیریت تغییر','changeManagement'],['مسائل باز','openIssues'],['طرف اول قرارداد','contractPartyA'],['طرف دوم قرارداد','contractPartyB'],['موضوع و محدوده تعهدات','contractScope'],['مبلغ و شیوه پرداخت','contractPrice'],['مدت قراردادی','contractTerm'],['مالکیت فکری','contractIP'],['محرمانگی','contractConfidentiality'],['تغییر و خاتمه','contractChangeExit'],['حل اختلاف','contractDispute'],['شرایط ویژه قرارداد','contractSpecial'],['شرایط شروع رسمی','launchCriteria'],['ساختار راهبری','launchGovernance'],['چرخه گزارش‌دهی','reportingCycle'],['کنترل تغییرات','changeControl'],['تحویل و پذیرش','handoverAcceptance'],['ارزیابی پس از اجرا','postEvaluation']
  ];
  sections.forEach(([l,k])=>{if(o[k])lines.push(`### ${l}\n${o[k]}`)});
  if(allSpecial.length)lines.push('### اطلاعات تخصصی مسیرهای فعال\n'+allSpecial.join('\n'));
@@ -649,7 +676,17 @@ function generatePrompt(){
 - گونه‌های کاربردی مکمل مانند Research Proposal، Business Proposal، Business Plan، Technical Proposal و Executive Brief را نیز در صورت تناسب پیشنهاد کن. خانواده، نوع سند و حوزه تخصصی سه محور جدا هستند.
 - برای هر تشخیص، دلیل انتخاب، سند اصلی و اسناد مکمل را مشخص کن؛ انتخاب کاربر را بدون بررسی هدف، مخاطب و درخواست نهایی قطعی فرض نکن.
 
-## تشخیص اولیه سامانه\n- مسیرهای فعال: ${typeNames||'نامشخص'}\n- اهداف انتخاب‌شده: ${o.goals.join('، ')||'ثبت نشده'}\n- نوع سند انتخابی کاربر: ${o.selfDoc||'واگذار شده به تشخیص تخصصی'}\n- موارد ناقص و تناقض‌های شناسایی‌شده: ${missing.join(' | ')||'مورد برجسته‌ای شناسایی نشد'}\n\n## اطلاعات پروژه (عیناً مبنای تحلیل قرار بده)\n${lines.join('\n\n')||'اطلاعاتی ثبت نشده است.'}\n\n## ساختار و خروجی مورد انتظار\nالف) یک عنوان دقیق و حرفه‌ای برای سند پیشنهاد بده.\nب) در ابتدای کار «تشخیص نوع سند و دلیل انتخاب» و در صورت لزوم اسناد مکمل را ارائه کن.\nج) یک «خلاصه مدیریتی» تصمیم‌ساز شامل مسئله، راهکار، ارزش، منابع کلیدی و درخواست نهایی بنویس؛ خلاصه را پس از تحلیل سایر بخش‌ها تدوین کن.\nد) متن اصلی را با ساختار متناسب شامل صفحه عنوان، مقدمه/زمینه، بیان مسئله، شواهد و تحلیل، ضرورت، اهداف، راهکار، دامنه، روش‌شناسی، برنامه اجرا، خروجی‌ها و پیامدها، زمان‌بندی، تیم و حکمرانی، منابع و بودجه، ریسک‌ها، پایش و ارزیابی، توانمندی پیشنهاددهنده، درخواست نهایی، منابع و پیوست‌ها سازمان‌دهی کن. بخش‌های نامرتبط را حذف یا با بخش تخصصی جایگزین کن.\nهـ) جداول لازم برای زمان‌بندی، مسئولیت‌ها، بودجه، ریسک و KPI را ایجاد کن؛ فقط داده‌های موجود را درج و خانه‌های نامشخص را علامت‌گذاری کن.\nو) در انتها «موارد نیازمند تصمیم»، «فرضیات»، «اطلاعات ناقص»، «تناقض‌ها»، «پیشنهادهای تقویت مستندات» و «چک‌لیست کنترل کیفیت» را بیاور. الزامات RFP، فراخوان، قرارداد و قالب اجباری مخاطب بر الگوی عمومی اولویت دارند. Company Profile، Capability Statement، Portfolio، Concept Note، Opportunity Brief، Feasibility Study، White Paper، Business Case، Business Plan، Proposal، Request Letter، Pitch Deck، One Pager، Action Plan، Roadmap، SOW و MoU را با هم اشتباه نگیر؛ نوع سند را بر اساس کارکرد واقعی انتخاب کن.\nز) لحن رسمی، حرفه‌ای، روشن و متناسب با مخاطب باشد؛ از ادعاهای تبلیغاتی و تکرار پرهیز کن.\n\n## گردش کار الزامی — تولید مستقیم با اطلاعات موجود
+## تشخیص اولیه سامانه\n- مسیرهای فعال: ${typeNames||'نامشخص'}\n- اهداف انتخاب‌شده: ${o.goals.join('، ')||'ثبت نشده'}\n- نوع سند انتخابی کاربر: ${o.selfDoc||'واگذار شده به تشخیص تخصصی'}\n- موارد ناقص و تناقض‌های شناسایی‌شده: ${missing.join(' | ')||'مورد برجسته‌ای شناسایی نشد'}\n\n## اطلاعات پروژه (عیناً مبنای تحلیل قرار بده)\n${lines.join('\n\n')||'اطلاعاتی ثبت نشده است.'}\n\n## گردش کار شش‌مرحله‌ای و مسیرهای انتخابی
+گردش کار را در شش مرحله مستقل تحلیل کن: ۱) ایده و شناخت/Discovery؛ ۲) طراحی راهکار و امکان‌سنجی؛ ۳) پروپوزال و اقناع؛ ۴) برنامه اجرایی و آمادگی؛ ۵) توافق، مذاکره و پیش‌نویس قرارداد (اختیاری)؛ ۶) شروع، مدیریت و ارزیابی (اختیاری). کاربر مجبور به طی همه مراحل نیست؛ فقط اسناد لازم برای هدف او تولید شوند و وابستگی‌های اطلاعاتی رعایت شوند.
+در مرحله Discovery پرسش‌های کوتاه و مرتبط را به‌عنوان ابزار تکمیل اطلاعات پیشنهاد کن، اما پاسخ‌دادن به آن‌ها شرط تولید نسخه اول نیست. کاربر می‌تواند پاسخ را رد کند یا «نامشخص/نمی‌دانم» بگوید.
+برای هر پروژه، بسته اسناد را متناسب با مسیر انتخاب کن. در صورت تناسب، اسناد مستقل زیر را پیشنهاد/تولید کن: 01-Idea-Brief، 02-Discovery-Report، 03-Concept-Design، 04-Feasibility-Report، 05-Proposal، 06-Execution-Plan، 07-Project-Readiness، 08-Draft-Contract، 09-Agreement-Annexes، 10-Project-Management-Kit و Final-Project-Dossier. همه این اسناد همیشه اجباری نیستند. سند نهایی باید پرونده‌ای یکپارچه با فهرست، پیوست‌ها، نسخه‌های مبنا و ارجاع به اسناد مستقل باشد، نه صرفاً چسباندن فایل‌ها.
+پیش‌نویس قرارداد فقط بر مبنای اطلاعات و تعهدات تأییدشده تهیه شود؛ موارد نامعلوم جای‌نگهدار داشته باشند و بررسی حقوقی انسانی پیش از امضا الزامی است.
+## قالب‌های تحویل
+برای متن نهاییِ تأییدشده، یک محتوای مرجع واحد نگه دار و از همان محتوا HTML، PDF، DOCX (قابل ویرایش در Word) و TXT بساز. محتوای قالب‌ها نباید مستقل از یکدیگر بازنویسی شود. در خروجی Word، ساختار عنوان‌ها و پاراگراف‌ها را حفظ کن؛ PDF از مسیر چاپ و ذخیره PDF مرورگر قابل تولید است.
+## سیاست نسخه‌بندی
+هیچ نسخه قبلی را حذف، کوتاه‌سازی یا بازنویسی نکن. هر ویرایش مهم یک snapshot جدید بسازد؛ بازیابی نسخه قدیمی نیز باید نسخه جدیدی با ارجاع به نسخه مبدأ ایجاد کند. اسناد و خروجی‌ها باید به شناسه/نسخه داده مبنا متصل باشند. Git برای نسخه کد، snapshot برای داده و نسخه مستقل برای اسناد استفاده شود. هرگز اطلاعات خصوصی کاربران را در مخزن عمومی Git قرار نده.
+
+## ساختار و خروجی مورد انتظار\nالف) یک عنوان دقیق و حرفه‌ای برای سند پیشنهاد بده.\nب) در ابتدای کار «تشخیص نوع سند و دلیل انتخاب» و در صورت لزوم اسناد مکمل را ارائه کن.\nج) یک «خلاصه مدیریتی» تصمیم‌ساز شامل مسئله، راهکار، ارزش، منابع کلیدی و درخواست نهایی بنویس؛ خلاصه را پس از تحلیل سایر بخش‌ها تدوین کن.\nد) متن اصلی را با ساختار متناسب شامل صفحه عنوان، مقدمه/زمینه، بیان مسئله، شواهد و تحلیل، ضرورت، اهداف، راهکار، دامنه، روش‌شناسی، برنامه اجرا، خروجی‌ها و پیامدها، زمان‌بندی، تیم و حکمرانی، منابع و بودجه، ریسک‌ها، پایش و ارزیابی، توانمندی پیشنهاددهنده، درخواست نهایی، منابع و پیوست‌ها سازمان‌دهی کن. بخش‌های نامرتبط را حذف یا با بخش تخصصی جایگزین کن.\nهـ) جداول لازم برای زمان‌بندی، مسئولیت‌ها، بودجه، ریسک و KPI را ایجاد کن؛ فقط داده‌های موجود را درج و خانه‌های نامشخص را علامت‌گذاری کن.\nو) در انتها «موارد نیازمند تصمیم»، «فرضیات»، «اطلاعات ناقص»، «تناقض‌ها»، «پیشنهادهای تقویت مستندات» و «چک‌لیست کنترل کیفیت» را بیاور. الزامات RFP، فراخوان، قرارداد و قالب اجباری مخاطب بر الگوی عمومی اولویت دارند. Company Profile، Capability Statement، Portfolio، Concept Note، Opportunity Brief، Feasibility Study، White Paper، Business Case، Business Plan، Proposal، Request Letter، Pitch Deck، One Pager، Action Plan، Roadmap، SOW و MoU را با هم اشتباه نگیر؛ نوع سند را بر اساس کارکرد واقعی انتخاب کن.\nز) لحن رسمی، حرفه‌ای، روشن و متناسب با مخاطب باشد؛ از ادعاهای تبلیغاتی و تکرار پرهیز کن.\n\n## گردش کار الزامی — تولید مستقیم با اطلاعات موجود
 ۱) ابتدا اطلاعات موجود را تحلیل و نوع سند، مخاطب، هدف، تصمیم مورد انتظار و مسیر تخصصی مناسب را تشخیص بده.
 ۲) بلافاصله با همان داده‌های موجود، نسخه کامل پروپوزال HTML را تولید کن؛ هیچ سؤال، تأیید ساختار، تأیید فرضیات یا تکمیل فرم را پیش‌شرط تولید قرار نده.
 ۳) کمبودها را با نگارش حرفه‌ای و تحلیل تخصصی مدیریت کن: بخش‌های قابل تدوین را کامل بنویس، برای داده‌های قطعیِ غایب محل مشخص و توضیح کاربردی قرار بده و فرض‌های پیشنهادی را شفاف برچسب‌گذاری کن.
@@ -668,6 +705,18 @@ async function copyPrompt(){
  try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);}else{field.focus();field.select();if(!document.execCommand('copy'))throw new Error('copy unavailable');}alert('پرامپت کپی شد.');}
  catch(err){field.focus();field.select();alert('کپی خودکار ممکن نشد؛ متن انتخاب شده است. آن را با Ctrl+C کپی کنید.');}
 }
+
+function changeDocumentType(type){const area=document.getElementById('documentOutput');if(area)state.documentDrafts[state.activeDocumentType||'final-dossier']=area.value;state.activeDocumentType=type; if(area)area.value=state.documentDrafts[type]||'';}
+function documentBaseName(){const label=document.getElementById('documentTypeSelect')?.selectedOptions?.[0]?.textContent||'document';const slug=(get('title')||'proposal-studio').replace(/[\\/:*?"<>|]+/g,'-').replace(/\s+/g,'-').slice(0,45)||'proposal-studio';return slug+'-'+(state.activeDocumentType||'final-dossier')}
+function getDocumentText(){const value=document.getElementById('documentOutput')?.value||'';if(!value.trim())throw new Error('ابتدا متن سند نهایی را وارد کنید.');return value}
+function exportDocumentTXT(){try{downloadBlob(getDocumentText(),documentBaseName()+'.txt','text/plain;charset=utf-8')}catch(e){alert(e.message)}}
+function exportDocumentHTML(){try{const text=getDocumentText(),safe=text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');const html='<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+documentBaseName()+'</title><style>body{font-family:Tahoma,Arial,sans-serif;direction:rtl;text-align:right;max-width:900px;margin:40px auto;padding:24px;color:#1A4350;line-height:2;white-space:pre-wrap}</style></head><body><h1>'+documentBaseName()+'</h1><main>'+safe+'</main></body></html>';downloadBlob(html,documentBaseName()+'.html','text/html;charset=utf-8')}catch(e){alert(e.message)}}
+function exportDocumentPDF(){try{const text=getDocumentText(),w=window.open('','_blank');if(!w)throw new Error('مرورگر پنجره چاپ را مسدود کرده است.');const safe=text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');w.document.write('<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><title>'+documentBaseName()+'</title><style>@page{size:A4;margin:18mm}body{font-family:Tahoma,Arial,sans-serif;direction:rtl;text-align:right;line-height:2;color:#1A4350;white-space:pre-wrap}</style></head><body>'+safe+'</body></html>');w.document.close();w.focus();w.print()}catch(e){alert(e.message)}}
+function xmlEscape(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;')}
+function crc32(bytes){let crc=-1;for(let i=0;i<bytes.length;i++){crc^=bytes[i];for(let j=0;j<8;j++)crc=(crc>>>1)^((crc&1)?0xEDB88320:0)}return (crc^(-1))>>>0}
+function zipStored(files){const enc=new TextEncoder(),locals=[],centrals=[];let offset=0;const concat=parts=>{const out=new Uint8Array(parts.reduce((s,p)=>s+p.length,0));let at=0;parts.forEach(p=>{out.set(p,at);at+=p.length});return out};files.forEach(([name,content])=>{const nb=enc.encode(name),data=enc.encode(content),crc=crc32(data),local=new Uint8Array(30+nb.length),ld=new DataView(local.buffer);ld.setUint32(0,0x04034b50,true);ld.setUint16(4,20,true);ld.setUint16(6,0x0800,true);ld.setUint16(8,0,true);ld.setUint32(14,crc,true);ld.setUint32(18,data.length,true);ld.setUint32(22,data.length,true);ld.setUint16(26,nb.length,true);local.set(nb,30);locals.push(local,data);const central=new Uint8Array(46+nb.length),cd=new DataView(central.buffer);cd.setUint32(0,0x02014b50,true);cd.setUint16(4,20,true);cd.setUint16(6,20,true);cd.setUint16(8,0x0800,true);cd.setUint16(10,0,true);cd.setUint32(16,crc,true);cd.setUint32(20,data.length,true);cd.setUint32(24,data.length,true);cd.setUint16(28,nb.length,true);cd.setUint32(42,offset,true);central.set(nb,46);centrals.push(central);offset+=local.length+data.length});const centralBytes=concat(centrals),localBytes=concat(locals),end=new Uint8Array(22),ed=new DataView(end.buffer);ed.setUint32(0,0x06054b50,true);ed.setUint16(8,files.length,true);ed.setUint16(10,files.length,true);ed.setUint32(12,centralBytes.length,true);ed.setUint32(16,localBytes.length,true);return concat([localBytes,centralBytes,end])}
+function exportDocumentDOCX(){try{const text=getDocumentText(),paragraphs=text.split(/\r?\n/).map(line=>{const m=line.match(/^(#{1,3})\s+(.*)$/),value=m?m[2]:line,style=m?(m[1].length===1?'Title':m[1].length===2?'Heading1':'Heading2'):'';return '<w:p><w:pPr><w:bidi/>'+(style?'<w:pStyle w:val="'+style+'"/>':'')+'</w:pPr><w:r><w:rPr><w:rtl/></w:rPr><w:t xml:space="preserve">'+xmlEscape(value)+'</w:t></w:r></w:p>'}).join('');const doc='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'+paragraphs+'<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1020" w:right="1020" w:bottom="1020" w:left="1020"/></w:sectPr></w:body></w:document>',types='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>',rels='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>',bytes=zipStored([['[Content_Types].xml',types],['_rels/.rels',rels],['word/document.xml',doc]]);downloadBlob(new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}),documentBaseName()+'.docx','application/vnd.openxmlformats-officedocument.wordprocessingml.document')}catch(e){alert(e.message)}}
+
 function downloadPrompt(){downloadBlob($('#promptOutput').value,'proposal-studio-prompt.txt','text/plain;charset=utf-8')}
 function downloadBlob(content,name,type){
  const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');
@@ -678,7 +727,7 @@ function downloadApp(){
  clone.querySelectorAll('input,textarea,select').forEach(e=>{e.value='';e.removeAttribute('value');if(e.type==='checkbox'||e.type==='radio'){e.checked=false;e.removeAttribute('checked')}if(e.tagName==='TEXTAREA')e.textContent='';if(e.tagName==='SELECT')e.selectedIndex=0;});
  clone.querySelectorAll('.stage').forEach((e,i)=>e.classList.toggle('hidden',i!==0));
  clone.querySelector('#outputPanel')?.classList.add('hidden');
- const output=clone.querySelector('#promptOutput');if(output){output.value='';output.textContent='';}
+ const output=clone.querySelector('#promptOutput');if(output){output.value='';output.textContent='';}const docType=clone.querySelector('#documentTypeSelect');if(docType)docType.value='final-dossier';
  const source='<!DOCTYPE html>\n'+clone.outerHTML;downloadBlob(source,'Proposal-Studio-Offline.html','text/html;charset=utf-8');
 }
 function normalizeProjectData(data){
@@ -711,6 +760,7 @@ function normalizeProjectData(data){
  for(const [k,v] of Object.entries(obj)){
   if(allowed.has(k)&&typeof v!=='string')throw new Error('مقدار یکی از فیلدهای فرم از نوع معتبر نیست: '+k);
  }
+ if(obj.documentDrafts!==undefined){if(!obj.documentDrafts||typeof obj.documentDrafts!=='object'||Array.isArray(obj.documentDrafts)||Object.entries(obj.documentDrafts).some(([k,v])=>typeof k!=='string'||typeof v!=='string'))throw new Error('ساختار پیش‌نویس اسناد مستقل معتبر نیست.');}
  if(obj.structuredData!==undefined&&obj.structuredData!==''){
   let parsedStructured;
   try{parsedStructured=JSON.parse(obj.structuredData)}catch(e){throw new Error('ساختار جدول‌های بودجه، ریسک، KPI و برنامه اجرایی معتبر نیست.');}
@@ -723,6 +773,7 @@ function normalizeProjectData(data){
 }
 function applyProjectData(data){
  const obj=normalizeProjectData(data);
+ state.documentDrafts=obj.documentDrafts&&typeof obj.documentDrafts==='object'&&!Array.isArray(obj.documentDrafts)?JSON.parse(JSON.stringify(obj.documentDrafts)):{};state.activeDocumentType=typeof obj.activeDocumentType==='string'?obj.activeDocumentType:'final-dossier';const draft=document.getElementById('documentOutput'),selector=document.getElementById('documentTypeSelect');if(selector&&!Array.from(selector.options).some(option=>option.value===state.activeDocumentType))state.activeDocumentType='final-dossier';if(selector)selector.value=state.activeDocumentType;if(draft)draft.value=state.documentDrafts[state.activeDocumentType]??(typeof obj.documentDraft==='string'?obj.documentDraft:'');
  // Clear the current form only after the imported file has passed validation.
  $$('[data-k]').forEach(e=>{e.value='';});
  $$('[data-group="goal"],[data-q]').forEach(e=>{e.checked=false;});
@@ -874,28 +925,32 @@ function writeLocalLibrary(items){
  try{localStorage.setItem('proposal-studio-library-v1',JSON.stringify(items));return true}
  catch(e){alert('ذخیره محلی ممکن نشد. ممکن است مرورگر دسترسی ذخیره‌سازی را محدود کرده یا فضای کافی نداشته باشد. از خروجی JSON استفاده کنید.');return false}
 }
-function currentProjectSnapshot(){return JSON.parse(JSON.stringify(getAll()))}
+function currentProjectSnapshot(){const snapshot=JSON.parse(JSON.stringify(getAll()));const area=document.getElementById('documentOutput');if(area)state.documentDrafts[state.activeDocumentType||'final-dossier']=area.value;snapshot.documentDrafts=JSON.parse(JSON.stringify(state.documentDrafts||{}));snapshot.activeDocumentType=state.activeDocumentType||'final-dossier';snapshot.documentDraft=area?.value||'';return snapshot}
 function saveLocalProject(showMessage=true){
- const items=readLocalLibrary(),project=currentProjectSnapshot();
+ const items=readLocalLibrary(),project=currentProjectSnapshot(),now=new Date().toISOString();
  if(!state.projectId)state.projectId=makeProjectId();
  let item=items.find(x=>x.id===state.projectId);
- if(!item){item={id:state.projectId,createdAt:new Date().toISOString(),versions:[]};items.unshift(item);}
- item.title=get('title')||'پروژه بدون عنوان';item.updatedAt=new Date().toISOString();item.project=project;
+ if(!item){item={id:state.projectId,createdAt:now,versions:[]};items.unshift(item);}
  if(!Array.isArray(item.versions))item.versions=[];
+ const nextJson=JSON.stringify(project),storedJson=item.project?JSON.stringify(item.project):null;
+ if(storedJson!==nextJson)item.versions.unshift({id:makeProjectId(),label:storedJson?'ذخیره خودکار '+(item.versions.length+1):'نسخه اولیه',createdAt:now,project:project,restoredFrom:null});
+ item.title=get('title')||'پروژه بدون عنوان';item.updatedAt=now;item.project=project;
  if(!writeLocalLibrary(items))return false;
- if(showMessage)alert('پروژه در کتابخانه همین مرورگر ذخیره شد. برای انتقال به دستگاه دیگر، فایل JSON بگیرید.');
+ if(showMessage)alert('پروژه ذخیره شد. هر تغییر جدید هنگام ذخیره، به‌صورت نسخه مستقل به تاریخچه افزوده می‌شود. برای انتقال یا پشتیبان‌گیری، فایل JSON بگیرید.');
  return true;
 }
 function saveProjectVersion(){
- if(!saveLocalProject(false))return;
- const items=readLocalLibrary(),item=items.find(x=>x.id===state.projectId);
- if(!item)return;
- const label=prompt('عنوان این نسخه را وارد کنید:','نسخه '+((item.versions?.length||0)+1));
+ const items=readLocalLibrary(),now=new Date().toISOString(),project=currentProjectSnapshot();
+ const existing=items.find(x=>x.id===state.projectId);
+ const label=prompt('عنوان این نسخه را وارد کنید:','نسخه '+((existing?.versions?.length||0)+1));
  if(label===null)return;
- item.versions=item.versions||[];
- item.versions.unshift({id:makeProjectId(),label:label.trim()||'نسخه بدون عنوان',createdAt:new Date().toISOString(),project:currentProjectSnapshot()});
- item.versions=item.versions.slice(0,40);
- if(writeLocalLibrary(items))alert('نسخه جدید در تاریخچه محلی ثبت شد.');
+ if(!state.projectId)state.projectId=makeProjectId();
+ let item=items.find(x=>x.id===state.projectId);
+ if(!item){item={id:state.projectId,createdAt:now,versions:[]};items.unshift(item);}
+ if(!Array.isArray(item.versions))item.versions=[];
+ item.versions.unshift({id:makeProjectId(),label:label.trim()||'نسخه بدون عنوان',createdAt:now,project:project,restoredFrom:null});
+ item.title=get('title')||'پروژه بدون عنوان';item.updatedAt=now;item.project=project;
+ if(writeLocalLibrary(items))alert('نسخه جدید ثبت شد؛ نسخه‌های قبلی بدون محدودیت حذف خودکار حفظ می‌شوند.');
 }
 function openProjectLibrary(){renderProjectLibrary();document.getElementById('libraryPanel').style.display='flex'}
 function closeProjectLibrary(){document.getElementById('libraryPanel').style.display='none'}
@@ -906,13 +961,12 @@ function renderProjectLibrary(){
  items.forEach(item=>{
   const wrap=document.createElement('div');wrap.className='library-item';
   const info=document.createElement('div');const title=document.createElement('strong');title.textContent=item.title||'بدون عنوان';
-  const meta=document.createElement('small');meta.textContent='آخرین ذخیره: '+new Date(item.updatedAt||item.createdAt).toLocaleString('fa-IR')+' · '+(item.versions?.length||0)+' نسخه ثبت‌شده';
+  const meta=document.createElement('small');meta.textContent='آخرین ذخیره: '+new Date(item.updatedAt||item.createdAt).toLocaleString('fa-IR')+' · '+(item.versions?.length||0)+' نسخه ثبت‌شده'+(item.archived?' · بایگانی‌شده':'');
   info.append(title,meta);
   const actions=document.createElement('div');actions.className='library-item-actions';
   const restore=document.createElement('button');restore.textContent='باز کردن';restore.onclick=()=>restoreLocalProject(item.id);
   const version=document.createElement('button');version.textContent='نسخه‌ها';version.onclick=()=>showProjectVersions(item.id);
-  const del=document.createElement('button');del.textContent='حذف';del.onclick=()=>deleteLocalProject(item.id);
-  actions.append(restore,version,del);wrap.append(info,actions);root.appendChild(wrap);
+  const archive=document.createElement('button');archive.textContent=item.archived?'خروج از بایگانی':'بایگانی';archive.onclick=()=>toggleArchiveProject(item.id);actions.append(restore,version,archive);wrap.append(info,actions);root.appendChild(wrap);
  });
 }
 function restoreLocalProject(id){
@@ -929,17 +983,24 @@ function showProjectVersions(id){
   const wrap=document.createElement('div');wrap.className='library-item';
   const info=document.createElement('div');const title=document.createElement('strong');title.textContent=version.label;
   const meta=document.createElement('small');meta.textContent=new Date(version.createdAt).toLocaleString('fa-IR');info.append(title,meta);
-  const restore=document.createElement('button');restore.textContent='بازیابی این نسخه';restore.onclick=()=>{
-   if(!confirm('نسخه انتخاب‌شده جایگزین اطلاعات فعلی می‌شود. ادامه می‌دهید؟'))return;
-   state.projectId=id;applyProjectData(version.project);closeProjectLibrary();
+  const restore=document.createElement('button');restore.textContent='بازیابی به‌عنوان نسخه جدید';restore.onclick=()=>{
+   if(!confirm('وضعیت فعلی پروژه و نسخه بازیابی‌شده هر دو در تاریخچه حفظ می‌شوند. ادامه می‌دهید؟'))return;
+   const all=readLocalLibrary(),now=new Date().toISOString(),current=currentProjectSnapshot();
+   const activeId=state.projectId||makeProjectId();let active=all.find(x=>x.id===activeId);
+   if(!active){active={id:activeId,createdAt:now,versions:[]};all.unshift(active);}
+   if(!Array.isArray(active.versions))active.versions=[];
+   if(!active.project||JSON.stringify(active.project)!==JSON.stringify(current))active.versions.unshift({id:makeProjectId(),label:'وضعیت پیش از بازیابی '+now,createdAt:now,project:current,restoredFrom:null});
+   active.project=current;active.title=(current.title||'پروژه بدون عنوان');active.updatedAt=now;
+   const target=all.find(x=>x.id===id);if(!target)return;target.versions=target.versions||[];
+   const restored=JSON.parse(JSON.stringify(version.project));
+   target.versions.unshift({id:makeProjectId(),label:'بازیابی از '+version.label,createdAt:now,project:restored,restoredFrom:version.id});
+   target.project=restored;target.updatedAt=now;
+   if(!writeLocalLibrary(all))return;state.projectId=id;applyProjectData(restored);closeProjectLibrary();
   };
   wrap.append(info,restore);root.appendChild(wrap);
  });
 }
-function deleteLocalProject(id){
- if(!confirm('این پروژه و نسخه‌های ذخیره‌شده آن از همین مرورگر حذف شوند؟'))return;
- writeLocalLibrary(readLocalLibrary().filter(x=>x.id!==id));renderProjectLibrary();
-}
+function toggleArchiveProject(id){const items=readLocalLibrary(),item=items.find(x=>x.id===id);if(!item)return;item.archived=!item.archived;item.updatedAt=new Date().toISOString();if(writeLocalLibrary(items))renderProjectLibrary();}
 function applySelectedTemplate(){
  const type=document.getElementById('templateSelect').value;
  if(!type){alert('ابتدا یک قالب آغازین انتخاب کنید.');return}
@@ -952,6 +1013,7 @@ function clearProject(){
  $$('[data-k]').forEach(el=>{el.value=''});
  $$('[data-q],[data-group]').forEach(el=>{el.checked=false});
  state.specialValues={};state.projectId=null;
+ state.documentDrafts={};state.activeDocumentType='final-dossier';const draft=document.getElementById('documentOutput'),selector=document.getElementById('documentTypeSelect');if(draft)draft.value='';if(selector)selector.value='final-dossier';
  Object.keys(structured).forEach(k=>structured[k]=[]);
  ensureSpecial();renderStructured();persistStructured();update();go(0);
 }
