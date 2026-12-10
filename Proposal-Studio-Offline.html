@@ -1272,7 +1272,7 @@ function aiGetCurrentValue(){
 function aiBuildPrompt(){
  const el=aiAssistState.target,label=aiAssistState.label||aiGetFieldLabel(el),current=aiGetCurrentValue();
  const project=getAll();project.structuredData=structured;
- const context=JSON.stringify(project,null,2).slice(0,26000);
+ const context=Object.entries(project).filter(([key,value])=>key!=='quality'&&value!==''&&value!==null&&value!==undefined).map(([key,value])=>key+': '+(typeof value==='string'?value:JSON.stringify(value))).join('\\n').slice(0,18000);
  const options=el&&el.tagName==='SELECT'?Array.from(el.options).map(o=>({label:o.textContent.trim(),value:o.value})).filter(o=>o.label).map(o=>o.label+' (value: '+o.value+')').join('\n'):'';
  const instructions={
   draft:'پیشنهاد حرفه‌ای برای تکمیل این فیلد بر اساس اطلاعات پروژه ارائه کن. اگر اطلاعات کافی نیست، سؤال ضروری را جداگانه بگو و هیچ واقعیت یا عددی جعل نکن.',
@@ -1355,7 +1355,7 @@ function initAIFieldAssist(){
  const quality=document.getElementById('qualityChecks');
  if(quality)aiAddButton(quality,quality.querySelector('[data-q]'),'quality',null,'چک‌لیست کنترل کیفیت',false);
  const output=document.getElementById('documentOutput');
- if(output&&output.parentElement&&!output.parentElement.querySelector('.ai-field-tools'))aiAddButton(output.parentElement,output,'field',null,'متن سند نهایی',false);
+ if(output&&!document.getElementById('aiDocumentOutputButton')){const bar=document.createElement('div');bar.className='ai-field-tools';const button=document.createElement('button');button.type='button';button.id='aiDocumentOutputButton';button.className='ai-field-trigger';button.textContent='✨ کمک هوش مصنوعی برای سند نهایی';button.addEventListener('click',()=>aiOpenDialog(output,'field',null,'متن سند نهایی'));bar.appendChild(button);output.parentElement.insertBefore(bar,output.nextSibling);}
 }
 
 loadDemoData('technical');renderLive();
