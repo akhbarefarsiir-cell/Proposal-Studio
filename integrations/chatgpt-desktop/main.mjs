@@ -1,11 +1,12 @@
 import { app, BrowserWindow, ipcMain, safeStorage, shell } from "electron";
 import { createChatGPT, CHATGPT_USAGE_URL } from "@siwc/local";
 import { dirname, join, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const projectRoot = resolve(here, "../..");
 const htmlFile = join(projectRoot, "Proposal-Studio-Offline.html");
+const htmlUrl = pathToFileURL(htmlFile).href;
 let mainWindow;
 let chatgpt;
 let models = [];
@@ -176,7 +177,7 @@ function createWindow() {
   });
 
   mainWindow.webContents.on("will-navigate", (event, url) => {
-    if (url.startsWith("file://")) return;
+    if (url === htmlUrl) return;
     event.preventDefault();
     try {
       const target = new URL(url);
