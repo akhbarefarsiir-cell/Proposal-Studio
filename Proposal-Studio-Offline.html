@@ -984,11 +984,18 @@ function showProjectVersions(id){
   const info=document.createElement('div');const title=document.createElement('strong');title.textContent=version.label;
   const meta=document.createElement('small');meta.textContent=new Date(version.createdAt).toLocaleString('fa-IR');info.append(title,meta);
   const restore=document.createElement('button');restore.textContent='بازیابی به‌عنوان نسخه جدید';restore.onclick=()=>{
-   if(!confirm('وضعیت فعلی و نسخه بازیابی‌شده هر دو در تاریخچه ثبت می‌شوند. ادامه می‌دهید؟'))return;
-   const all=readLocalLibrary(),target=all.find(x=>x.id===id);if(!target)return;target.versions=target.versions||[];
-   target.versions.unshift({id:makeProjectId(),label:'پیش از بازیابی '+new Date().toLocaleString('fa-IR'),createdAt:new Date().toISOString(),project:currentProjectSnapshot(),restoredFrom:null});
-   const restored=JSON.parse(JSON.stringify(version.project));target.versions.unshift({id:makeProjectId(),label:'بازیابی از '+version.label,createdAt:new Date().toISOString(),project:restored,restoredFrom:version.id});
-   target.project=restored;target.updatedAt=new Date().toISOString();if(!writeLocalLibrary(all))return;state.projectId=id;applyProjectData(restored);closeProjectLibrary();
+   if(!confirm('وضعیت فعلی پروژه و نسخه بازیابی‌شده هر دو در تاریخچه حفظ می‌شوند. ادامه می‌دهید؟'))return;
+   const all=readLocalLibrary(),now=new Date().toISOString(),current=currentProjectSnapshot();
+   const activeId=state.projectId||makeProjectId();let active=all.find(x=>x.id===activeId);
+   if(!active){active={id:activeId,createdAt:now,versions:[]};all.unshift(active);}
+   if(!Array.isArray(active.versions))active.versions=[];
+   if(!active.project||JSON.stringify(active.project)!==JSON.stringify(current))active.versions.unshift({id:makeProjectId(),label:'وضعیت پیش از بازیابی '+now,createdAt:now,project:current,restoredFrom:null});
+   active.project=current;active.title=(current.title||'پروژه بدون عنوان');active.updatedAt=now;
+   const target=all.find(x=>x.id===id);if(!target)return;target.versions=target.versions||[];
+   const restored=JSON.parse(JSON.stringify(version.project));
+   target.versions.unshift({id:makeProjectId(),label:'بازیابی از '+version.label,createdAt:now,project:restored,restoredFrom:version.id});
+   target.project=restored;target.updatedAt=now;
+   if(!writeLocalLibrary(all))return;state.projectId=id;applyProjectData(restored);closeProjectLibrary();
   };
   wrap.append(info,restore);root.appendChild(wrap);
  });
