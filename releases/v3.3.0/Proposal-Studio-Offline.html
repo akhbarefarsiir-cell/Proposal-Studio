@@ -1361,7 +1361,7 @@ function aiRenderRuntimeStatus(){
   status.appendChild(label);
   if(bridge){
    const connect=document.createElement('button');connect.className='primary';connect.textContent=connected?'قطع اتصال حساب':session.status==='connected'?'تکمیل مجوز استفاده از طرح':'اتصال حساب ChatGPT';
-   connect.addEventListener('click',async()=>{try{if(connected){await window.proposalStudioAI.disconnect();}else{await window.proposalStudioAI.signIn();}aiRefreshRuntimeState();}catch(e){label.textContent=e.message||'اتصال انجام نشد.';}});
+   connect.addEventListener('click',async()=>{try{if(connected){await window.proposalStudioAI.disconnect();}else{await window.proposalStudioAI.signIn(session.status==='connected');}aiRefreshRuntimeState();}catch(e){label.textContent=e.message||'اتصال انجام نشد.';}});
    actions.appendChild(connect);
    if(connected){const usage=document.createElement('button');usage.textContent='مدیریت مصرف در ChatGPT';usage.addEventListener('click',()=>window.proposalStudioAI.openUsage());actions.appendChild(usage);}
   }else{
@@ -1418,6 +1418,7 @@ async function aiRunSelectedProvider(){
   return;
  }
  if(pref.provider==='other'){await aiCopyPrompt();return;}
+ if(pref.provider==='claude'&&pref.method==='local-mcp'){await aiCopyPrompt();error.textContent='پرامپت کپی شد؛ آن را در Claude Desktop یا Claude Code که MCP محلی در آن تنظیم شده اجرا کنید.';return;}
  aiOpenProvider(pref.provider);
 }
 function initAIConnectionHub(){
