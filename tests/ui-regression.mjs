@@ -102,6 +102,12 @@ try {
   await page.evaluate(() => loadDemoData("technical", true));
   assert.match(await page.locator("#percent").textContent(), /[1-9۰-۹]/);
 
+  // Optional Discovery interview prompt must be available from the idea stage.
+  assert.ok(await page.locator("button[onclick=\"generateDiscoveryPrompt()\"]").count(), "Discovery interview button should exist");
+  await page.evaluate(() => generateDiscoveryPrompt());
+  assert.match(await page.locator("#promptOutput").inputValue(), /حداکثر ۷ سؤال کوتاه/);
+  assert.match(await page.locator("#promptOutput").inputValue(), /رد یا رد کن/);
+
   // Optional contracting and project-governance stages must exist and be navigable.
   await page.locator('.stepbtn[data-step="4"]').click();
   assert.ok(await page.locator('[data-k="contractScope"]').count(), "contract scope field should be present");
