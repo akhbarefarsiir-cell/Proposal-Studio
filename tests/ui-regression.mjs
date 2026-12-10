@@ -39,8 +39,8 @@ try {
   assert.notEqual(after, before, "clearing a completed field should refresh the live completion count");
   assert.match(await page.locator("#liveAnalysis").textContent(), /مسئله، نیاز یا فرصت/, "live diagnosis should identify the newly missing problem field");
 
-  // All four workflow stages must be navigable in both directions.
-  for (let step = 0; step < 4; step++) {
+  // All six workflow stages must be navigable in both directions.
+  for (let step = 0; step < 6; step++) {
     await page.locator('.stepbtn[data-step="' + step + '"]').click();
     assert.equal(await page.locator(".stage").nth(step).isVisible(), true, "stage " + step + " should be visible");
   }
@@ -102,9 +102,32 @@ try {
   await page.evaluate(() => loadDemoData("technical", true));
   assert.match(await page.locator("#percent").textContent(), /[1-9۰-۹]/);
 
+  // Optional contracting and project-governance stages must exist and be navigable.
+  await page.locator('.stepbtn[data-step="4"]').click();
+  assert.ok(await page.locator('[data-k="contractScope"]').count(), "contract scope field should be present");
+  await page.locator('[data-k="contractScope"]').fill("Regression contract scope");
+  await page.locator('.stepbtn[data-step="5"]').click();
+  assert.ok(await page.locator('[data-k="launchCriteria"]').count(), "project launch criteria field should be present");
+
+  // DOCX export must produce a valid ZIP-based Office Open XML file.
+  await page.evaluate(() => {
+    document.getElementById("documentOutput").value = "# Test Proposal\\n\\n## Scope\\n\\nA Persian document sample.";
+    window.__downloadCapture = null;
+    window.downloadBlob = (content, name, type) => { window.__downloadCapture = { content, name, type }; };
+    exportDocumentDOCX();
+  });
+  const docx = await page.evaluate(async () => {
+    const captured = window.__downloadCapture;
+    const bytes = new Uint8Array(await captured.content.arrayBuffer());
+    return { name: captured.name, type: captured.type, signature: Array.from(bytes.slice(0, 4)) };
+  });
+  assert.match(docx.name, /\\.docx$/);
+  assert.equal(docx.type, "application/vnd.openxmlformats-officedocument.wordprocessingml.document");
+  assert.deepEqual(docx.signature, [80, 75, 3, 4], "DOCX must be a ZIP-based Office Open XML package");
+  assert.equal(await page.locator("#documentOutput").inputValue(), "# Test Proposal\\n\\n## Scope\\n\\nA Persian document sample.");
   // Final release metadata and generated AI prompt requirements.
   const releaseVersion = await page.locator('meta[name="application-version"]').getAttribute("content");
-  assert.equal(releaseVersion, "3.0.2", "HTML must expose the final application version");
+  assert.equal(releaseVersion, "3.1.0", "HTML must expose the final application version");
   await page.evaluate(() => { go(3); generatePrompt(); });
   const generatedPrompt = await page.locator("#promptOutput").inputValue();
   assert.ok(generatedPrompt.length > 10000, "generated prompt should contain the complete instruction set and embedded font data");
@@ -112,6 +135,9 @@ try {
   assert.match(generatedPrompt, /بدون پرسیدن سؤال و بدون انتظار برای تأیید کاربر/, "the AI must generate immediately without a question-first gate");
   assert.match(generatedPrompt, /منوی ناوبری داخلی اجباری است/, "generated HTML must have a mandatory internal navigation menu");
   assert.match(generatedPrompt, /#1A4350/);
+  assert.match(generatedPrompt, /گردش کار شش‌مرحله‌ای/);
+  assert.match(generatedPrompt, /Draft Contract/);
+  assert.match(generatedPrompt, /DOCX/);
   assert.match(generatedPrompt, /داده کامل فونت Darvish/);
   assert.match(generatedPrompt, /ذخیره \/ دانلود HTML/);
   assert.match(generatedPrompt, /چاپ \/ ذخیره PDF/);
