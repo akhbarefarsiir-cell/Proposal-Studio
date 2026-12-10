@@ -76,14 +76,14 @@ function handle(channel, action) {
 
 handle("get-state", async () => snapshot());
 
-handle("sign-in", async () => {
+handle("sign-in", async (reconsent = false) => {
   if (busy) throw new Error("ابتدا عملیات اتصال جاری را تمام کنید.");
   if (!encryptionAvailable()) throw new Error("رمزنگاری امن سیستم‌عامل فعال نیست. در لینوکس باید GNOME Keyring یا KWallet در دسترس باشد.");
   busy = true;
   lastError = null;
   publish();
   try {
-    const session = await chatgpt.signIn();
+    const session = await chatgpt.signIn({ reconsent: reconsent === true });
     models = session.status === "connected" && session.sharing ? await chatgpt.listModels() : [];
     return await snapshot();
   } catch (error) {
