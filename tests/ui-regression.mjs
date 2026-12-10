@@ -179,7 +179,7 @@ try {
     const bytes = new Uint8Array(await captured.content.arrayBuffer());
     return { name: captured.name, type: captured.type, signature: Array.from(bytes.slice(0, 4)) };
   });
-  assert.match(docx.name, /\\.docx$/);
+  assert.ok(docx.name.endsWith(".docx"));
   assert.equal(docx.type, "application/vnd.openxmlformats-officedocument.wordprocessingml.document");
   assert.deepEqual(docx.signature, [80, 75, 3, 4], "DOCX must be a ZIP-based Office Open XML package");
   assert.equal(await page.locator("#documentOutput").inputValue(), "# Test Proposal\\n\\n## Scope\\n\\nA Persian document sample.");
