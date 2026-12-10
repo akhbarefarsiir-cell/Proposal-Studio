@@ -37,5 +37,10 @@ jobs:
           done
           cat /tmp/proposal-studio-http.log
           exit 1
+      - name: Check desktop companion syntax
+        run: |
+          node --check integrations/chatgpt-desktop/main.mjs
+          node --check integrations/chatgpt-desktop/preload.cjs
+          node --check integrations/chatgpt-desktop/setup.mjs
       - name: Run browser regression tests
         run: node tests/ui-regression.mjs
