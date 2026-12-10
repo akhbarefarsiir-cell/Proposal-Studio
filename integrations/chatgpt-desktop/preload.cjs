@@ -2,7 +2,7 @@ const { contextBridge, ipcRenderer } = require("electron");
 
 contextBridge.exposeInMainWorld("proposalStudioAI", Object.freeze({
   getState: () => ipcRenderer.invoke("proposal-studio:get-state"),
-  signIn: () => ipcRenderer.invoke("proposal-studio:sign-in"),
+  signIn: (reconsent = false) => ipcRenderer.invoke("proposal-studio:sign-in", reconsent === true),
   disconnect: () => ipcRenderer.invoke("proposal-studio:disconnect"),
   generate: (prompt) => ipcRenderer.invoke("proposal-studio:generate", prompt),
   openUsage: () => ipcRenderer.invoke("proposal-studio:open-usage"),
