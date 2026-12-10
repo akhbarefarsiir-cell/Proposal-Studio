@@ -74,6 +74,7 @@ try {
   await page.locator("#aiAssistResult").fill("Feasibility Study / مطالعه امکان‌سنجی");
   await page.locator("[data-ai-apply]").click();
   assert.equal(await page.locator('select[data-k="selfDoc"]').inputValue(), "Feasibility Study / مطالعه امکان‌سنجی");
+  assert.ok(await page.locator('#specialFields textarea[data-k="feasibilityMarket"]').count(), "AI-applied select changes should refresh conditional specialist fields");
   await page.locator("[data-ai-close]").first().click();
 
   // Multi-select AI prompts must expose valid options and apply only exact selections.
@@ -83,6 +84,7 @@ try {
   await page.locator("[data-ai-apply]").click();
   assert.equal(await page.locator('[data-group="goal"][value="تأمین مالی یا بودجه"]').isChecked(), true);
   assert.equal(await page.locator('[data-group="goal"][value="همکاری و مشارکت"]').isChecked(), true);
+  assert.ok(await page.locator('#specialFields textarea[data-k="fundingBody"]').count(), "AI-applied multi-select changes should refresh conditional specialist fields");
   await page.locator("[data-ai-close]").first().click();
 
   // Editing a field must update diagnosis and progress immediately.
