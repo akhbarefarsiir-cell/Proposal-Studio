@@ -144,6 +144,29 @@ try {
   assert.equal(drafts.proposal, "Proposal draft");
   assert.equal(drafts.contract, "Contract draft");
 
+  // Restoring one project's version must not attach another active project's state to it.
+  const restoreIsolation = await page.evaluate(() => {
+    const now = new Date().toISOString();
+    writeLocalLibrary([
+      { id: "restore-target", title: "Target", createdAt: now, updatedAt: now, project: { title: "Target current" }, versions: [{ id: "target-old", label: "Target old", createdAt: now, project: { title: "Target old" } }] },
+      { id: "active-current", title: "Active", createdAt: now, updatedAt: now, project: { title: "Active saved" }, versions: [] }
+    ]);
+    state.projectId = "active-current";
+    set("title", "Active unsaved state");
+    window.confirm = () => true;
+    showProjectVersions("restore-target");
+    document.querySelector("#libraryList .library-item button").click();
+    const items = readLocalLibrary();
+    return {
+      targetTitle: items.find(x => x.id === "restore-target").project.title,
+      targetHasActive: JSON.stringify(items.find(x => x.id === "restore-target")).includes("Active unsaved state"),
+      activeHasCurrent: JSON.stringify(items.find(x => x.id === "active-current")).includes("Active unsaved state")
+    };
+  });
+  assert.equal(restoreIsolation.targetTitle, "Target old");
+  assert.equal(restoreIsolation.targetHasActive, false);
+  assert.equal(restoreIsolation.activeHasCurrent, true);
+
   // DOCX export must produce a valid ZIP-based Office Open XML file.
   await page.evaluate(() => {
     document.getElementById("documentOutput").value = "# Test Proposal\\n\\n## Scope\\n\\nA Persian document sample.";
