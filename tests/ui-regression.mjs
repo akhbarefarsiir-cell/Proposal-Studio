@@ -109,6 +109,19 @@ try {
   await page.locator('.stepbtn[data-step="5"]').click();
   assert.ok(await page.locator('[data-k="launchCriteria"]').count(), "project launch criteria field should be present");
 
+  // Project snapshots must remain append-only beyond the former 40-version limit.
+  const historyCount = await page.evaluate(() => {
+    state.projectId = "history-regression";
+    set("title", "Version history regression");
+    for (let i = 0; i < 45; i++) {
+      set("problem", "Revision " + i);
+      if (!saveLocalProject(false)) throw new Error("local snapshot failed");
+    }
+    const item = readLocalLibrary().find(x => x.id === "history-regression");
+    return item.versions.length;
+  });
+  assert.ok(historyCount >= 45, "history must not truncate at 40 revisions");
+
   // DOCX export must produce a valid ZIP-based Office Open XML file.
   await page.evaluate(() => {
     document.getElementById("documentOutput").value = "# Test Proposal\\n\\n## Scope\\n\\nA Persian document sample.";
@@ -135,7 +148,7 @@ try {
   assert.match(generatedPrompt, /بدون پرسیدن سؤال و بدون انتظار برای تأیید کاربر/, "the AI must generate immediately without a question-first gate");
   assert.match(generatedPrompt, /منوی ناوبری داخلی اجباری است/, "generated HTML must have a mandatory internal navigation menu");
   assert.match(generatedPrompt, /#1A4350/);
-  assert.match(generatedPrompt, /گردش کار شش‌مرحله‌ای/);
+  assert.match(generatedPrompt, /گردش کار شش‌مرحله‌ای/);\n  assert.match(generatedPrompt, /workflowRoute/);
   assert.match(generatedPrompt, /Draft Contract/);
   assert.match(generatedPrompt, /DOCX/);
   assert.match(generatedPrompt, /داده کامل فونت Darvish/);
