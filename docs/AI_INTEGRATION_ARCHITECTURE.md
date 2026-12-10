@@ -64,7 +64,7 @@ OpenAI قابلیتی با نام **Sign in with ChatGPT** ارائه کرده �
 - اتصال custom MCP در ChatGPT بر اساس پلن و سیاست workspace محدود است: Business و Enterprise/Edu از full MCP پشتیبانی می‌کنند؛ Pro می‌تواند custom MCP را با مجوز read/fetch متصل کند؛ Free در فهرست پلن‌های پشتیبانی‌شده custom MCP نیست.
 - نسخه فعلی: معماری مستند است؛ endpoint عمومی یا اپ منتشرشده ندارد.
 
-### 2.4 ChatGPT Secure MCP Tunnel — اتصال محلی بدون سرور عمومی
+### 2.5 ChatGPT Secure MCP Tunnel — اتصال محلی بدون سرور عمومی
 
 OpenAI قابلیت Secure MCP Tunnel دارد که یک MCP Server خصوصی را بدون بازکردن پورت ورودی و بدون انتشار سرور در اینترنت، به محصولات پشتیبانی‌شده OpenAI متصل می‌کند. Tunnel Client می‌تواند MCP server را از طریق STDIO یا HTTP در شبکه محلی اجرا/دسترسی دهد؛ بنابراین Local MCP/STDIO فعلی Proposal Studio از نظر نوع transport با این مسیر سازگار است.
 
