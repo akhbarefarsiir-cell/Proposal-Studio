@@ -6,8 +6,8 @@ import { fileURLToPath } from "node:url";
 const here = dirname(fileURLToPath(import.meta.url));
 const projectRoot = resolve(here, "../..");
 const htmlFile = join(projectRoot, "Proposal-Studio-Offline.html");
-const appDataDir = join(app.getPath("userData"), "chatgpt");
 let mainWindow;
+let chatgpt;
 let models = [];
 let busy = false;
 let lastError = null;
@@ -34,19 +34,7 @@ const credentialEncryption = {
   }
 };
 
-const chatgpt = createChatGPT({
-  appName: "Proposal Studio",
-  appId: "proposal-studio",
-  redirectPort: 0,
-  storageDir: appDataDir,
-  credentialEncryption,
-  sendHostId: true,
-  openBrowser: async (url) => {
-    const target = new URL(url);
-    if (target.origin !== "https://auth.openai.com") throw new Error("نشانی ورود مورد انتظار OpenAI نیست.");
-    await shell.openExternal(target.href);
-  }
-});
+
 
 function safeError(error) {
   return error instanceof Error ? error.message : "عملیات هوش مصنوعی انجام نشد. دوباره تلاش کنید.";
@@ -70,10 +58,7 @@ function publish() {
   }
 }
 
-chatgpt.subscribe((session) => {
-  if (session.status !== "connected" || !session.sharing) models = [];
-  publish();
-});
+
 
 function assertTrusted(event) {
   if (!mainWindow || mainWindow.isDestroyed() || event.sender !== mainWindow.webContents || event.senderFrame !== mainWindow.webContents.mainFrame) {
@@ -206,6 +191,23 @@ function createWindow() {
 }
 
 app.whenReady().then(async () => {
+  chatgpt = createChatGPT({
+    appName: "Proposal Studio",
+    appId: "proposal-studio",
+    redirectPort: 0,
+    storageDir: join(app.getPath("userData"), "chatgpt"),
+    credentialEncryption,
+    sendHostId: true,
+    openBrowser: async (url) => {
+      const target = new URL(url);
+      if (target.origin !== "https://auth.openai.com") throw new Error("نشانی ورود مورد انتظار OpenAI نیست.");
+      await shell.openExternal(target.href);
+    }
+  });
+  chatgpt.subscribe((session) => {
+    if (session.status !== "connected" || !session.sharing) models = [];
+    publish();
+  });
   await chatgpt.getSession();
   createWindow();
 });
