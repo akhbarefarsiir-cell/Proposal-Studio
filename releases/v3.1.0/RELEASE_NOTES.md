@@ -10,7 +10,7 @@
 - Added document editing and exports to standalone HTML, PDF through the browser print dialog, editable DOCX and TXT from the same selected draft.
 - DOCX is generated offline using a small built-in ZIP/Office Open XML writer; Persian right-to-left paragraph properties are included. Basic paragraph and Markdown heading support is provided.
 - Removed the former 40-snapshot cap. Saving changed project data now appends a snapshot; manual versioning remains available.
-- Restoring a historical version first records the current state and then adds a new restored revision linked to the source version.
+- Restoring a historical version first records the current state in its own project (including when switching between projects), then adds a new restored revision linked to the source version.
 - Replaced destructive project deletion in the library UI with soft archive/unarchive controls.
 - Added mandatory append-only version-preservation instructions for AI agents, Claude Code and GitHub workflows.
 - Added product workflow and versioning policy documentation.
