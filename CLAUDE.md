@@ -18,3 +18,8 @@
 - داده‌های محرمانه را بدون تأیید صریح ارسال نکن.
 - قبل از تغییر فایل‌ها، اثر تغییر را بررسی کن و پس از آن آزمون و گزارش ارائه بده.
 - README و مستندات را با رفتار واقعی نرم‌افزار هماهنگ نگه دار.
+
+
+## Version preservation (mandatory)
+
+Before editing, read `docs/VERSIONING_POLICY.md`. Preserve all prior releases, commits, project snapshots and document revisions. Work on a feature branch, create immutable release archives and notes, and never truncate revision history. Restore by creating a new revision. Archive projects instead of deleting them. Never force-push or merge without explicit user authorization. Keep README, skills, tests and release notes synchronized.
