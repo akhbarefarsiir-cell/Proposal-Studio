@@ -1312,7 +1312,7 @@ function aiApplyResult(){
   const items=Array.from(document.querySelectorAll(selector)),parts=value.split(/[\n،,;؛]+/).map(x=>x.trim()).filter(Boolean);
   let matched=0;items.forEach(item=>{const label=item.value||item.dataset.q;const on=parts.some(p=>p===label||p===item.parentElement.textContent.trim());item.checked=on;if(on)matched++;});
   if(!matched){error.textContent='هیچ گزینه‌ای دقیقاً با پاسخ تطبیق نداشت؛ گزینه‌ها را دستی انتخاب کنید.';return;}
-  if(aiAssistState.kind==='quality')update();else update();
+  items[0].dispatchEvent(new Event('change',{bubbles:true}));
   error.textContent='گزینه‌های منطبق انتخاب شدند؛ انتخاب‌ها را بازبینی کنید.';return;
  }
  if(!el){error.textContent='فیلد مقصد پیدا نشد.';return;}
@@ -1320,6 +1320,7 @@ function aiApplyResult(){
   const option=Array.from(el.options).find(o=>o.value===value||o.textContent.trim()===value);
   if(!option){error.textContent='پاسخ با گزینه‌های مجاز این فهرست دقیقاً منطبق نیست؛ متن را اصلاح یا دستی انتخاب کنید.';return;}
   el.value=option.value;
+  el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));
  }else if(el.dataset.table){
   const type=el.dataset.table,index=Number(el.dataset.row),field=el.dataset.field;
   if(!structured[type]?.[index]){error.textContent='ردیف جدول دیگر در دسترس نیست.';return;}
