@@ -3,3 +3,4 @@ local-data/
 .env
 .env.*
 !.env.example
+integrations/chatgpt-desktop/vendor/
