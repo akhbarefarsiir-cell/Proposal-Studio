@@ -15,42 +15,55 @@
 |---|---|---|
 | دستیار داخل HTML با انتقال دستی | آماده | پرامپت اختصاصی هر فیلد ساخته می‌شود؛ پاسخ با اقدام کاربر وارد فرم می‌شود. |
 | AI Handoff جامع | آماده | خروجی JSON/پرامپت برای ChatGPT، Claude و مدل‌های دیگر. |
-| Local MCP / STDIO | آماده | اتصال محلی به Claude Code و کلاینت‌های دسکتاپ سازگار؛ ChatGPT Web مستقیماً STDIO محلی را نمی‌خواند. |
-| ChatGPT App با Apps SDK و MCP UI | معماری مستند؛ استقرار نشده | به MCP قابل دسترس از ChatGPT، رابط MCP App، آزمون و تنظیم دسترسی نیاز دارد. |
-| Claude Remote MCP Connector | معماری مستند؛ استقرار نشده | به MCP راه‌دور قابل دسترس عمومی از HTTPS پورت 443 نیاز دارد؛ پلن Claude کاربر نیز باید اتصال سفارشی را پشتیبانی کند. |
-| API مستقیم و چت واقعی داخل HTML | پیاده‌سازی نشده | نیازمند کلید API و یک backend امن است؛ کلید نباید داخل HTML/JavaScript یا مخزن عمومی باشد. هزینه API جدا از اشتراک ChatGPT/Claude است. |
-| بارگذاری فایل به‌عنوان دانش | قابل انجام به‌صورت دستی | فایل و راهنما را می‌توان به ابزارهای هوش مصنوعی داد؛ این کار HTML را اجرا نمی‌کند و دکمه‌ها/ذخیره‌سازی آن را فعال نمی‌سازد. |
-| ورود با رمز عبور ChatGPT/Claude | پشتیبانی نمی‌شود | پروژه هرگز رمز عبور، کوکی نشست یا کد یک‌بارمصرف حساب AI را نمی‌گیرد. |
+| Sign in with ChatGPT + ChatGPT plan usage | نیازمند پیاده‌سازی runtime محلی و بررسی مجوز | برای open-source/local apps و کاربران واجد شرایط Plus/Pro قابل استفاده است؛ بدون API key، با رضایت جداگانه برای plan usage. DevKit رسمی OpenAI مجوز Noncommercial دارد. |
+| ChatGPT Secure MCP Tunnel | آماده‌سازی نشده | Local MCP/STDIO از نظر transport قابل استفاده است؛ نیازمند tunnel_id، runtime API key، مجوزهای Platform و ChatGPT workspace واجد شرایط. Tunnel خصوصی است و برای انتشار عمومی plugin نیست. |
+| Local MCP / STDIO | آماده | اتصال محلی به Claude Code و کلاینت‌های دسکتاپ سازگار؛ برای ChatGPT Web به‌تنهایی کافی نیست. |
+| ChatGPT App با Apps SDK و MCP UI | معماری مستند؛ استقرار نشده | به endpoint/اتصال MCP، رابط MCP App، آزمون و تنظیم دسترسی نیاز دارد. |
+| Claude Remote MCP Connector | معماری مستند؛ استقرار نشده | به MCP راه‌دور قابل دسترس از HTTPS پورت 443 و مجوزدهی نیاز دارد. |
+| API مستقیم و چت واقعی داخل HTML | پیاده‌سازی نشده | نیازمند کلید API و backend امن است؛ کلید نباید داخل HTML/JavaScript یا مخزن عمومی باشد. هزینه API جدا از اشتراک ChatGPT/Claude است. |
+| بارگذاری فایل به‌عنوان دانش | قابل انجام به‌صورت دستی | فایل و راهنما را می‌توان به ابزارهای هوش مصنوعی داد؛ این کار HTML را اجرا نمی‌کند. |
+| استفاده از اشتراک مصرف‌کننده Claude به‌عنوان API | پشتیبانی رسمی عمومی برای برنامه ثالث ندارد | برای برنامه‌های ثالث از API key یا linked billing سازمان Claude Console استفاده می‌شود؛ اشتراک‌های مصرف‌کننده Claude قابل اتصال به linked billing نیستند. |
+| دریافت رمز عبور یا کوکی حساب AI | پشتیبانی نمی‌شود | پروژه هرگز رمز عبور، کوکی نشست یا کد یک‌بارمصرف را دریافت یا ذخیره نمی‌کند. |
 
-## OAuth و «ورود با حساب ChatGPT یا Claude» — تمایز ضروری
+## Sign in with ChatGPT: مسیر درست ورود و استفاده از سهمیه طرح
 
-OAuth می‌تواند برای **مجوز دادن به ChatGPT یا Claude جهت دسترسی به سرویس Proposal Studio** استفاده شود. در این حالت، کاربر در صفحه رسمی مجوزدهی، دسترسی‌های درخواستی را تأیید می‌کند؛ رمز عبور حسابش به Proposal Studio داده نمی‌شود.
+OpenAI برای پروژه‌های متن‌باز و برنامه‌های محلی DevKit رسمی دارد:
+- کاربران واجد شرایط Plus/Pro می‌توانند با حساب ChatGPT وارد شوند.
+- ورود هویت (Identity) و اجازه استفاده از سهمیه طرح (ChatGPT plan usage) دو مجوز جدا هستند.
+- کاربر باید plan usage را جداگانه تأیید کند؛ ورود به‌تنهایی کافی نیست.
+- runtime محلی باید توکن‌ها را با رمزنگاری سیستم‌عامل ذخیره کند و هیچ‌گاه آن‌ها را به HTML/renderer ندهد.
+- ChatGPT Free واجد شرایط plan usage این مسیر نیست.
+- DevKit رسمی OpenAI مجوز Noncommercial دارد؛ برای استفاده تجاری باید مجوز کتبی/تأیید OpenAI دریافت شود. قبل از افزودن آن به مخزن عمومی، وضعیت تجاری پروژه باید مشخص شود.
 
-اما OAuth به‌معنی استفاده از اشتراک ChatGPT Plus/Pro یا Claude Free/Pro به‌عنوان اعتبار API برای اجرای مدل درون HTML نیست. اتصال MCP به مدل داخل محیط ChatGPT/Claude اجازه می‌دهد مدل از ابزارهای Proposal Studio استفاده کند؛ اجرای مدل و سهمیه آن همچنان در اختیار سرویس AI است.
+منابع رسمی:
+- https://developers.openai.com/cookbook/articles/sign-in-with-chatgpt
+- https://github.com/openai/sign-in-with-chatgpt-devkit
+- https://openai.com/policies/sign-in-with-chatgpt-terms/
 
-منابع رسمی برای پیاده‌سازی بعدی:
-- OpenAI Apps SDK: https://help.openai.com/en/articles/12515353-building-with-the-apps-sdk
-- OpenAI اتصال MCP سفارشی: https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt
-- Claude Remote MCP Connector: https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp
+## Secure MCP Tunnel برای ChatGPT محلی
 
-## معماری انتخاب‌شده برای این انتشار
+Secure MCP Tunnel امکان اتصال MCP server خصوصی را بدون انتشار endpoint عمومی فراهم می‌کند. Tunnel Client می‌تواند سرور STDIO یا HTTP محلی را اجرا کند. برای استفاده، tunnel_id، runtime API key و مجوزهای Platform/Workspace لازم است. این روش با SIWC متفاوت است: Tunnel فقط ابزارهای محلی Proposal Studio را به ChatGPT وصل می‌کند؛ SIWC اجازه می‌دهد خود برنامه محلی با رضایت کاربر از سهمیه ChatGPT برای AI داخلی استفاده کند.
+
+منبع رسمی: https://developers.openai.com/api/docs/guides/secure-mcp-tunnels
+
+## Claude و حساب شخصی
+
+برای Claude، اشتراک‌های مصرف‌کننده Free/Pro/Max به‌عنوان اعتبار API عمومی برای ابزار ثالث ارائه نشده‌اند. برای برنامه ثالث باید از API key در Claude Console یا linked billing سازمانی استفاده شود؛ اشتراک‌های مصرف‌کننده در linked billing قابل اتصال نیستند.
+
+منابع رسمی:
+- https://support.claude.com/en/articles/13189465-log-in-to-your-claude-account
+- https://support.claude.com/en/articles/18467148-use-your-claude-platform-account-in-a-third-party-app
+
+## معماری و وضعیت استقرار
 
 با توجه به انتخاب Local-first و موکول‌کردن میزبانی عمومی به آینده:
 - داده‌های پروژه در دستگاه کاربر باقی می‌مانند.
-- HTML هیچ درخواست خودکاری به شبکه نمی‌فرستد.
+- HTML مستقل هیچ درخواست خودکاری به شبکه نمی‌فرستد.
 - هیچ حساب مرکزی یا پایگاه داده ابری ساخته نشده است.
-- دکمه‌های AI فقط پرامپت را آماده می‌کنند؛ ارسال داده با اقدام آگاهانه کاربر انجام می‌شود.
-- Local MCP همچنان مستقل است و داده‌های آن با localStorage مرورگر خودکار ادغام نمی‌شود.
-- اتصال راه‌دور، OAuth، حساب کاربری چندمستاجری و همگام‌سازی ابری تا زمان تصمیم و فراهم‌شدن زیرساخت اجرا نمی‌شوند.
+- دکمه‌های AI در HTML فعلاً پرامپت را آماده می‌کنند؛ ارسال داده با اقدام آگاهانه کاربر انجام می‌شود.
+- Local MCP و localStorage HTML خودکار همگام نیستند.
+- SIWC هنوز در runtime محلی پیاده‌سازی نشده؛ ابتدا باید وضعیت تجاری/غیرتجاری روشن و مجوز DevKit بررسی شود.
+- ChatGPT Secure MCP Tunnel هنوز پیکربندی نشده است.
+- اتصال عمومی، OAuth server، حساب چندکاربره و همگام‌سازی ابری هنوز فعال نیستند.
 
-## الزامات پیش از فعال‌سازی اتصال عمومی
-
-1. انتخاب میزبان HTTPS و endpoint سازگار با MCP Remote / Streamable HTTP.
-2. پیاده‌سازی OAuth 2.1 یا روش احراز هویت مورد تأیید کلاینت؛ صدور/تمدید امن توکن و امکان لغو دسترسی.
-3. جداسازی داده هر کاربر/مستأجر و کنترل دسترسی در سمت سرور؛ هرگز اعتماد به شناسه کاربر ارسالی از مرورگر کافی نیست.
-4. ذخیره اسرار و توکن‌ها در backend/secret manager؛ هرگز در HTML، مخزن عمومی، log یا فایل نمونه واقعی قرار نگیرند.
-5. تعریف scopes حداقلی، تأیید عملیات نوشتن/حذف، rate limit، ثبت رخداد بدون افشای داده محرمانه و سیاست حذف داده.
-6. آزمون امنیت، حریم خصوصی، سازگاری MCP و رابط تعاملی در هر میزبان.
-7. برای ChatGPT، بررسی شرایط پلن و دسترسی workspace؛ برای Claude، ثبت endpoint راه‌دور و روش احراز هویت مطابق تنظیمات Connector.
-
-**محدودیت صریح:** نسخه 3.2.0 افزونه عمومی آماده نصب در دایرکتوری ChatGPT یا Claude نیست و اتصال ابری عملیاتی ندارد. این نسخه قابلیت AI میدانی و مسیرهای اتصال را بدون ادعای اتصال ساختگی فراهم و مستند می‌کند.
+**محدودیت صریح:** نسخه 3.2.0 افزونه عمومی آماده نصب در دایرکتوری ChatGPT یا Claude نیست و اتصال ابری عملیاتی ندارد. قابلیت AI میدانی و مسیرهای اتصال مستند شده‌اند؛ اتصال SIWC و Tunnel به مراحل بعدی و پیش‌نیازهای بالا وابسته‌اند.
