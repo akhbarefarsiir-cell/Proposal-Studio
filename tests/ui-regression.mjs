@@ -274,7 +274,31 @@ try {
   assert.equal(await page.locator("#documentOutput").inputValue(), "# Test Proposal\\n\\n## Scope\\n\\nA Persian document sample.");
   // Final release metadata and generated AI prompt requirements.
   const releaseVersion = await page.locator('meta[name="application-version"]').getAttribute("content");
-  assert.equal(releaseVersion, "3.2.0", "HTML must expose the final application version");
+  assert.equal(releaseVersion, "3.3.0", "HTML must expose the final application version");
+
+  // A connected local runtime must return the AI answer to the field result box before explicit apply.
+  await page.evaluate(async () => {
+    window.proposalStudioAI = {
+      getState: async () => ({ session: { status: "connected", sharing: true }, models: [{ slug: "test-model" }], busy: false, encryptionAvailable: true }),
+      generate: async prompt => ({ text: "پاسخ تولیدشده در اتصال مستقیم برای آزمون", model: "test-model" }),
+      signIn: async () => ({ session: { status: "connected", sharing: true } }),
+      disconnect: async () => true,
+      openUsage: async () => true
+    };
+    await aiRefreshRuntimeState();
+  });
+  await page.locator("#aiConnectionTopBtn").click();
+  await page.locator('[data-ai-provider="chatgpt"]').click();
+  await page.locator('[data-ai-method="plan"]').click();
+  await page.locator("#aiConnectionOverlay .ai-connection-footer .primary").click();
+  await page.locator(".field").filter({ has: page.locator('textarea[data-k="problem"]') }).locator(".ai-field-trigger").click();
+  assert.match(await page.locator("#aiAssistRunButton").textContent(), /اجرای مستقیم با حساب ChatGPT/);
+  await page.locator("#aiAssistRunButton").click();
+  await page.waitForFunction(() => document.querySelector("#aiAssistResult").value.includes("پاسخ تولیدشده"));
+  assert.match(await page.locator("#aiAssistError").textContent(), /پاسخ از ChatGPT دریافت شد/);
+  await page.locator("[data-ai-apply]").click();
+  assert.equal(await page.locator('textarea[data-k="problem"]').inputValue(), "پاسخ تولیدشده در اتصال مستقیم برای آزمون");
+  await page.locator("[data-ai-close]").first().click();
   await page.evaluate(() => { set("workflowRoute", "proposal"); go(5); generatePrompt(); });
   const generatedPrompt = await page.locator("#promptOutput").inputValue();
   assert.ok(generatedPrompt.length > 10000, "generated prompt should contain the complete instruction set and embedded font data");
