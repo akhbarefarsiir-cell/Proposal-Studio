@@ -1484,6 +1484,14 @@ function aiOpenDialog(el,kind,group,label){
  document.getElementById('aiAssistFieldName').textContent='فیلد: '+aiAssistState.label+' | مقدار فعلی: '+(aiGetCurrentValue()||'خالی');
  document.getElementById('aiAssistResult').value='';document.getElementById('aiAssistError').textContent='';
  aiRefreshPrompt();document.getElementById('aiAssistOverlay').classList.add('open');aiUpdateFieldAssistantActions();
+ const note=document.querySelector('#aiAssistOverlay .ai-assist-note');
+ const pref=aiConnectionPreference||aiLoadConnectionPreference();
+ if(note){
+  if(pref.provider==='chatgpt'&&pref.method==='plan'&&aiRuntimeState.session?.status==='connected'&&aiRuntimeState.session?.sharing)note.textContent='حساب ChatGPT متصل است. با اجرای مستقیم، درخواست همین فیلد به ChatGPT فرستاده می‌شود و پاسخ برای بازبینی در کادر پایین قرار می‌گیرد.';
+  else if(pref.provider==='chatgpt'&&pref.method==='plan')note.textContent='روش ورود با حساب ChatGPT انتخاب شده است؛ برای اجرای مستقیم باید برنامه دسکتاپ Proposal Studio فعال و مجوز سهمیه طرح تأیید شده باشد. در مرورگر از انتقال دستی استفاده کنید.';
+  else if(pref.provider==='claude'&&pref.method!=='manual')note.textContent='Claude انتخاب شده است. این فرم پرامپت را به Claude منتقل می‌کند؛ اتصال MCP باید جداگانه در کلاینت Claude پیکربندی شده باشد.';
+  else note.textContent='پرامپت متناسب با این فیلد ساخته می‌شود. آن را آگاهانه در سرویس انتخاب‌شده اجرا کنید، پاسخ را اینجا برگردانید و سپس در فرم اعمال کنید.';
+ }
 }
 function aiCloseDialog(){const overlay=document.getElementById('aiAssistOverlay');if(overlay)overlay.classList.remove('open');}
 async function aiCopyPrompt(){
