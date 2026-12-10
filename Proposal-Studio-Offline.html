@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta name="application-version" content="3.2.0">
+<meta name="application-version" content="3.3.0">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="سامانه آفلاین تشخیص نیاز، طراحی ساختار و آماده‌سازی پرامپت تخصصی برای انواع اسناد و پروپوزال‌ها">
@@ -261,11 +261,50 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .ai-assist-dialog .ai-assist-error{color:#A64932;font-size:13px;min-height:20px}
 @media(max-width:600px){.ai-assist-dialog{padding:14px}.ai-field-trigger{font-size:11px}}
 
+
+/* AI connection hub v3.3.0 */
+.ai-connection-top-btn{display:inline-flex;align-items:center;gap:8px}
+.ai-connection-top-btn .ai-top-state{font-size:10px;padding:2px 7px;border-radius:20px;background:#ffffff25}
+.ai-connection-top-btn.is-connected .ai-top-state{background:#d8f8e9;color:#075b40}
+.ai-connection-overlay{display:none;position:fixed;inset:0;z-index:1200;background:#111827a8;align-items:center;justify-content:center;padding:18px}
+.ai-connection-overlay.open{display:flex}
+.ai-connection-dialog{width:min(820px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:18px;padding:22px;box-shadow:0 24px 80px #0004;color:#172033}
+.ai-connection-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.ai-connection-head h2{margin:0;color:#182451;font-size:22px}
+.ai-connection-head p{margin:5px 0 0;color:#667085;font-size:13px}
+.ai-connection-close{border:1px solid #e4e8f0;background:#fff;border-radius:9px;padding:6px 11px;color:#344054}
+.ai-connection-label{display:block;font-weight:800;margin:20px 0 9px;color:#27356e}
+.ai-provider-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ai-provider-card{border:1px solid #e1e6f0;background:#fff;border-radius:12px;padding:13px;text-align:right;color:#172033;min-height:84px}
+.ai-provider-card strong{display:block;font-size:14px}
+.ai-provider-card small{display:block;color:#667085;font-size:11px;margin-top:3px}
+.ai-provider-card.selected{border:2px solid #3949ab;background:#f2f3ff;padding:12px}
+.ai-method-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.ai-method-card{border:1px solid #e1e6f0;border-radius:11px;background:#fff;padding:12px;text-align:right;color:#172033}
+.ai-method-card.selected{border:2px solid #3949ab;background:#f5f6ff;padding:11px}
+.ai-method-card strong{display:block;font-size:13px}
+.ai-method-card small{display:block;color:#667085;font-size:11px;margin-top:3px;line-height:1.6}
+.ai-connection-detail{margin-top:14px;padding:14px;border:1px solid #e5e9f2;border-radius:12px;background:#f8f9fc}
+.ai-connection-detail p{margin:5px 0;color:#475467;font-size:13px}
+.ai-connection-status{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;font-size:12px;color:#475467}
+.ai-status-dot{width:8px;height:8px;border-radius:50%;background:#98a2b3;display:inline-block}
+.ai-status-dot.connected{background:#079455}
+.ai-connection-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+.ai-connection-actions button{border:1px solid #d0d5dd;border-radius:9px;padding:8px 12px;background:#fff;color:#344054;font-weight:700}
+.ai-connection-actions button.primary{background:#3949ab;color:#fff;border-color:#3949ab}
+.ai-connection-footnote{font-size:11px;color:#667085;margin:12px 0 0;line-height:1.8}
+.ai-connection-footer{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:18px;border-top:1px solid #eaecf0;padding-top:14px}
+.ai-connection-footer button{border:1px solid #d0d5dd;border-radius:9px;padding:9px 14px;background:#fff;color:#344054}
+.ai-connection-footer .primary{background:#3949ab;color:#fff;border-color:#3949ab}
+.ai-assist-dialog #aiAssistProviderActions{align-items:center}
+.ai-assist-dialog #aiAssistRunButton{background:#1A4350;color:#FEEBD4;font-weight:800}
+@media(max-width:650px){.ai-provider-grid,.ai-method-list{grid-template-columns:1fr}.ai-connection-dialog{padding:15px}.ai-connection-footer{align-items:stretch;flex-direction:column}.ai-connection-footer button{width:100%}}
+
 </style>
 </head>
 <body>
 <header class="top">
- <div class="eyebrow">PROPOSAL STUDIO · OFFLINE WORKSPACE · نسخه 3.2.0</div>
+ <div class="eyebrow">PROPOSAL STUDIO · LOCAL-FIRST AI WORKSPACE · نسخه 3.3.0</div>
  <h1>از ایده خام تا پیشنهاد قابل دفاع</h1>
 <p class="note" role="note">نسخه مستقل و آفلاین: اطلاعات در همین مرورگر پردازش می‌شود و به‌صورت خودکار برای هیچ سرویس یا مدل هوش مصنوعی ارسال نمی‌شود. برای انتقال اطلاعات، ابتدا خروجی را بررسی و سپس آگاهانه کپی یا دانلود کنید. داده‌های مهم را به‌صورت JSON پشتیبان بگیرید.</p>
  <p>سامانه تک‌صفحه‌ای تشخیص نوع سند، تکمیل شش مرحله، تحلیل زنده اطلاعات، شناسایی خلأها و تناقض‌ها و تولید پرامپت جامع برای ساخت پروپوزال نهایی.</p>
@@ -274,6 +313,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
   <button class="btn ghost" id="exportJsonBtn" onclick="exportData()" title="دانلود نسخه پشتیبان از تمام اطلاعات و پاسخ‌های فرم">⬇ دانلود فایل پشتیبان JSON</button>
   <button class="btn ghost" id="importJsonBtn" onclick="document.getElementById('importFile').click()" title="بازیابی اطلاعات فرم از یک فایل پشتیبان JSON">⬆ ورود اطلاعات از فایل JSON</button>
   <input id="importFile" type="file" accept=".json,application/json" class="hidden" onchange="importData(event)">
+  <button class="btn ghost ai-connection-top-btn" id="aiConnectionTopBtn" onclick="aiOpenConnectionPanel()">✨ اتصال هوش مصنوعی <span class="ai-top-state" id="aiTopConnectionState">تنظیم نشده</span></button>
   <button class="btn ghost" onclick="window.print()">چاپ چک‌لیست</button>
  </div>
  <p class="data-transfer-help">برای ادامه کار در دستگاه یا مرورگر دیگر، ابتدا «دانلود فایل پشتیبان JSON» را بزنید. در فرم دیگر، فایل را با «ورود اطلاعات از فایل JSON» انتخاب کنید؛ پاسخ‌ها و مسیرهای تخصصی شما بازیابی می‌شوند.</p>
@@ -298,6 +338,27 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
  <textarea data-k="structuredData" class="hidden" aria-hidden="true"></textarea>
 
 </header>
+<div class="ai-connection-overlay" id="aiConnectionOverlay" role="dialog" aria-modal="true" aria-labelledby="aiConnectionTitle">
+ <div class="ai-connection-dialog">
+  <div class="ai-connection-head">
+   <div><h2 id="aiConnectionTitle">مرکز اتصال هوش مصنوعی</h2><p>سرویس و روش اتصال را انتخاب کنید؛ دستیار همه فیلدها از همین تنظیم استفاده می‌کند.</p></div>
+   <button type="button" class="ai-connection-close" onclick="aiCloseConnectionPanel()">بستن ×</button>
+  </div>
+  <span class="ai-connection-label">۱. سرویس هوش مصنوعی</span>
+  <div class="ai-provider-grid" id="aiProviderChoices">
+   <button type="button" class="ai-provider-card selected" data-ai-provider="chatgpt"><strong>ChatGPT</strong><small>ورود با حساب یا اتصال MCP</small></button>
+   <button type="button" class="ai-provider-card" data-ai-provider="claude"><strong>Claude</strong><small>اتصال محلی، کانکتور یا انتقال دستی</small></button>
+   <button type="button" class="ai-provider-card" data-ai-provider="other"><strong>سایر مدل‌ها</strong><small>انتقال پرامپت به ابزار دلخواه</small></button>
+  </div>
+  <span class="ai-connection-label">۲. روش اتصال</span>
+  <div class="ai-method-list" id="aiConnectionMethods"></div>
+  <div class="ai-connection-detail" id="aiConnectionDetails"></div>
+  <div class="ai-connection-footer">
+   <span class="ai-connection-footnote">تنظیم انتخاب‌شده فقط در همین مرورگر ذخیره می‌شود؛ اطلاعات ورود و توکن‌ها در این فرم ذخیره نمی‌شوند.</span>
+   <div class="ai-connection-actions"><button type="button" onclick="aiCloseConnectionPanel()">انصراف</button><button type="button" class="primary" onclick="aiSaveConnectionPreference()">ذخیره و استفاده در همه فیلدها</button></div>
+  </div>
+ </div>
+</div>
 <nav class="sticky"><div class="stickyin">
  <div class="steps">
   <button class="stepbtn active" data-step="0" onclick="go(0)">۱. ایده و تشخیص<small>Idea · Need · Audience</small></button>
@@ -1239,15 +1300,147 @@ function loadDemoData(template='technical',force=false){
    to ChatGPT or Claude. The user reviews and pastes the model response back.
 */
 const aiAssistState={target:null,kind:'field',group:null,mode:'draft'};
+const AI_CONNECTION_STORAGE_KEY='proposal-studio-ai-connection-v1';
+let aiConnectionPreference={provider:'chatgpt',method:'manual'};
+let aiRuntimeState={session:{status:'disconnected',sharing:false},models:[],busy:false,encryptionAvailable:false};
+function aiLoadConnectionPreference(){
+ try{const saved=JSON.parse(localStorage.getItem(AI_CONNECTION_STORAGE_KEY)||'{}');const provider=['chatgpt','claude','other'].includes(saved.provider)?saved.provider:'chatgpt';const allowed={chatgpt:['plan','tunnel','manual'],claude:['local-mcp','remote-mcp','manual'],other:['manual']};return {provider,method:(allowed[provider]||['manual']).includes(saved.method)?saved.method:'manual'};}catch{return {provider:'chatgpt',method:'manual'};}
+}
+function aiConnectionMethods(provider){
+ const all={
+  chatgpt:[
+   {id:'plan',title:'ورود با حساب ChatGPT و سهمیه طرح',desc:'اجرای مستقیم درخواست‌ها داخل فرم؛ بدون API Key، برای حساب‌های واجد شرایط Plus و Pro در برنامه دسکتاپ محلی.'},
+   {id:'tunnel',title:'اتصال MCP از طریق Secure Tunnel',desc:'دسترسی ChatGPT به ابزارهای Proposal Studio؛ نیازمند تنظیم OpenAI Platform و مجوز Workspace.'},
+   {id:'manual',title:'انتقال دستی پرامپت',desc:'کپی پرامپت، بازکردن ChatGPT و برگرداندن پاسخ به فیلد؛ همین حالا در فایل HTML کار می‌کند.'}
+  ],
+  claude:[
+   {id:'local-mcp',title:'MCP محلی در Claude Desktop / Code',desc:'استفاده از ابزارهای محلی پروژه در کلاینت Claude؛ نیازمند نصب و معرفی سرور MCP.'},
+   {id:'remote-mcp',title:'Custom Connector در Claude Web',desc:'اتصال از طریق Remote MCP؛ نیازمند سرور عمومی HTTPS و احراز هویت که هنوز میزبانی نشده است.'},
+   {id:'manual',title:'انتقال دستی پرامپت',desc:'کپی پرامپت، بازکردن Claude و بازگرداندن پاسخ؛ همین حالا در فایل HTML کار می‌کند.'}
+  ],
+  other:[{id:'manual',title:'انتقال دستی به مدل دلخواه',desc:'پرامپت را کپی کنید و در هر سرویس هوش مصنوعی اجرا کنید؛ سپس پاسخ را به فرم بازگردانید.'}]
+ };
+ return all[provider]||all.other;
+}
+function aiConnectionMethodDescription(provider,method){
+ const descriptions={
+  'chatgpt:plan':'<strong>اتصال مستقیم حساب ChatGPT</strong><p>در برنامه دسکتاپ Proposal Studio، ورود از مرورگر رسمی OpenAI انجام می‌شود. مجوز استفاده از سهمیه طرح جداگانه درخواست می‌شود و فقط پس از تأیید شما، درخواست‌های فیلدها به مدل فرستاده می‌شوند. رمز عبور و توکن هرگز وارد HTML نمی‌شوند.</p>',
+  'chatgpt:tunnel':'<strong>Secure MCP Tunnel</strong><p>این روش، ابزارهای MCP را به ChatGPT متصل می‌کند؛ به معنی اجرای مدل درون HTML نیست. به tunnel_id، runtime key مخصوص Tunnel و دسترسی مناسب ChatGPT Workspace و OpenAI Platform نیاز دارد. هنوز برای مخزن پیکربندی نشده است.</p>',
+  'chatgpt:manual':'<strong>روش آماده استفاده</strong><p>در هر فیلد، پرامپت اختصاصی ساخته می‌شود؛ با یک اقدام آن را در ChatGPT باز می‌کنید، پاسخ را به کادر پاسخ برمی‌گردانید و پس از بررسی اعمال می‌کنید.</p>',
+  'claude:local-mcp':'<strong>اتصال MCP محلی</strong><p>سرور MCP این پروژه با STDIO آماده است. با نصب و تنظیم آن در Claude Desktop یا Claude Code، کلاینت Claude می‌تواند به ابزارهای پروژه دسترسی داشته باشد. داده‌های این MCP هنوز با کتابخانه localStorage فرم همگام نیستند.</p>',
+  'claude:remote-mcp':'<strong>کانکتور وب Claude</strong><p>برای اتصال Claude Web باید Remote MCP از اینترنت عمومی و HTTPS قابل دسترس باشد. این سرور هنوز منتشر نشده؛ بنابراین این گزینه فعلاً راهنمای مسیر آینده است، نه اتصال فعال.</p>',
+  'claude:manual':'<strong>روش آماده استفاده</strong><p>پرامپت اختصاصی فیلد را در Claude اجرا کنید، پاسخ را به کادر پاسخ بازگردانید و قبل از اعمال در فرم بازبینی کنید.</p>',
+  'other:manual':'<strong>سازگار با سایر مدل‌ها</strong><p>پرامپت مستقل از ارائه‌دهنده تولید می‌شود و می‌توانید آن را در هر مدل یا ابزار هوش مصنوعی وارد کنید.</p>'
+ };
+ return descriptions[provider+':'+method]||descriptions['other:manual'];
+}
+function aiRenderConnectionPanel(){
+ const overlay=document.getElementById('aiConnectionOverlay');if(!overlay)return;
+ const pref=aiConnectionPreference;
+ document.querySelectorAll('[data-ai-provider]').forEach(btn=>btn.classList.toggle('selected',btn.dataset.aiProvider===pref.provider));
+ const methods=aiConnectionMethods(pref.provider);
+ if(!methods.some(x=>x.id===pref.method))pref.method=methods[0].id;
+ const list=document.getElementById('aiConnectionMethods');
+ list.innerHTML=methods.map(m=>'<button type="button" class="ai-method-card '+(m.id===pref.method?'selected':'')+'" data-ai-method="'+m.id+'"><strong>'+m.title+'</strong><small>'+m.desc+'</small></button>').join('');
+ list.querySelectorAll('[data-ai-method]').forEach(btn=>btn.addEventListener('click',()=>{aiConnectionPreference.method=btn.dataset.aiMethod;aiRenderConnectionPanel();}));
+ const details=document.getElementById('aiConnectionDetails');
+ details.innerHTML=aiConnectionMethodDescription(pref.provider,pref.method);
+ const status=document.createElement('div');status.className='ai-connection-status';status.id='aiConnectionLiveStatus';details.appendChild(status);
+ const actions=document.createElement('div');actions.className='ai-connection-actions';actions.id='aiConnectionLiveActions';details.appendChild(actions);
+ aiRenderRuntimeStatus();
+}
+function aiRenderRuntimeStatus(){
+ const status=document.getElementById('aiConnectionLiveStatus'),actions=document.getElementById('aiConnectionLiveActions');
+ if(!status||!actions)return;
+ const session=aiRuntimeState.session||{},bridge=!!window.proposalStudioAI,connected=session.status==='connected'&&session.sharing;
+ status.replaceChildren();actions.replaceChildren();
+ const dot=document.createElement('span');dot.className='ai-status-dot'+(connected?' connected':'');status.appendChild(dot);
+ const label=document.createElement('span');
+ if(aiConnectionPreference.provider==='chatgpt'&&aiConnectionPreference.method==='plan'){
+  label.textContent=connected?'حساب ChatGPT متصل است و اجازه استفاده از سهمیه طرح فعال است':session.status==='connected'?'حساب وارد شده، اما مجوز استفاده از سهمیه طرح فعال نیست':bridge?'برنامه دسکتاپ آماده اتصال است':'اتصال مستقیم در فایل مرورگر فعال نیست؛ برنامه دسکتاپ لازم است';
+  status.appendChild(label);
+  if(bridge){
+   const connect=document.createElement('button');connect.className='primary';connect.textContent=connected?'قطع اتصال حساب':session.status==='connected'?'تکمیل مجوز استفاده از طرح':'اتصال حساب ChatGPT';
+   connect.addEventListener('click',async()=>{try{if(connected){await window.proposalStudioAI.disconnect();}else{await window.proposalStudioAI.signIn();}aiRefreshRuntimeState();}catch(e){label.textContent=e.message||'اتصال انجام نشد.';}});
+   actions.appendChild(connect);
+   if(connected){const usage=document.createElement('button');usage.textContent='مدیریت مصرف در ChatGPT';usage.addEventListener('click',()=>window.proposalStudioAI.openUsage());actions.appendChild(usage);}
+  }else{
+   const guide=document.createElement('button');guide.className='primary';guide.textContent='راهنمای اجرای نسخه دسکتاپ';guide.addEventListener('click',()=>window.open('https://github.com/akhbarefarsiir-cell/Proposal-Studio/blob/feature/ai-connection-hub-v3.3.0/integrations/chatgpt-desktop/README.md','_blank','noopener'));actions.appendChild(guide);
+  }
+ }else if(aiConnectionPreference.provider==='chatgpt'&&aiConnectionPreference.method==='manual'){
+  label.textContent='انتقال دستی آماده استفاده است؛ اتصال حساب لازم نیست.';status.appendChild(label);
+ }else if(aiConnectionPreference.provider==='claude'&&aiConnectionPreference.method==='manual'){
+  label.textContent='انتقال دستی به Claude آماده استفاده است.';status.appendChild(label);
+ }else if(aiConnectionPreference.provider==='other'){
+  label.textContent='انتقال دستی به مدل دلخواه آماده استفاده است.';status.appendChild(label);
+ }else{
+  label.textContent='این روش نیازمند تنظیم جداگانه MCP است و هنوز به این فرم متصل نشده است.';status.appendChild(label);
+  const guide=document.createElement('button');guide.className='primary';guide.textContent='مشاهده راهنمای اتصال';guide.addEventListener('click',()=>window.open('https://github.com/akhbarefarsiir-cell/Proposal-Studio/blob/feature/ai-connection-hub-v3.3.0/integrations/README.md','_blank','noopener'));actions.appendChild(guide);
+ }
+ const top=document.getElementById('aiTopConnectionState'),topButton=document.getElementById('aiConnectionTopBtn');
+ if(top){top.textContent=connected?'ChatGPT متصل':aiConnectionPreference.provider==='chatgpt'?'ChatGPT انتخاب‌شده':aiConnectionPreference.provider==='claude'?'Claude انتخاب‌شده':'مدل دلخواه';}
+ if(topButton)topButton.classList.toggle('is-connected',connected);
+ aiUpdateFieldAssistantActions();
+}
+async function aiRefreshRuntimeState(){
+ if(!window.proposalStudioAI){aiRuntimeState={session:{status:'disconnected',sharing:false},models:[],busy:false,encryptionAvailable:false};aiRenderRuntimeStatus();return;}
+ try{aiRuntimeState=await window.proposalStudioAI.getState();}catch(error){aiRuntimeState={session:{status:'disconnected',sharing:false},models:[],busy:false,encryptionAvailable:false,error:error.message};}
+ aiRenderRuntimeStatus();
+}
+function aiOpenConnectionPanel(){
+ const overlay=document.getElementById('aiConnectionOverlay');if(!overlay)return;
+ aiConnectionPreference=aiLoadConnectionPreference();aiRenderConnectionPanel();overlay.classList.add('open');void aiRefreshRuntimeState();
+}
+function aiCloseConnectionPanel(){document.getElementById('aiConnectionOverlay')?.classList.remove('open');}
+function aiSaveConnectionPreference(){
+ localStorage.setItem(AI_CONNECTION_STORAGE_KEY,JSON.stringify(aiConnectionPreference));
+ aiRenderRuntimeStatus();aiCloseConnectionPanel();
+}
+function aiUpdateFieldAssistantActions(){
+ const button=document.getElementById('aiAssistRunButton');if(!button)return;
+ const pref=aiConnectionPreference||aiLoadConnectionPreference();
+ if(pref.provider==='chatgpt'&&pref.method==='plan'&&aiRuntimeState.session?.status==='connected'&&aiRuntimeState.session?.sharing){button.textContent='✨ اجرای مستقیم با حساب ChatGPT';}
+ else if(pref.provider==='chatgpt'&&pref.method==='plan'){button.textContent='اتصال حساب ChatGPT';}
+ else if(pref.provider==='other'){button.textContent='کپی پرامپت برای مدل دلخواه';}
+ else{button.textContent='کپی پرامپت و بازکردن '+(pref.provider==='claude'?'Claude':'ChatGPT');}
+}
+async function aiRunSelectedProvider(){
+ const pref=aiConnectionPreference||aiLoadConnectionPreference(),prompt=document.getElementById('aiAssistPrompt')?.value||'',result=document.getElementById('aiAssistResult'),error=document.getElementById('aiAssistError');
+ if(pref.provider==='chatgpt'&&pref.method==='plan'){
+  if(!window.proposalStudioAI){error.textContent='برای اجرای مستقیم، برنامه دسکتاپ Proposal Studio را اجرا کنید. در نسخه مرورگر از روش انتقال دستی استفاده کنید.';return;}
+  try{
+   const state=await window.proposalStudioAI.getState();
+   if(state.session?.status!=='connected'||!state.session?.sharing){error.textContent='ابتدا حساب ChatGPT و مجوز استفاده از سهمیه طرح را در پنل اتصال فعال کنید.';aiOpenConnectionPanel();return;}
+   error.textContent='درخواست با سهمیه حساب ChatGPT در حال اجراست؛ لطفاً صبر کنید…';
+   const response=await window.proposalStudioAI.generate(prompt);
+   result.value=response.text||'';error.textContent='پاسخ از ChatGPT دریافت شد. آن را بررسی کنید و سپس «اعمال پاسخ در فیلد» را بزنید.';
+  }catch(e){error.textContent=e.message||'اجرای درخواست با ChatGPT ناموفق بود.';}
+  return;
+ }
+ if(pref.provider==='other'){await aiCopyPrompt();return;}
+ aiOpenProvider(pref.provider);
+}
+function initAIConnectionHub(){
+ aiConnectionPreference=aiLoadConnectionPreference();
+ document.querySelectorAll('[data-ai-provider]').forEach(btn=>btn.addEventListener('click',()=>{aiConnectionPreference.provider=btn.dataset.aiProvider;aiConnectionPreference.method=aiConnectionMethods(aiConnectionPreference.provider)[0].id;aiRenderConnectionPanel();}));
+ const overlay=document.getElementById('aiConnectionOverlay');
+ overlay?.addEventListener('click',event=>{if(event.target===overlay)aiCloseConnectionPanel();});
+ document.addEventListener('keydown',event=>{if(event.key==='Escape')aiCloseConnectionPanel();});
+ if(window.proposalStudioAI?.onState)window.proposalStudioAI.onState(state=>{aiRuntimeState=state;aiRenderRuntimeStatus();});
+ void aiRefreshRuntimeState();
+ aiRenderRuntimeStatus();
+}
+
 function aiCreateDialog(){
  if(document.getElementById('aiAssistOverlay'))return;
  const overlay=document.createElement('div');overlay.id='aiAssistOverlay';overlay.className='ai-assist-overlay';overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');overlay.setAttribute('aria-labelledby','aiAssistTitle');
- overlay.innerHTML='<div class="ai-assist-dialog"><div style="display:flex;justify-content:space-between;gap:12px;align-items:center"><h2 id="aiAssistTitle">دستیار هوش مصنوعی این فیلد</h2><button type="button" data-ai-close>بستن ×</button></div><p id="aiAssistFieldName"></p><p class="ai-assist-note">این ابزار آفلاین، متن درخواست را می‌سازد. برای دریافت پاسخ واقعی، آن را آگاهانه در ChatGPT یا Claude اجرا کنید؛ هیچ داده‌ای خودکار ارسال نمی‌شود.</p><div class="ai-assist-actions"><button type="button" data-ai-mode="draft">پیشنهاد / تکمیل</button><button type="button" data-ai-mode="rewrite">بازنویسی حرفه‌ای</button><button type="button" data-ai-mode="review">نقد و بررسی</button><button type="button" data-ai-mode="explain">توضیح و راهنمایی</button></div><label>پرامپت اختصاصی این فیلد</label><textarea id="aiAssistPrompt" spellcheck="false"></textarea><div class="ai-assist-actions"><button type="button" class="primary" data-ai-copy>کپی پرامپت</button><button type="button" data-ai-open="chatgpt">کپی و بازکردن ChatGPT</button><button type="button" data-ai-open="claude">کپی و بازکردن Claude</button></div><label>پاسخ هوش مصنوعی را اینجا جای‌گذاری کنید</label><textarea id="aiAssistResult" placeholder="پاسخ مدل را پس از بررسی اینجا جای‌گذاری کنید..."></textarea><div id="aiAssistError" class="ai-assist-error" role="status"></div><div class="ai-assist-actions"><button type="button" class="primary" data-ai-apply>اعمال پاسخ در فیلد</button><button type="button" data-ai-close>انصراف</button></div></div>';
+ overlay.innerHTML='<div class="ai-assist-dialog"><div style="display:flex;justify-content:space-between;gap:12px;align-items:center"><h2 id="aiAssistTitle">دستیار هوش مصنوعی این فیلد</h2><button type="button" data-ai-close>بستن ×</button></div><p id="aiAssistFieldName"></p><p class="ai-assist-note">این ابزار آفلاین، متن درخواست را می‌سازد. برای دریافت پاسخ واقعی، آن را آگاهانه در ChatGPT یا Claude اجرا کنید؛ هیچ داده‌ای خودکار ارسال نمی‌شود.</p><div class="ai-assist-actions"><button type="button" data-ai-mode="draft">پیشنهاد / تکمیل</button><button type="button" data-ai-mode="rewrite">بازنویسی حرفه‌ای</button><button type="button" data-ai-mode="review">نقد و بررسی</button><button type="button" data-ai-mode="explain">توضیح و راهنمایی</button></div><label>پرامپت اختصاصی این فیلد</label><textarea id="aiAssistPrompt" spellcheck="false"></textarea><div class="ai-assist-actions" id="aiAssistProviderActions"><button type="button" class="primary" id="aiAssistRunButton" data-ai-run>اجرای درخواست با هوش مصنوعی انتخاب‌شده</button><button type="button" data-ai-copy>کپی پرامپت</button><button type="button" id="aiAssistConnectionSettings">تنظیم اتصال</button></div><label>پاسخ هوش مصنوعی را اینجا جای‌گذاری کنید</label><textarea id="aiAssistResult" placeholder="پاسخ مدل را پس از بررسی اینجا جای‌گذاری کنید..."></textarea><div id="aiAssistError" class="ai-assist-error" role="status"></div><div class="ai-assist-actions"><button type="button" class="primary" data-ai-apply>اعمال پاسخ در فیلد</button><button type="button" data-ai-close>انصراف</button></div></div>';
  document.body.appendChild(overlay);
  overlay.addEventListener('click',function(event){if(event.target===overlay||event.target.closest('[data-ai-close]'))aiCloseDialog();});
  overlay.querySelectorAll('[data-ai-mode]').forEach(function(btn){btn.addEventListener('click',function(){aiAssistState.mode=btn.dataset.aiMode;aiRefreshPrompt();});});
  overlay.querySelector('[data-ai-copy]').addEventListener('click',aiCopyPrompt);
- overlay.querySelectorAll('[data-ai-open]').forEach(function(btn){btn.addEventListener('click',function(){aiOpenProvider(btn.dataset.aiOpen);});});
+ overlay.querySelector('[data-ai-run]').addEventListener('click',aiRunSelectedProvider);
+ overlay.querySelector('#aiAssistConnectionSettings').addEventListener('click',function(){aiCloseDialog();aiOpenConnectionPanel();});
  overlay.querySelector('[data-ai-apply]').addEventListener('click',aiApplyResult);
  overlay.addEventListener('keydown',function(event){if(event.key==='Escape')aiCloseDialog();});
 }
@@ -1290,7 +1483,7 @@ function aiOpenDialog(el,kind,group,label){
  aiCreateDialog();aiAssistState.target=el||null;aiAssistState.kind=kind||'field';aiAssistState.group=group||null;aiAssistState.label=label||aiGetFieldLabel(el);aiAssistState.mode='draft';
  document.getElementById('aiAssistFieldName').textContent='فیلد: '+aiAssistState.label+' | مقدار فعلی: '+(aiGetCurrentValue()||'خالی');
  document.getElementById('aiAssistResult').value='';document.getElementById('aiAssistError').textContent='';
- aiRefreshPrompt();document.getElementById('aiAssistOverlay').classList.add('open');
+ aiRefreshPrompt();document.getElementById('aiAssistOverlay').classList.add('open');aiUpdateFieldAssistantActions();
 }
 function aiCloseDialog(){const overlay=document.getElementById('aiAssistOverlay');if(overlay)overlay.classList.remove('open');}
 async function aiCopyPrompt(){
@@ -1360,6 +1553,7 @@ function initAIFieldAssist(){
 }
 
 loadDemoData('technical');renderLive();
+initAIConnectionHub();
 initAIFieldAssist();
 if(window.MutationObserver){const aiFieldObserver=new MutationObserver(()=>initAIFieldAssist());aiFieldObserver.observe(document.body,{childList:true,subtree:true});}
 </script>
