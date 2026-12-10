@@ -487,7 +487,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
  <h2>خروجی نهایی — پرامپت جامع تولید پروپوزال</h2><p class="sub">این متن، اطلاعات تکمیل‌شده، اطلاعات آزاد، تشخیص سند، پیشنهاد ساختار، موارد ناقص و تناقض‌های احتمالی را منتقل می‌کند. آن را در مدل هوش مصنوعی دلخواه کپی کنید.</p>
  <div class="statusrow" id="outputStatus"></div>
  <textarea id="promptOutput" class="prompt" readonly></textarea>
- <hr><h2>ویرایش و دریافت سند نهایی</h2><p class="sub">متن سند تولیدشده توسط هوش مصنوعی را اینجا جای‌گذاری و ویرایش کنید. هر چهار قالب از همین متن واحد تولید می‌شوند.</p><textarea id="documentOutput" class="prompt" rows="24" placeholder="متن کامل سند یا پروپوزال تولیدشده را اینجا قرار دهید..."></textarea><div class="actions"><button class="btn secondary" onclick="exportDocumentHTML()">دانلود HTML</button><button class="btn secondary" onclick="exportDocumentPDF()">چاپ / ذخیره PDF</button><button class="btn secondary" onclick="exportDocumentDOCX()">دانلود Word (.docx)</button><button class="btn secondary" onclick="exportDocumentTXT()">دانلود TXT</button></div><div class="note warning">PDF از پنجره چاپ مرورگر ساخته می‌شود. برای حفظ نسخه‌های مختلف سند، پیش از جای‌گذاری متن جدید «ثبت نسخه جدید» را بزنید.</div>
+ <hr><h2>ویرایش و دریافت سند نهایی</h2><p class="sub">متن سند تولیدشده توسط هوش مصنوعی را اینجا جای‌گذاری و ویرایش کنید. هر چهار قالب از همین متن واحد تولید می‌شوند.</p><div class="field"><label for="documentTypeSelect">سند مستقل برای ویرایش و خروجی</label><select id="documentTypeSelect" onchange="changeDocumentType(this.value)"><option value="idea-brief">01 · Idea Brief — خلاصه ایده</option><option value="discovery-report">02 · Discovery Report — گزارش شناخت</option><option value="concept-design">03 · Concept Design — طراحی مفهوم</option><option value="feasibility-report">04 · Feasibility Report — امکان‌سنجی</option><option value="proposal">05 · Proposal — پروپوزال</option><option value="execution-plan">06 · Execution Plan — برنامه اجرایی</option><option value="project-readiness">07 · Project Readiness — آمادگی اجرا</option><option value="draft-contract">08 · Draft Contract — پیش‌نویس قرارداد</option><option value="agreement-annexes">09 · Agreement Annexes — پیوست‌های توافق</option><option value="project-management-kit">10 · Project Management Kit — بسته مدیریت پروژه</option><option value="final-dossier" selected>11 · Final Project Dossier — پرونده نهایی</option></select></div>
+<textarea id="documentOutput" class="prompt" rows="24" placeholder="متن همین سند را از مدل هوش مصنوعی اینجا قرار دهید یا ویرایش کنید..."></textarea><div class="actions"><button class="btn secondary" onclick="exportDocumentHTML()">دانلود HTML</button><button class="btn secondary" onclick="exportDocumentPDF()">چاپ / ذخیره PDF</button><button class="btn secondary" onclick="exportDocumentDOCX()">دانلود Word (.docx)</button><button class="btn secondary" onclick="exportDocumentTXT()">دانلود TXT</button></div><div class="note warning">PDF از پنجره چاپ مرورگر ساخته می‌شود. برای حفظ نسخه‌های مختلف سند، پیش از جای‌گذاری متن جدید «ثبت نسخه جدید» را بزنید.</div>
  <div class="actions"><button class="btn" onclick="copyPrompt()">کپی پرامپت جامع</button><div class="right"><button class="btn secondary" onclick="downloadPrompt()">دانلود TXT</button><button class="btn secondary" onclick="go(0)">بازگشت و اصلاح</button></div></div>
  <div class="note">این فایل HTML کاملاً آفلاین است و خودش به مدل هوش مصنوعی وصل نمی‌شود. تحلیل تشخیصی، اعتبارسنجی، ذخیره محلی و تولید پرامپت در مرورگر انجام می‌شود؛ برای نگارش پروپوزال نهایی، پرامپت را در یک مدل هوش مصنوعی اجرا کنید.</div>
 </section>
@@ -504,7 +505,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 </aside>
 </div>
 <script>
-const state={step:0,specialValues:{},projectId:null};
+const state={step:0,specialValues:{},projectId:null,documentDrafts:{},activeDocumentType:'final-dossier'};
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const get=k=>{const el=document.querySelector(`[data-k="${k}"]`);return el?el.value.trim():''};
 const set=(k,v)=>{const el=document.querySelector(`[data-k="${k}"]`);if(el)el.value=v??''};
@@ -705,7 +706,8 @@ async function copyPrompt(){
  catch(err){field.focus();field.select();alert('کپی خودکار ممکن نشد؛ متن انتخاب شده است. آن را با Ctrl+C کپی کنید.');}
 }
 
-function documentBaseName(){return (get('title')||'proposal-studio-document').replace(/[\\/:*?"<>|]+/g,'-').replace(/\s+/g,'-').slice(0,60)||'proposal-studio-document'}
+function changeDocumentType(type){const area=document.getElementById('documentOutput');if(area)state.documentDrafts[state.activeDocumentType||'final-dossier']=area.value;state.activeDocumentType=type; if(area)area.value=state.documentDrafts[type]||'';}
+function documentBaseName(){const label=document.getElementById('documentTypeSelect')?.selectedOptions?.[0]?.textContent||'document';const slug=(get('title')||'proposal-studio').replace(/[\\/:*?"<>|]+/g,'-').replace(/\s+/g,'-').slice(0,45)||'proposal-studio';return slug+'-'+(state.activeDocumentType||'final-dossier')}
 function getDocumentText(){const value=document.getElementById('documentOutput')?.value||'';if(!value.trim())throw new Error('ابتدا متن سند نهایی را وارد کنید.');return value}
 function exportDocumentTXT(){try{downloadBlob(getDocumentText(),documentBaseName()+'.txt','text/plain;charset=utf-8')}catch(e){alert(e.message)}}
 function exportDocumentHTML(){try{const text=getDocumentText(),safe=text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');const html='<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+documentBaseName()+'</title><style>body{font-family:Tahoma,Arial,sans-serif;direction:rtl;text-align:right;max-width:900px;margin:40px auto;padding:24px;color:#1A4350;line-height:2;white-space:pre-wrap}</style></head><body><h1>'+documentBaseName()+'</h1><main>'+safe+'</main></body></html>';downloadBlob(html,documentBaseName()+'.html','text/html;charset=utf-8')}catch(e){alert(e.message)}}
@@ -725,7 +727,7 @@ function downloadApp(){
  clone.querySelectorAll('input,textarea,select').forEach(e=>{e.value='';e.removeAttribute('value');if(e.type==='checkbox'||e.type==='radio'){e.checked=false;e.removeAttribute('checked')}if(e.tagName==='TEXTAREA')e.textContent='';if(e.tagName==='SELECT')e.selectedIndex=0;});
  clone.querySelectorAll('.stage').forEach((e,i)=>e.classList.toggle('hidden',i!==0));
  clone.querySelector('#outputPanel')?.classList.add('hidden');
- const output=clone.querySelector('#promptOutput');if(output){output.value='';output.textContent='';}
+ const output=clone.querySelector('#promptOutput');if(output){output.value='';output.textContent='';}const docType=clone.querySelector('#documentTypeSelect');if(docType)docType.value='final-dossier';
  const source='<!DOCTYPE html>\n'+clone.outerHTML;downloadBlob(source,'Proposal-Studio-Offline.html','text/html;charset=utf-8');
 }
 function normalizeProjectData(data){
@@ -758,6 +760,7 @@ function normalizeProjectData(data){
  for(const [k,v] of Object.entries(obj)){
   if(allowed.has(k)&&typeof v!=='string')throw new Error('مقدار یکی از فیلدهای فرم از نوع معتبر نیست: '+k);
  }
+ if(obj.documentDrafts!==undefined){if(!obj.documentDrafts||typeof obj.documentDrafts!=='object'||Array.isArray(obj.documentDrafts)||Object.entries(obj.documentDrafts).some(([k,v])=>typeof k!=='string'||typeof v!=='string'))throw new Error('ساختار پیش‌نویس اسناد مستقل معتبر نیست.');}
  if(obj.structuredData!==undefined&&obj.structuredData!==''){
   let parsedStructured;
   try{parsedStructured=JSON.parse(obj.structuredData)}catch(e){throw new Error('ساختار جدول‌های بودجه، ریسک، KPI و برنامه اجرایی معتبر نیست.');}
@@ -770,7 +773,7 @@ function normalizeProjectData(data){
 }
 function applyProjectData(data){
  const obj=normalizeProjectData(data);
- const draft=document.getElementById('documentOutput');if(draft)draft.value=typeof obj.documentDraft==='string'?obj.documentDraft:'';
+ state.documentDrafts=obj.documentDrafts&&typeof obj.documentDrafts==='object'&&!Array.isArray(obj.documentDrafts)?JSON.parse(JSON.stringify(obj.documentDrafts)):{};state.activeDocumentType=typeof obj.activeDocumentType==='string'?obj.activeDocumentType:'final-dossier';const draft=document.getElementById('documentOutput'),selector=document.getElementById('documentTypeSelect');if(selector&&!Array.from(selector.options).some(option=>option.value===state.activeDocumentType))state.activeDocumentType='final-dossier';if(selector)selector.value=state.activeDocumentType;if(draft)draft.value=state.documentDrafts[state.activeDocumentType]??(typeof obj.documentDraft==='string'?obj.documentDraft:'');
  // Clear the current form only after the imported file has passed validation.
  $$('[data-k]').forEach(e=>{e.value='';});
  $$('[data-group="goal"],[data-q]').forEach(e=>{e.checked=false;});
@@ -922,7 +925,7 @@ function writeLocalLibrary(items){
  try{localStorage.setItem('proposal-studio-library-v1',JSON.stringify(items));return true}
  catch(e){alert('ذخیره محلی ممکن نشد. ممکن است مرورگر دسترسی ذخیره‌سازی را محدود کرده یا فضای کافی نداشته باشد. از خروجی JSON استفاده کنید.');return false}
 }
-function currentProjectSnapshot(){const snapshot=JSON.parse(JSON.stringify(getAll()));snapshot.documentDraft=document.getElementById('documentOutput')?.value||'';return snapshot}
+function currentProjectSnapshot(){const snapshot=JSON.parse(JSON.stringify(getAll()));const area=document.getElementById('documentOutput');if(area)state.documentDrafts[state.activeDocumentType||'final-dossier']=area.value;snapshot.documentDrafts=JSON.parse(JSON.stringify(state.documentDrafts||{}));snapshot.activeDocumentType=state.activeDocumentType||'final-dossier';snapshot.documentDraft=area?.value||'';return snapshot}
 function saveLocalProject(showMessage=true){
  const items=readLocalLibrary(),project=currentProjectSnapshot(),now=new Date().toISOString();
  if(!state.projectId)state.projectId=makeProjectId();
@@ -1003,7 +1006,7 @@ function clearProject(){
  $$('[data-k]').forEach(el=>{el.value=''});
  $$('[data-q],[data-group]').forEach(el=>{el.checked=false});
  state.specialValues={};state.projectId=null;
- const draft=document.getElementById('documentOutput');if(draft)draft.value='';
+ state.documentDrafts={};state.activeDocumentType='final-dossier';const draft=document.getElementById('documentOutput'),selector=document.getElementById('documentTypeSelect');if(draft)draft.value='';if(selector)selector.value='final-dossier';
  Object.keys(structured).forEach(k=>structured[k]=[]);
  ensureSpecial();renderStructured();persistStructured();update();go(0);
 }
