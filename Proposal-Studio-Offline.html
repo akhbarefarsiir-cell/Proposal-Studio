@@ -308,6 +308,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
  <div class="grid">
   <div class="field full"><label>عنوان موقت پروژه / ایده</label><input data-k="title" placeholder="مثلاً ایجاد مرکز نوآوری و توسعه فناوری"></div>
   <div class="field full"><label>شرح خام ایده یا درخواست <span class="hint">با زبان خودتان بنویسید؛ حتی اگر هنوز کامل و منظم نیست.</span></label><textarea class="tall" data-k="idea" placeholder="چه چیزی در ذهن دارید؟ چه می‌خواهید ایجاد، حل، مطالعه یا ارائه کنید؟"></textarea></div>
+  <div class="field full"><button class="btn secondary" type="button" onclick="generateDiscoveryPrompt()">شروع پرسش‌های Discovery با هوش مصنوعی (اختیاری)</button><span class="hint">هوش مصنوعی سؤال‌های کوتاه را یکی‌یکی می‌پرسد؛ می‌توانید پاسخ دهید، رد کنید یا «نمی‌دانم» بنویسید. این کار مانع تولید نسخه اولیه پروپوزال نیست.</span></div>
   <div class="field"><label>وضعیت فعلی ایده</label><select data-k="maturity"><option value="">انتخاب کنید</option><option>ایده خام و اولیه</option><option>مفهوم اولیه تعریف شده</option><option>طرح اولیه و اجزای آن مشخص است</option><option>پروژه آماده اجرا</option><option>محصول یا خدمت موجود</option><option>پژوهش در حال طراحی یا اجرا</option></select></div>
   <div class="field"><label>مرحله‌ای که اکنون در آن هستید</label><select data-k="current"><option value="">انتخاب کنید</option><option>شناخت و تعریف مسئله</option><option>طراحی ایده و طرح</option><option>آماده‌سازی برای ارائه به مخاطب</option><option>مذاکره و اخذ موافقت</option><option>پس از تصویب و آماده اجرا</option><option>اصلاح یا توسعه پروژه موجود</option></select></div>
   <div class="field"><label>حوزه اصلی</label><select data-k="domain"><option value="">انتخاب کنید</option><option>علمی و پژوهشی</option><option>کسب‌وکار و تجاری</option><option>فناوری و نوآوری</option><option>صنعتی و تولیدی</option><option>اجتماعی و فرهنگی</option><option>آموزشی و مهارتی</option><option>سلامت و خدمات</option><option>زیرساخت و عمرانی</option><option>سازمانی و مدیریتی</option><option>محیط‌زیست و کشاورزی</option><option>چندحوزه‌ای / ترکیبی</option></select></div>
@@ -635,6 +636,15 @@ function getEmbeddedFontCSS(){
   return aw-bw;
  });
  return faces.map(rule=>rule.cssText).join('\n');
+}
+function generateDiscoveryPrompt(){
+ const project=getAll();
+ const context=JSON.stringify(project,null,2);
+ const prompt='نقش شما: مصاحبه‌گر حرفه‌ای Discovery و تحلیلگر نیاز برای تبدیل ایده خام به طرح قابل بررسی.\n\nقواعد تعامل:\n۱) ابتدا ایده و اطلاعات موجود را بخوان و آنچه را از قبل معلوم است دوباره نپرس.\n۲) حداکثر ۷ سؤال کوتاه، روشن و متناسب با همین پروژه طراحی کن؛ هر بار فقط یک سؤال بپرس و پس از پاسخ کاربر به سؤال بعدی برو.\n۳) کاربر می‌تواند پاسخ دهد، «رد» یا «رد کن» بنویسد، یا «نمی‌دانم» بگوید. ردکردن را بپذیر، سؤال را تکرار نکن و مقدار را نامشخص ثبت کن.\n۴) سؤال‌ها را بر اساس اثرشان بر تصمیم، مخاطب، دامنه، امکان‌پذیری، بودجه، زمان و ریسک اولویت‌بندی کن؛ از پرسش‌های عمومی و تکراری پرهیز کن.\n۵) هیچ واقعیت، عدد، منبع، مبلغ، نام یا تعهدی را حدس نزن. فرض پیشنهادی را از واقعیت تأییدشده جدا کن.\n۶) پس از پایان پاسخ‌ها یا وقتی کاربر گفت «تمام»، یک Idea Brief و Discovery Report ساختاریافته بساز؛ موارد معلوم، نامعلوم، پاسخ‌های ردشده، فرضیات و پرسش‌های باز را جدا کن.\n۷) این مصاحبه اختیاری است و تکمیل آن شرط تولید پروپوزال نیست. اگر کاربر بخواهد، با اطلاعات فعلی و بدون انتظار برای تکمیل فرم، نسخه اولیه پروپوزال را تولید کن.\n\nاطلاعات فعلی پروژه:\n'+context;
+ document.getElementById('promptOutput').value=prompt;
+ document.getElementById('outputStatus').textContent='پرامپت مصاحبه Discovery آماده است؛ آن را در مدل هوش مصنوعی دلخواه اجرا کنید.';
+ document.getElementById('outputPanel').classList.remove('hidden');
+ window.scrollTo({top:document.getElementById('outputPanel').offsetTop-20,behavior:'smooth'});
 }
 function generatePrompt(){
  let d=diagnose(),o=getAll(),lines=[];
