@@ -194,7 +194,7 @@ try {
   assert.match(generatedPrompt, /منوی ناوبری داخلی اجباری است/, "generated HTML must have a mandatory internal navigation menu");
   assert.match(generatedPrompt, /#1A4350/);
   assert.match(generatedPrompt, /گردش کار شش‌مرحله‌ای/);
-  assert.match(generatedPrompt, /workflowRoute/);
+  assert.match(generatedPrompt, /مسیر خروجی موردنیاز/);
   assert.match(generatedPrompt, /Draft Contract/);
   assert.match(generatedPrompt, /DOCX/);
   assert.match(generatedPrompt, /داده کامل فونت Darvish/);
