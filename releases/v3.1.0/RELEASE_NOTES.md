@@ -6,7 +6,8 @@
 - Added an optional interactive Discovery interview prompt: the AI asks up to seven concise questions one at a time; the user may answer, skip or say unknown. This interview never blocks generation of the first proposal.
 - Added contract and post-launch governance fields and included them in the AI handoff prompt.
 - Updated the prompt to describe the flexible six-stage route, independent deliverables and a coherent final project dossier.
-- Added a document editing area for pasting and revising the AI-generated document, with exports to standalone HTML, PDF through the browser print dialog, editable DOCX and TXT from the same source text.
+- Added an independent draft selector for eleven document types; switching between Idea Brief, Discovery Report, Concept Design, Feasibility Report, Proposal, Execution Plan, Readiness Report, Draft Contract, Agreement Annexes, Project Management Kit and Final Dossier keeps each draft separate.
+- Added document editing and exports to standalone HTML, PDF through the browser print dialog, editable DOCX and TXT from the same selected draft.
 - DOCX is generated offline using a small built-in ZIP/Office Open XML writer; Persian right-to-left paragraph properties are included. Basic paragraph and Markdown heading support is provided.
 - Removed the former 40-snapshot cap. Saving changed project data now appends a snapshot; manual versioning remains available.
 - Restoring a historical version first records the current state and then adds a new restored revision linked to the source version.
@@ -27,7 +28,7 @@
 
 ## Data and privacy limitations
 - The application remains a single-file offline browser application.
-- Project data and its snapshots remain in localStorage in the same browser profile. There is no account, cloud sync, central database, encryption-at-rest or cross-device history.
+- Project data, all independent document drafts and their snapshots remain in localStorage in the same browser profile. There is no account, cloud sync, central database, encryption-at-rest or cross-device history.
 - Browser storage quotas still apply. Export JSON backups regularly. If storage is full, the app reports the failure; it does not prune old versions.
 - The document editor accepts pasted/generated text. This release does not call an AI model directly and does not automatically create eleven separate files. The AI handoff specifies the appropriate independent deliverables; the user can edit the selected document in the editor and export it in four formats.
 - DOCX export currently preserves paragraphs and simple Markdown heading levels; advanced tables, charts, images and complex page layouts are not yet preserved. PDF depends on the browser print dialog and user selecting Save as PDF.
