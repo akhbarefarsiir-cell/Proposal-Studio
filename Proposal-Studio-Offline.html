@@ -834,7 +834,7 @@ function importData(ev){
  reader.readAsText(file);
 }
 
-document.addEventListener('input',e=>{if(e.target.matches('[data-k]'))update()});document.addEventListener('change',e=>{if(e.target.matches('[data-k],[data-group],[data-q]')){if(e.target.matches('[data-k]')&&state.step===0)ensureSpecial();update()}});
+document.addEventListener('input',e=>{if(e.target.matches('[data-k]'))update()});document.addEventListener('change',e=>{if(e.target.matches('[data-k],[data-group],[data-q]')){if(state.step===0)ensureSpecial();update()}});
 /* Startup is deferred until structured state and demo data are initialized. */
 
 /* ===== Phase 2: structured registers ===== */
