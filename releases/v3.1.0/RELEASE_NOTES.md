@@ -3,6 +3,7 @@
 ## Highlights
 - Expanded the guided workflow from four to six stages: Idea & Discovery; Solution & Feasibility; Proposal & Persuasion; Execution Planning & Readiness; optional Agreement & Contracting; optional Project Launch, Governance & Evaluation.
 - Added optional document-route selection so the user can request idea/discovery, feasibility, proposal, execution, contract, launch or a complete dossier.
+- Added an optional interactive Discovery interview prompt: the AI asks up to seven concise questions one at a time; the user may answer, skip or say unknown. This interview never blocks generation of the first proposal.
 - Added contract and post-launch governance fields and included them in the AI handoff prompt.
 - Updated the prompt to describe the flexible six-stage route, independent deliverables and a coherent final project dossier.
 - Added a document editing area for pasting and revising the AI-generated document, with exports to standalone HTML, PDF through the browser print dialog, editable DOCX and TXT from the same source text.
