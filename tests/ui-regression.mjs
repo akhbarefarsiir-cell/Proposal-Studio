@@ -148,7 +148,8 @@ try {
   assert.match(generatedPrompt, /بدون پرسیدن سؤال و بدون انتظار برای تأیید کاربر/, "the AI must generate immediately without a question-first gate");
   assert.match(generatedPrompt, /منوی ناوبری داخلی اجباری است/, "generated HTML must have a mandatory internal navigation menu");
   assert.match(generatedPrompt, /#1A4350/);
-  assert.match(generatedPrompt, /گردش کار شش‌مرحله‌ای/);\n  assert.match(generatedPrompt, /workflowRoute/);
+  assert.match(generatedPrompt, /گردش کار شش‌مرحله‌ای/);
+  assert.match(generatedPrompt, /workflowRoute/);
   assert.match(generatedPrompt, /Draft Contract/);
   assert.match(generatedPrompt, /DOCX/);
   assert.match(generatedPrompt, /داده کامل فونت Darvish/);
