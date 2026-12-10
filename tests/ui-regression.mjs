@@ -128,6 +128,22 @@ try {
   });
   assert.ok(historyCount >= 45, "history must not truncate at 40 revisions");
 
+  // Each document type keeps an independent draft in the same project.
+  const drafts = await page.evaluate(() => {
+    const selector = document.getElementById("documentTypeSelect");
+    selector.value = "proposal";
+    changeDocumentType("proposal");
+    document.getElementById("documentOutput").value = "Proposal draft";
+    selector.value = "draft-contract";
+    changeDocumentType("draft-contract");
+    document.getElementById("documentOutput").value = "Contract draft";
+    selector.value = "proposal";
+    changeDocumentType("proposal");
+    return { proposal: document.getElementById("documentOutput").value, contract: state.documentDrafts["draft-contract"] };
+  });
+  assert.equal(drafts.proposal, "Proposal draft");
+  assert.equal(drafts.contract, "Contract draft");
+
   // DOCX export must produce a valid ZIP-based Office Open XML file.
   await page.evaluate(() => {
     document.getElementById("documentOutput").value = "# Test Proposal\\n\\n## Scope\\n\\nA Persian document sample.";
