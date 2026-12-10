@@ -1357,13 +1357,13 @@ function aiRenderRuntimeStatus(){
  const dot=document.createElement('span');dot.className='ai-status-dot'+(connected?' connected':'');status.appendChild(dot);
  const label=document.createElement('span');
  if(aiConnectionPreference.provider==='chatgpt'&&aiConnectionPreference.method==='plan'){
-  label.textContent=connected?'حساب ChatGPT متصل است و اجازه استفاده از سهمیه طرح فعال است':session.status==='connected'?'حساب وارد شده، اما مجوز استفاده از سهمیه طرح فعال نیست':bridge?'برنامه دسکتاپ آماده اتصال است':'اتصال مستقیم در فایل مرورگر فعال نیست؛ برنامه دسکتاپ لازم است';
+  label.textContent=connected?'حساب ChatGPT متصل است و اجازه استفاده از سهمیه طرح فعال است':session.status==='connecting'?'در حال تکمیل اتصال به ChatGPT…':session.status==='connected'?'حساب وارد شده، اما مجوز استفاده از سهمیه طرح فعال نیست':bridge?'برنامه دسکتاپ آماده اتصال است':'اتصال مستقیم در فایل مرورگر فعال نیست؛ برنامه دسکتاپ لازم است';
   status.appendChild(label);
   if(bridge){
    const connect=document.createElement('button');connect.className='primary';connect.textContent=connected?'قطع اتصال حساب':session.status==='connected'?'تکمیل مجوز استفاده از طرح':'اتصال حساب ChatGPT';
    connect.addEventListener('click',async()=>{try{if(connected){await window.proposalStudioAI.disconnect();}else{await window.proposalStudioAI.signIn(session.status==='connected');}aiRefreshRuntimeState();}catch(e){label.textContent=e.message||'اتصال انجام نشد.';}});
    actions.appendChild(connect);
-   if(connected){const usage=document.createElement('button');usage.textContent='مدیریت مصرف در ChatGPT';usage.addEventListener('click',()=>window.proposalStudioAI.openUsage());actions.appendChild(usage);}
+   if(connected){const usage=document.createElement('button');usage.disabled=!!aiRuntimeState.busy;usage.textContent='مدیریت مصرف در ChatGPT';usage.addEventListener('click',()=>window.proposalStudioAI.openUsage());actions.appendChild(usage);}
   }else{
    const guide=document.createElement('button');guide.className='primary';guide.textContent='راهنمای اجرای نسخه دسکتاپ';guide.addEventListener('click',()=>window.open('https://github.com/akhbarefarsiir-cell/Proposal-Studio/blob/feature/ai-connection-hub-v3.3.0/integrations/chatgpt-desktop/README.md','_blank','noopener'));actions.appendChild(guide);
   }
