@@ -69,6 +69,13 @@ try {
   assert.equal(await page.locator('textarea[data-k="problem"]').inputValue(), "مسئله بازنویسی‌شده برای آزمون");
   await page.locator("[data-ai-close]").first().click();
 
+  // Select fields must accept only an exact allowed option returned by AI.
+  await page.locator(".field").filter({ has: page.locator('select[data-k="selfDoc"]') }).locator(".ai-field-trigger").click();
+  await page.locator("#aiAssistResult").fill("Feasibility Study / مطالعه امکان‌سنجی");
+  await page.locator("[data-ai-apply]").click();
+  assert.equal(await page.locator('select[data-k="selfDoc"]').inputValue(), "Feasibility Study / مطالعه امکان‌سنجی");
+  await page.locator("[data-ai-close]").first().click();
+
   // Editing a field must update diagnosis and progress immediately.
   const before = startup.filled;
   await page.locator('textarea[data-k="problem"]').fill("");
@@ -87,10 +94,13 @@ try {
   await page.locator('select[data-k="selfDoc"]').selectOption({ label: "Feasibility Study / مطالعه امکان‌سنجی" });
   await page.locator(".stepbtn[data-step='1']").click();
   assert.ok(await page.locator('#specialFields textarea[data-k="feasibilityMarket"]').count(), "feasibility specialist fields should be rendered");
+  await page.waitForSelector('#specialFields textarea[data-k="feasibilityMarket"] + .ai-field-tools, #specialFields .field:has(textarea[data-k="feasibilityMarket"]) .ai-field-tools');
+  assert.ok(await page.locator('#specialFields .field:has(textarea[data-k="feasibilityMarket"]) .ai-field-tools').count(), "newly rendered specialist fields should receive AI controls");
 
   // Structured tables: add/edit row and verify budget calculation.
   const countBeforeAdd = await page.locator("#filled").textContent();
   await page.evaluate(() => addStructuredRow("budget"));
+  await page.waitForSelector("#budgetRows tr:last-child .ai-cell-trigger");
   const countAfterAdd = await page.locator("#filled").textContent();
   assert.notEqual(countAfterAdd, countBeforeAdd, "adding an empty structured row should refresh the completion denominator");
   const budgetInputs = page.locator('#budgetRows input[data-field="quantity"]');
