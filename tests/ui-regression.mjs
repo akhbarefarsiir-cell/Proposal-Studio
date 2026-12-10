@@ -186,8 +186,7 @@ try {
   // Final release metadata and generated AI prompt requirements.
   const releaseVersion = await page.locator('meta[name="application-version"]').getAttribute("content");
   assert.equal(releaseVersion, "3.1.0", "HTML must expose the final application version");
-  await page.locator('[data-k="workflowRoute"]').selectOption("proposal");
-  await page.evaluate(() => { go(5); generatePrompt(); });
+  await page.evaluate(() => { set("workflowRoute", "proposal"); go(5); generatePrompt(); });
   const generatedPrompt = await page.locator("#promptOutput").inputValue();
   assert.ok(generatedPrompt.length > 10000, "generated prompt should contain the complete instruction set and embedded font data");
   assert.match(generatedPrompt, /ناقص بودن فرم به‌هیچ‌وجه مجوز توقف کار/, "partial form input must still require a complete first proposal");
