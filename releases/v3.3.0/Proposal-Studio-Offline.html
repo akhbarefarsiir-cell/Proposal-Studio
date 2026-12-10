@@ -300,6 +300,32 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .ai-assist-dialog #aiAssistRunButton{background:#1A4350;color:#FEEBD4;font-weight:800}
 @media(max-width:650px){.ai-provider-grid,.ai-method-list{grid-template-columns:1fr}.ai-connection-dialog{padding:15px}.ai-connection-footer{align-items:stretch;flex-direction:column}.ai-connection-footer button{width:100%}}
 
+
+/* Form visual refinement v3.3.0 */
+.panel{border-radius:19px;padding:clamp(16px,2.1vw,25px);box-shadow:0 10px 32px rgba(27,39,80,.065)}
+.panel h2{color:#1d2b55;letter-spacing:-.2px}
+.sub{line-height:1.9;color:#667085}
+.section-title{display:flex;align-items:center;gap:9px;color:#243467;font-weight:800;font-size:15px;margin:25px 0 13px;padding:0 0 9px;border-bottom:1px solid #e8ebf3}
+.section-title:before{content:"";width:4px;height:20px;border-radius:5px;background:linear-gradient(180deg,#3949ab,#7d89e7);flex:0 0 auto}
+.grid{gap:14px}
+.field{padding:10px 11px;border:1px solid #edf0f6;border-radius:12px;background:#fbfcff;transition:border-color .18s,box-shadow .18s,background .18s}
+.field:focus-within{background:#fff;border-color:#c8cffb;box-shadow:0 0 0 3px #3949ab0d}
+.field label{color:#29375e;font-size:12px;margin-bottom:7px}
+.field input,.field textarea,.field select{border-color:#dce2ed;border-radius:9px;background:#fff;transition:border-color .15s,box-shadow .15s}
+.field textarea{line-height:1.85}
+.ai-field-tools{margin-top:8px}
+.ai-field-trigger{display:inline-flex;align-items:center;gap:5px;border:1px solid #c9ded8;background:#edf6f3;color:#174e45;border-radius:999px;padding:5px 10px;font-size:11px;font-weight:800;transition:background .15s,color .15s,transform .15s}
+.ai-field-trigger:hover{background:#1A4350;color:#FEEBD4;transform:translateY(-1px)}
+.ai-cell-trigger{border-color:#c9ded8;background:#edf6f3;color:#174e45;border-radius:999px;font-weight:800}
+.ai-cell-trigger:hover{background:#1A4350;color:#FEEBD4}
+.sidecard{border-radius:17px;padding:18px;box-shadow:0 8px 26px rgba(27,39,80,.055)}
+.check{border-radius:11px;transition:border-color .15s,background .15s}
+.check:has(input:checked){border-color:#b9d8cd;background:#f3faf7}
+.top-actions{align-items:center}
+.ai-connection-top-btn{box-shadow:0 5px 15px #101e4a22}
+.ai-connection-top-btn:hover{transform:translateY(-1px)}
+@media(max-width:760px){.wrap{grid-template-columns:1fr}.side{position:static}.panel{padding:15px}.field{padding:9px}.top-actions .ai-connection-top-btn{order:-1}}
+
 </style>
 </head>
 <body>
