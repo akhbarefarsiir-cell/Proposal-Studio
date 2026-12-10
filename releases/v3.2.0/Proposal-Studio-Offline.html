@@ -1272,7 +1272,7 @@ function aiGetCurrentValue(){
 function aiBuildPrompt(){
  const el=aiAssistState.target,label=aiAssistState.label||aiGetFieldLabel(el),current=aiGetCurrentValue();
  const project=getAll();project.structuredData=structured;
- const context=Object.entries(project).filter(([key,value])=>key!=='quality'&&value!==''&&value!==null&&value!==undefined).map(([key,value])=>key+': '+(typeof value==='string'?value:JSON.stringify(value))).join('\\n').slice(0,18000);
+ const context=Object.entries(project).filter(([key,value])=>key!=='quality'&&value!==''&&value!==null&&value!==undefined).map(([key,value])=>key+': '+(typeof value==='string'?value:JSON.stringify(value))).join('\n').slice(0,18000);
  const options=el&&el.tagName==='SELECT'?Array.from(el.options).map(o=>({label:o.textContent.trim(),value:o.value})).filter(o=>o.label).map(o=>o.label+' (value: '+o.value+')').join('\n'):'';
  const instructions={
   draft:'پیشنهاد حرفه‌ای برای تکمیل این فیلد بر اساس اطلاعات پروژه ارائه کن. اگر اطلاعات کافی نیست، سؤال ضروری را جداگانه بگو و هیچ واقعیت یا عددی جعل نکن.',
