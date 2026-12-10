@@ -106,7 +106,7 @@ try {
   assert.ok(await page.locator("button[onclick=\"generateDiscoveryPrompt()\"]").count(), "Discovery interview button should exist");
   await page.evaluate(() => generateDiscoveryPrompt());
   assert.match(await page.locator("#promptOutput").inputValue(), /حداکثر ۷ سؤال کوتاه/);
-  assert.match(await page.locator("#promptOutput").inputValue(), /رد یا رد کن/);
+  assert.match(await page.locator("#promptOutput").inputValue(), /«رد» یا «رد کن»/);
 
   // Optional contracting and project-governance stages must exist and be navigable.
   await page.locator('.stepbtn[data-step="4"]').click();
