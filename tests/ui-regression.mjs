@@ -12,6 +12,37 @@ try {
   await page.waitForSelector("#liveAnalysis");
   assert.deepEqual(pageErrors, [], "startup JavaScript errors: " + pageErrors.join(" | "));
 
+  // AI connection hub: provider and method selection must update the shared field assistant.
+  assert.equal(await page.locator("#aiConnectionTopBtn").count(), 1, "AI connection entry point should sit in the top action bar");
+  await page.locator("#aiConnectionTopBtn").click();
+  await page.waitForSelector("#aiConnectionOverlay.open");
+  assert.equal(await page.locator("[data-ai-provider]").count(), 3, "ChatGPT, Claude and other AI providers should be available");
+  await page.locator('[data-ai-provider="claude"]').click();
+  assert.ok(await page.locator('[data-ai-method="local-mcp"]').count(), "Claude local MCP method should be shown");
+  assert.ok(await page.locator('[data-ai-method="remote-mcp"]').count(), "Claude remote MCP method should be shown");
+  await page.locator('[data-ai-method="manual"]').click();
+  await page.locator("#aiConnectionOverlay .ai-connection-footer .primary").click();
+  assert.match(await page.locator("#aiTopConnectionState").textContent(), /Claude/);
+  await page.locator(".field").filter({ has: page.locator('textarea[data-k="problem"]') }).locator(".ai-field-trigger").click();
+  assert.match(await page.locator("#aiAssistRunButton").textContent(), /Claude/);
+  await page.locator("[data-ai-close]").first().click();
+
+  await page.locator("#aiConnectionTopBtn").click();
+  await page.locator('[data-ai-provider="chatgpt"]').click();
+  await page.locator('[data-ai-method="plan"]').click();
+  assert.match(await page.locator("#aiConnectionDetails").textContent(), /برنامه دسکتاپ/);
+  await page.locator("#aiConnectionOverlay .ai-connection-footer .primary").click();
+  await page.locator(".field").filter({ has: page.locator('textarea[data-k="problem"]') }).locator(".ai-field-trigger").click();
+  assert.match(await page.locator("#aiAssistRunButton").textContent(), /اتصال حساب ChatGPT/);
+  await page.locator("#aiAssistRunButton").click();
+  assert.match(await page.locator("#aiAssistError").textContent(), /برنامه دسکتاپ Proposal Studio/);
+  await page.locator("[data-ai-close]").first().click();
+
+  await page.locator("#aiConnectionTopBtn").click();
+  await page.locator('[data-ai-provider="chatgpt"]').click();
+  await page.locator('[data-ai-method="manual"]').click();
+  await page.locator("#aiConnectionOverlay .ai-connection-footer .primary").click();
+
   // Startup: demo data, live diagnosis and both progress indicators must render.
   const startup = await page.evaluate(() => ({
     filled: document.querySelector("#filled").textContent,
