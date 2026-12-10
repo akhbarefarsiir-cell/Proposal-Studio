@@ -1273,7 +1273,7 @@ function aiBuildPrompt(){
  const el=aiAssistState.target,label=aiAssistState.label||aiGetFieldLabel(el),current=aiGetCurrentValue();
  const project=getAll();project.structuredData=structured;
  const context=Object.entries(project).filter(([key,value])=>key!=='quality'&&value!==''&&value!==null&&value!==undefined).map(([key,value])=>key+': '+(typeof value==='string'?value:JSON.stringify(value))).join('\n').slice(0,18000);
- const options=el&&el.tagName==='SELECT'?Array.from(el.options).map(o=>({label:o.textContent.trim(),value:o.value})).filter(o=>o.label).map(o=>o.label+' (value: '+o.value+')').join('\n'):'';
+ const options=el&&el.tagName==='SELECT'?Array.from(el.options).map(o=>({label:o.textContent.trim(),value:o.value})).filter(o=>o.label).map(o=>o.label+' (value: '+o.value+')').join('\n'):aiAssistState.kind==='group'?Array.from(document.querySelectorAll('[data-group="'+aiAssistState.group+'"]')).map(x=>x.value).join('\n'):aiAssistState.kind==='quality'?Array.from(document.querySelectorAll('[data-q]')).map(x=>x.dataset.q).join('\n'):'';
  const instructions={
   draft:'پیشنهاد حرفه‌ای برای تکمیل این فیلد بر اساس اطلاعات پروژه ارائه کن. اگر اطلاعات کافی نیست، سؤال ضروری را جداگانه بگو و هیچ واقعیت یا عددی جعل نکن.',
   rewrite:'متن فعلی این فیلد را بدون تغییر معنا، روشن‌تر، دقیق‌تر و حرفه‌ای‌تر بازنویسی کن. اگر متن خالی است، ابتدا بگو برای نوشتن آن چه داده‌ای لازم است.',
@@ -1281,7 +1281,7 @@ function aiBuildPrompt(){
   explain:'توضیح بده این فیلد چه کاربردی در پروپوزال دارد، چه اطلاعاتی باید در آن وارد شود و یک الگوی پاسخ متناسب با پروژه پیشنهاد کن.'
  };
  const fieldType=aiAssistState.kind==='group'?'چندانتخابی':aiAssistState.kind==='quality'?'چک‌لیست':el?.tagName==='SELECT'?'فهرست انتخابی':el?.dataset.table?'خانه جدول ساختاریافته':'فیلد متنی';
- return ['نقش: مشاور ارشد طراحی پروپوزال، امکان‌سنجی و مدیریت پروژه.','وظیفه: '+instructions[aiAssistState.mode||'draft'],'نام فیلد: '+label,'نوع فیلد: '+fieldType,'مقدار فعلی: '+(current||'خالی'),'گزینه‌های مجاز (در صورت وجود): '+(options||'ندارد'),'زبان پاسخ: '+(get('outputLanguage')||'فارسی'),'قواعد: هیچ واقعیت، آمار، مبلغ، تاریخ، منبع، سابقه یا تعهدی را جعل نکن. اطلاعات نامطمئن را با برچسب «فرض پیشنهادی» یا «نیازمند راستی‌آزمایی» مشخص کن. با توجه به زمینه پروژه پاسخ بده.','برای فیلدهای انتخابی، فقط از گزینه‌های مجاز استفاده کن و مقدار پیشنهادی را دقیقاً با متن یکی از گزینه‌ها مشخص کن.','اگر پاسخ قابل اعمال به فیلد است، در انتها یک بخش با عنوان «متن پیشنهادی برای درج در فیلد» بده.','زمینه فعلی پروژه (JSON):',context].join('\n\n');
+ return ['نقش: مشاور ارشد طراحی پروپوزال، امکان‌سنجی و مدیریت پروژه.','وظیفه: '+instructions[aiAssistState.mode||'draft'],'نام فیلد: '+label,'نوع فیلد: '+fieldType,'مقدار فعلی: '+(current||'خالی'),'گزینه‌های مجاز (در صورت وجود): '+(options||'ندارد'),'زبان پاسخ: '+(get('outputLanguage')||'فارسی'),'قواعد: هیچ واقعیت، آمار، مبلغ، تاریخ، منبع، سابقه یا تعهدی را جعل نکن. اطلاعات نامطمئن را با برچسب «فرض پیشنهادی» یا «نیازمند راستی‌آزمایی» مشخص کن. با توجه به زمینه پروژه پاسخ بده.','برای فیلدهای انتخابی، فقط از گزینه‌های مجاز استفاده کن و مقدار پیشنهادی را دقیقاً با متن یکی از گزینه‌ها مشخص کن. برای گروه چندانتخابی، گزینه‌های منتخب را در بخشی جداگانه و هر گزینه را در یک خط، عیناً مطابق فهرست مجاز بنویس.','اگر پاسخ قابل اعمال به فیلد است، در انتها یک بخش با عنوان «متن پیشنهادی برای درج در فیلد» بده.','زمینه فعلی پروژه (JSON):',context].join('\n\n');
 }
 function aiRefreshPrompt(){
  const area=document.getElementById('aiAssistPrompt');if(area)area.value=aiBuildPrompt();
