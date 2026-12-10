@@ -79,7 +79,7 @@ try {
   // Multi-select AI prompts must expose valid options and apply only exact selections.
   await page.locator(".field").filter({ has: page.locator('[data-group="goal"]') }).locator(".ai-field-trigger").click();
   assert.match(await page.locator("#aiAssistPrompt").inputValue(), /تأمین مالی یا بودجه/);
-  await page.locator("#aiAssistResult").fill("تأمین مالی یا بودجه\\nهمکاری و مشارکت");
+  await page.locator("#aiAssistResult").fill("تأمین مالی یا بودجه\nهمکاری و مشارکت");
   await page.locator("[data-ai-apply]").click();
   assert.equal(await page.locator('[data-group="goal"][value="تأمین مالی یا بودجه"]').isChecked(), true);
   assert.equal(await page.locator('[data-group="goal"][value="همکاری و مشارکت"]').isChecked(), true);
