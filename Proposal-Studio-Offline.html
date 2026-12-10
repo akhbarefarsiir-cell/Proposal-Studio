@@ -695,7 +695,7 @@ async function copyPrompt(){
  catch(err){field.focus();field.select();alert('کپی خودکار ممکن نشد؛ متن انتخاب شده است. آن را با Ctrl+C کپی کنید.');}
 }
 
-function documentBaseName(){return (get('title')||'proposal-studio-document').replace(/[\\/:*?"<>|]+/g,'-').replace(/\\s+/g,'-').slice(0,60)||'proposal-studio-document'}
+function documentBaseName(){return (get('title')||'proposal-studio-document').replace(/[\\/:*?"<>|]+/g,'-').replace(/\s+/g,'-').slice(0,60)||'proposal-studio-document'}
 function getDocumentText(){const value=document.getElementById('documentOutput')?.value||'';if(!value.trim())throw new Error('ابتدا متن سند نهایی را وارد کنید.');return value}
 function exportDocumentTXT(){try{downloadBlob(getDocumentText(),documentBaseName()+'.txt','text/plain;charset=utf-8')}catch(e){alert(e.message)}}
 function exportDocumentHTML(){try{const text=getDocumentText(),safe=text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');const html='<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+documentBaseName()+'</title><style>body{font-family:Tahoma,Arial,sans-serif;direction:rtl;text-align:right;max-width:900px;margin:40px auto;padding:24px;color:#1A4350;line-height:2;white-space:pre-wrap}</style></head><body><h1>'+documentBaseName()+'</h1><main>'+safe+'</main></body></html>';downloadBlob(html,documentBaseName()+'.html','text/html;charset=utf-8')}catch(e){alert(e.message)}}
