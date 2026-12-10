@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta name="application-version" content="3.1.0">
+<meta name="application-version" content="3.2.0">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="سامانه آفلاین تشخیص نیاز، طراحی ساختار و آماده‌سازی پرامپت تخصصی برای انواع اسناد و پروپوزال‌ها">
@@ -242,11 +242,30 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 @media print{.workspace-tools,.demo-ribbon,.structured-toolbar,.row-remove,.library-overlay{display:none!important}.structured-module{break-inside:avoid}}
 
 .steps{grid-template-columns:repeat(6,minmax(0,1fr))}#documentOutput{min-height:420px;line-height:2;font-family:Darvish,Tahoma,sans-serif}@media(max-width:1100px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ===== AI assistance on every form field (offline-safe handoff) ===== */
+.ai-field-tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}
+.ai-field-trigger{border:1px solid #1A4350;background:#FEEBD4;color:#1A4350;border-radius:8px;padding:6px 10px;font:inherit;font-size:12px;cursor:pointer}
+.ai-field-trigger:hover{background:#1A4350;color:#FEEBD4}
+.ai-cell-trigger{display:block;margin-top:5px;border:1px solid #1A4350;background:#F9F5EE;color:#1A4350;border-radius:6px;padding:3px 6px;font:inherit;font-size:10px;cursor:pointer}
+.ai-assist-overlay{position:fixed;inset:0;z-index:9999;background:rgba(10,25,30,.68);display:none;align-items:center;justify-content:center;padding:16px}
+.ai-assist-overlay.open{display:flex}
+.ai-assist-dialog{width:min(920px,100%);max-height:92vh;overflow:auto;background:#F9F5EE;color:#1A4350;border-radius:18px 0 18px 0;padding:20px;box-shadow:0 18px 60px rgba(0,0,0,.25)}
+.ai-assist-dialog h2{margin:0 0 8px;color:#1A4350}
+.ai-assist-dialog p{line-height:1.8}
+.ai-assist-dialog textarea{width:100%;min-height:120px;box-sizing:border-box;border:1px solid #9aacae;border-radius:8px;padding:10px;background:#fff;color:#173b45;font:inherit;direction:rtl}
+.ai-assist-dialog .ai-assist-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.ai-assist-dialog button{border:1px solid #1A4350;border-radius:8px;padding:8px 12px;background:#FEEBD4;color:#1A4350;font:inherit;cursor:pointer}
+.ai-assist-dialog button.primary{background:#1A4350;color:#FEEBD4}
+.ai-assist-dialog .ai-assist-note{font-size:12px;color:#405b60}
+.ai-assist-dialog .ai-assist-error{color:#A64932;font-size:13px;min-height:20px}
+@media(max-width:600px){.ai-assist-dialog{padding:14px}.ai-field-trigger{font-size:11px}}
+
 </style>
 </head>
 <body>
 <header class="top">
- <div class="eyebrow">PROPOSAL STUDIO · OFFLINE WORKSPACE · نسخه 3.1.0</div>
+ <div class="eyebrow">PROPOSAL STUDIO · OFFLINE WORKSPACE · نسخه 3.2.0</div>
  <h1>از ایده خام تا پیشنهاد قابل دفاع</h1>
 <p class="note" role="note">نسخه مستقل و آفلاین: اطلاعات در همین مرورگر پردازش می‌شود و به‌صورت خودکار برای هیچ سرویس یا مدل هوش مصنوعی ارسال نمی‌شود. برای انتقال اطلاعات، ابتدا خروجی را بررسی و سپس آگاهانه کپی یا دانلود کنید. داده‌های مهم را به‌صورت JSON پشتیبان بگیرید.</p>
  <p>سامانه تک‌صفحه‌ای تشخیص نوع سند، تکمیل شش مرحله، تحلیل زنده اطلاعات، شناسایی خلأها و تناقض‌ها و تولید پرامپت جامع برای ساخت پروپوزال نهایی.</p>
@@ -496,7 +515,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
  <button class="btn secondary" onclick="prev()">مرحله قبل</button>
  <div class="right"><button class="btn" id="nextBtn" onclick="next()">مرحله بعد</button></div>
 </div>
-<div class="footer">Proposal Studio نسخه 3.0.2 · نسخه مستقل آفلاین · داده‌ها به اینترنت ارسال نمی‌شوند · کتابخانه و نسخه‌ها فقط در همین مرورگر ذخیره می‌شوند · برای انتقال بین دستگاه‌ها از فایل JSON استفاده کنید</div>
+<div class="footer">Proposal Studio نسخه 3.2.0 · نسخه مستقل آفلاین · داده‌ها به اینترنت ارسال نمی‌شوند · کتابخانه و نسخه‌ها فقط در همین مرورگر ذخیره می‌شوند · برای انتقال بین دستگاه‌ها از فایل JSON استفاده کنید</div>
 </main>
 <aside class="side">
  <div class="sidecard"><h3>تحلیل زنده پروژه</h3><div class="metric"><span>پیشرفت تکمیل</span><strong id="percent">۰٪</strong></div><div class="bar" role="progressbar" aria-label="پیشرفت تکمیل پروژه" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="sideProgress"></span></div><div class="metric"><span>فیلدهای تکمیل‌شده</span><strong id="filled">۰</strong></div><div class="metric"><span>موارد نیازمند توجه</span><strong id="issues">۰</strong></div><div class="metric"><span>نوع سند محتمل</span><strong id="docType">در انتظار داده</strong></div><div id="liveAnalysis" class="livebox">با وارد کردن ایده، سامانه نوع سند و اطلاعات ناقص را تحلیل می‌کند.</div></div>
@@ -1213,6 +1232,134 @@ function loadDemoData(template='technical',force=false){
  persistStructured();renderStructured();update();go(0);
 }
 
+
+/* ===== Proposal Studio AI Field Assistant v3.2.0 =====
+   No API key, password, account cookie, or project data is sent automatically.
+   This feature prepares a field-specific prompt and supports deliberate handoff
+   to ChatGPT or Claude. The user reviews and pastes the model response back.
+*/
+const aiAssistState={target:null,kind:'field',group:null,mode:'draft'};
+function aiCreateDialog(){
+ if(document.getElementById('aiAssistOverlay'))return;
+ const overlay=document.createElement('div');overlay.id='aiAssistOverlay';overlay.className='ai-assist-overlay';overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');overlay.setAttribute('aria-labelledby','aiAssistTitle');
+ overlay.innerHTML='<div class="ai-assist-dialog"><div style="display:flex;justify-content:space-between;gap:12px;align-items:center"><h2 id="aiAssistTitle">دستیار هوش مصنوعی این فیلد</h2><button type="button" data-ai-close>بستن ×</button></div><p id="aiAssistFieldName"></p><p class="ai-assist-note">این ابزار آفلاین، متن درخواست را می‌سازد. برای دریافت پاسخ واقعی، آن را آگاهانه در ChatGPT یا Claude اجرا کنید؛ هیچ داده‌ای خودکار ارسال نمی‌شود.</p><div class="ai-assist-actions"><button type="button" data-ai-mode="draft">پیشنهاد / تکمیل</button><button type="button" data-ai-mode="rewrite">بازنویسی حرفه‌ای</button><button type="button" data-ai-mode="review">نقد و بررسی</button><button type="button" data-ai-mode="explain">توضیح و راهنمایی</button></div><label>پرامپت اختصاصی این فیلد</label><textarea id="aiAssistPrompt" spellcheck="false"></textarea><div class="ai-assist-actions"><button type="button" class="primary" data-ai-copy>کپی پرامپت</button><button type="button" data-ai-open="chatgpt">کپی و بازکردن ChatGPT</button><button type="button" data-ai-open="claude">کپی و بازکردن Claude</button></div><label>پاسخ هوش مصنوعی را اینجا جای‌گذاری کنید</label><textarea id="aiAssistResult" placeholder="پاسخ مدل را پس از بررسی اینجا جای‌گذاری کنید..."></textarea><div id="aiAssistError" class="ai-assist-error" role="status"></div><div class="ai-assist-actions"><button type="button" class="primary" data-ai-apply>اعمال پاسخ در فیلد</button><button type="button" data-ai-close>انصراف</button></div></div>';
+ document.body.appendChild(overlay);
+ overlay.addEventListener('click',function(event){if(event.target===overlay||event.target.closest('[data-ai-close]'))aiCloseDialog();});
+ overlay.querySelectorAll('[data-ai-mode]').forEach(function(btn){btn.addEventListener('click',function(){aiAssistState.mode=btn.dataset.aiMode;aiRefreshPrompt();});});
+ overlay.querySelector('[data-ai-copy]').addEventListener('click',aiCopyPrompt);
+ overlay.querySelectorAll('[data-ai-open]').forEach(function(btn){btn.addEventListener('click',function(){aiOpenProvider(btn.dataset.aiOpen);});});
+ overlay.querySelector('[data-ai-apply]').addEventListener('click',aiApplyResult);
+ overlay.addEventListener('keydown',function(event){if(event.key==='Escape')aiCloseDialog();});
+}
+function aiGetFieldLabel(el){
+ if(!el)return 'فیلد انتخاب‌شده';
+ const field=el.closest('.field');
+ if(field){const label=field.querySelector('label');if(label)return label.innerText.replace(/\s+/g,' ').trim();}
+ return el.getAttribute('aria-label')||el.dataset.field||el.dataset.k||'فیلد انتخاب‌شده';
+}
+function aiGetCurrentValue(){
+ const el=aiAssistState.target;
+ if(aiAssistState.kind==='group'){
+  return Array.from(document.querySelectorAll('[data-group="'+aiAssistState.group+'"]:checked')).map(x=>x.value).join('، ');
+ }
+ if(aiAssistState.kind==='quality'){
+  return Array.from(document.querySelectorAll('[data-q]:checked')).map(x=>x.dataset.q).join('، ');
+ }
+ if(!el)return '';
+ if(el.dataset.table)return structured[el.dataset.table]?.[Number(el.dataset.row)]?.[el.dataset.field]||'';
+ return el.value||'';
+}
+function aiBuildPrompt(){
+ const el=aiAssistState.target,label=aiAssistState.label||aiGetFieldLabel(el),current=aiGetCurrentValue();
+ const project=getAll();project.structuredData=structured;
+ const context=JSON.stringify(project,null,2).slice(0,26000);
+ const options=el&&el.tagName==='SELECT'?Array.from(el.options).map(o=>({label:o.textContent.trim(),value:o.value})).filter(o=>o.label).map(o=>o.label+' (value: '+o.value+')').join('\n'):'';
+ const instructions={
+  draft:'پیشنهاد حرفه‌ای برای تکمیل این فیلد بر اساس اطلاعات پروژه ارائه کن. اگر اطلاعات کافی نیست، سؤال ضروری را جداگانه بگو و هیچ واقعیت یا عددی جعل نکن.',
+  rewrite:'متن فعلی این فیلد را بدون تغییر معنا، روشن‌تر، دقیق‌تر و حرفه‌ای‌تر بازنویسی کن. اگر متن خالی است، ابتدا بگو برای نوشتن آن چه داده‌ای لازم است.',
+  review:'متن این فیلد را از نظر دقت، ابهام، تناقض، قابلیت سنجش و تناسب با هدف پروژه نقد کن؛ سپس نسخه پیشنهادی بده.',
+  explain:'توضیح بده این فیلد چه کاربردی در پروپوزال دارد، چه اطلاعاتی باید در آن وارد شود و یک الگوی پاسخ متناسب با پروژه پیشنهاد کن.'
+ };
+ const fieldType=aiAssistState.kind==='group'?'چندانتخابی':aiAssistState.kind==='quality'?'چک‌لیست':el?.tagName==='SELECT'?'فهرست انتخابی':el?.dataset.table?'خانه جدول ساختاریافته':'فیلد متنی';
+ return ['نقش: مشاور ارشد طراحی پروپوزال، امکان‌سنجی و مدیریت پروژه.','وظیفه: '+instructions[aiAssistState.mode||'draft'],'نام فیلد: '+label,'نوع فیلد: '+fieldType,'مقدار فعلی: '+(current||'خالی'),'گزینه‌های مجاز (در صورت وجود): '+(options||'ندارد'),'زبان پاسخ: '+(get('outputLanguage')||'فارسی'),'قواعد: هیچ واقعیت، آمار، مبلغ، تاریخ، منبع، سابقه یا تعهدی را جعل نکن. اطلاعات نامطمئن را با برچسب «فرض پیشنهادی» یا «نیازمند راستی‌آزمایی» مشخص کن. با توجه به زمینه پروژه پاسخ بده.','برای فیلدهای انتخابی، فقط از گزینه‌های مجاز استفاده کن و مقدار پیشنهادی را دقیقاً با متن یکی از گزینه‌ها مشخص کن.','اگر پاسخ قابل اعمال به فیلد است، در انتها یک بخش با عنوان «متن پیشنهادی برای درج در فیلد» بده.','زمینه فعلی پروژه (JSON):',context].join('\n\n');
+}
+function aiRefreshPrompt(){
+ const area=document.getElementById('aiAssistPrompt');if(area)area.value=aiBuildPrompt();
+}
+function aiOpenDialog(el,kind,group,label){
+ aiCreateDialog();aiAssistState.target=el||null;aiAssistState.kind=kind||'field';aiAssistState.group=group||null;aiAssistState.label=label||aiGetFieldLabel(el);aiAssistState.mode='draft';
+ document.getElementById('aiAssistFieldName').textContent='فیلد: '+aiAssistState.label+' | مقدار فعلی: '+(aiGetCurrentValue()||'خالی');
+ document.getElementById('aiAssistResult').value='';document.getElementById('aiAssistError').textContent='';
+ aiRefreshPrompt();document.getElementById('aiAssistOverlay').classList.add('open');
+}
+function aiCloseDialog(){const overlay=document.getElementById('aiAssistOverlay');if(overlay)overlay.classList.remove('open');}
+async function aiCopyPrompt(){
+ const area=document.getElementById('aiAssistPrompt');area.focus();area.select();
+ try{if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(area.value);else if(!document.execCommand('copy'))throw new Error('copy failed');document.getElementById('aiAssistError').textContent='پرامپت کپی شد؛ آن را در گفت‌وگوی مدل اجرا کنید.';}
+ catch(error){document.getElementById('aiAssistError').textContent='کپی خودکار ممکن نشد؛ متن انتخاب شده است و می‌توانید Ctrl+C بزنید.';}
+}
+function aiOpenProvider(provider){
+ const url=provider==='claude'?'https://claude.ai/new':'https://chatgpt.com/';
+ window.open(url,'_blank','noopener');
+ aiCopyPrompt();
+}
+function aiApplyResult(){
+ const value=document.getElementById('aiAssistResult').value.trim(),el=aiAssistState.target,error=document.getElementById('aiAssistError');
+ error.textContent='';
+ if(!value){error.textContent='ابتدا پاسخ هوش مصنوعی را وارد کنید.';return;}
+ if(aiAssistState.kind==='group'||aiAssistState.kind==='quality'){
+  const selector=aiAssistState.kind==='group'?'[data-group="'+aiAssistState.group+'"]':'[data-q]';
+  const items=Array.from(document.querySelectorAll(selector)),parts=value.split(/[\n،,;؛]+/).map(x=>x.trim()).filter(Boolean);
+  let matched=0;items.forEach(item=>{const label=item.value||item.dataset.q;const on=parts.some(p=>p===label||p===item.parentElement.textContent.trim());item.checked=on;if(on)matched++;});
+  if(!matched){error.textContent='هیچ گزینه‌ای دقیقاً با پاسخ تطبیق نداشت؛ گزینه‌ها را دستی انتخاب کنید.';return;}
+  if(aiAssistState.kind==='quality')update();else update();
+  error.textContent='گزینه‌های منطبق انتخاب شدند؛ انتخاب‌ها را بازبینی کنید.';return;
+ }
+ if(!el){error.textContent='فیلد مقصد پیدا نشد.';return;}
+ if(el.tagName==='SELECT'){
+  const option=Array.from(el.options).find(o=>o.value===value||o.textContent.trim()===value);
+  if(!option){error.textContent='پاسخ با گزینه‌های مجاز این فهرست دقیقاً منطبق نیست؛ متن را اصلاح یا دستی انتخاب کنید.';return;}
+  el.value=option.value;
+ }else if(el.dataset.table){
+  const type=el.dataset.table,index=Number(el.dataset.row),field=el.dataset.field;
+  if(!structured[type]?.[index]){error.textContent='ردیف جدول دیگر در دسترس نیست.';return;}
+  structured[type][index][field]=value;persistStructured();renderStructured();
+ }else{
+  el.value=value;
+  if(el.dataset.k==='structuredData')loadStructuredFromField();
+  if(state.specialValues&&el.dataset.k in state.specialValues)state.specialValues[el.dataset.k]=value;
+  el.dispatchEvent(new Event('input',{bubbles:true}));
+  el.dispatchEvent(new Event('change',{bubbles:true}));
+ }
+ update();error.textContent='پاسخ در فیلد اعمال شد. پیش از ادامه، آن را بررسی و در صورت نیاز اصلاح کنید.';
+}
+function aiAddButton(container,el,kind,group,label,cell){
+ if(!container||container.querySelector(cell?'.ai-cell-trigger':'.ai-field-tools'))return;
+ if(cell){
+  const button=document.createElement('button');button.type='button';button.className='ai-cell-trigger';button.textContent='AI';button.title='کمک هوش مصنوعی برای این خانه';button.addEventListener('click',()=>aiOpenDialog(el,'field',null,aiGetFieldLabel(el)));container.appendChild(button);return;
+ }
+ const bar=document.createElement('div');bar.className='ai-field-tools';
+ const button=document.createElement('button');button.type='button';button.className='ai-field-trigger';button.textContent='✨ کمک هوش مصنوعی';button.addEventListener('click',()=>aiOpenDialog(el,kind,group,label));
+ bar.appendChild(button);container.appendChild(bar);
+}
+function initAIFieldAssist(){
+ document.querySelectorAll('.field').forEach(field=>{
+  const keyed=field.querySelector('input[data-k],textarea[data-k],select[data-k]');
+  if(keyed&&keyed.type!=='hidden')aiAddButton(field,keyed,'field',null,aiGetFieldLabel(keyed),false);
+  else{
+   const group=field.querySelector('[data-group]');
+   if(group)aiAddButton(field,group,'group',group.dataset.group,aiGetFieldLabel(group),false);
+  }
+ });
+ document.querySelectorAll('tbody input[data-table][data-row][data-field]').forEach(input=>aiAddButton(input.parentElement,input,'field',null,aiGetFieldLabel(input),true));
+ const quality=document.getElementById('qualityChecks');
+ if(quality)aiAddButton(quality,quality.querySelector('[data-q]'),'quality',null,'چک‌لیست کنترل کیفیت',false);
+ const output=document.getElementById('documentOutput');
+ if(output&&output.parentElement&&!output.parentElement.querySelector('.ai-field-tools'))aiAddButton(output.parentElement,output,'field',null,'متن سند نهایی',false);
+}
+
 loadDemoData('technical');renderLive();
+initAIFieldAssist();
+if(window.MutationObserver){const aiFieldObserver=new MutationObserver(()=>initAIFieldAssist());aiFieldObserver.observe(document.body,{childList:true,subtree:true});}
 </script>
 </body></html>
