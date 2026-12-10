@@ -32,6 +32,43 @@ try {
   assert.equal(startup.topWidth, startup.sideWidth, "both progress indicators should agree");
   assert.equal(startup.topAria, startup.sideAria, "accessible progress values should agree");
 
+  // AI assistant coverage: every ordinary form field, checkbox group, structured cell and final document editor must expose an assistant.
+  const aiCoverage = await page.evaluate(() => {
+    const fields = [...document.querySelectorAll(".field")].filter(field => field.querySelector("input[data-k],textarea[data-k],select[data-k]"));
+    const tableInputs = [...document.querySelectorAll("tbody input[data-table][data-row][data-field]")];
+    const checkboxGroups = [...document.querySelectorAll(".field [data-group]")];
+    return {
+      fields: fields.length,
+      missingFields: fields.filter(field => !field.querySelector(".ai-field-tools")).length,
+      tableCells: tableInputs.length,
+      missingTableCells: tableInputs.filter(input => !input.parentElement.querySelector(".ai-cell-trigger")).length,
+      checkboxGroups: checkboxGroups.length,
+      missingCheckboxGroups: checkboxGroups.filter(input => !input.closest(".field")?.querySelector(".ai-field-tools")).length,
+      qualityAssistant: !!document.querySelector("#qualityChecks .ai-field-tools"),
+      finalDocumentAssistant: !!document.querySelector("#aiDocumentOutputButton")
+    };
+  });
+  assert.ok(aiCoverage.fields > 20, "many form fields should be present for coverage testing");
+  assert.equal(aiCoverage.missingFields, 0, "every visible form field should have an AI assistant button");
+  assert.ok(aiCoverage.tableCells > 0, "structured table cells should be rendered");
+  assert.equal(aiCoverage.missingTableCells, 0, "every structured table cell should have an AI assistant button");
+  assert.equal(aiCoverage.missingCheckboxGroups, 0, "multi-select field groups should have an AI assistant button");
+  assert.equal(aiCoverage.qualityAssistant, true, "quality checklist should have an AI assistant");
+  assert.equal(aiCoverage.finalDocumentAssistant, true, "final document editor should have an AI assistant");
+
+  // A field-specific prompt must include its label, current value and project context; the answer can be applied back to that field.
+  await page.locator(".field").filter({ has: page.locator('textarea[data-k="problem"]') }).locator(".ai-field-trigger").click();
+  await page.waitForSelector("#aiAssistOverlay.open");
+  const initialFieldPrompt = await page.locator("#aiAssistPrompt").inputValue();
+  assert.match(initialFieldPrompt, /نام فیلد/);
+  assert.match(initialFieldPrompt, /زمینه فعلی پروژه/);
+  await page.locator('[data-ai-mode="rewrite"]').click();
+  assert.match(await page.locator("#aiAssistPrompt").inputValue(), /بازنویسی/);
+  await page.locator("#aiAssistResult").fill("مسئله بازنویسی‌شده برای آزمون");
+  await page.locator("[data-ai-apply]").click();
+  assert.equal(await page.locator('textarea[data-k="problem"]').inputValue(), "مسئله بازنویسی‌شده برای آزمون");
+  await page.locator("[data-ai-close]").first().click();
+
   // Editing a field must update diagnosis and progress immediately.
   const before = startup.filled;
   await page.locator('textarea[data-k="problem"]').fill("");
@@ -185,7 +222,7 @@ try {
   assert.equal(await page.locator("#documentOutput").inputValue(), "# Test Proposal\\n\\n## Scope\\n\\nA Persian document sample.");
   // Final release metadata and generated AI prompt requirements.
   const releaseVersion = await page.locator('meta[name="application-version"]').getAttribute("content");
-  assert.equal(releaseVersion, "3.1.0", "HTML must expose the final application version");
+  assert.equal(releaseVersion, "3.2.0", "HTML must expose the final application version");
   await page.evaluate(() => { set("workflowRoute", "proposal"); go(5); generatePrompt(); });
   const generatedPrompt = await page.locator("#promptOutput").inputValue();
   assert.ok(generatedPrompt.length > 10000, "generated prompt should contain the complete instruction set and embedded font data");
@@ -204,7 +241,7 @@ try {
   assert.doesNotMatch(generatedPrompt, /پس از تأیید ساختار و محتوای اصلی/);
 
   assert.deepEqual(pageErrors, [], "browser must not report uncaught JavaScript errors");
-  console.log("PASS: startup, live analysis, progress lines, four stages, specialist fields, budget math, JSON validation, local save, clear and demo reload");
+  console.log("PASS: startup, AI field coverage and apply-back, live analysis, six stages, specialist fields, budget math, JSON validation, local save, clear and demo reload");
 } finally {
   await browser.close();
 }
