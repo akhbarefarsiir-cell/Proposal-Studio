@@ -72,7 +72,7 @@ Generate only documents relevant to the chosen route:
 10. `10-Project-Management-Kit.html`
 11. `Final-Project-Dossier.html`
 
-These are logical deliverables, not a requirement to generate eleven files for every project. The final dossier is a coherent, indexed, cross-referenced document based on selected approved versions; it is not a blind concatenation.
+These are logical deliverables, not a requirement to generate eleven files for every project. Version 3.1.0 provides an independent draft selector for these document types inside each project. Each draft is retained separately in the project's version snapshots; switching the selector does not overwrite another document. The final dossier is a coherent, indexed, cross-referenced document based on selected approved versions; it is not a blind concatenation.
 
 ## 5. Single source of truth
 
