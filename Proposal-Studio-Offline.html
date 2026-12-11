@@ -739,7 +739,7 @@ function normalizeProjectData(data){
  if(data.schema!==undefined){
   if(data.schema!=='proposal-studio-project')throw new Error('این فایل، فایل پشتیبان Proposal Studio نیست.');
   const version=Number(data.schema_version||0);
-  if(![2,3,4].includes(version))throw new Error('نسخه فایل پشتیبان پشتیبانی نمی‌شود.');
+  if(![1,2,3,4,5].includes(version))throw new Error('نسخه فایل پشتیبان پشتیبانی نمی‌شود.');
   obj=data.project;
  }else if(data.project&&typeof data.project==='object'&&!Array.isArray(data.project)){
   obj=data.project;
