@@ -244,17 +244,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .steps{grid-template-columns:repeat(6,minmax(0,1fr))}#documentOutput{min-height:420px;line-height:2;font-family:Darvish,Tahoma,sans-serif}@media(max-width:1100px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* Proposal Studio 4.0 — modular workflow, quality assurance and document history */
-.module-workflow{margin:18px 0;padding:16px;border:1px solid var(--line,#d9e0e8);border-radius:16px;background:var(--card,#fff)}
-.module-workflow h3{margin:0 0 8px}.module-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:12px}
-.module-choice{display:flex;align-items:flex-start;gap:9px;padding:10px;border:1px solid var(--line,#d9e0e8);border-radius:10px;background:#fff}
-.module-choice input{margin-top:4px}.module-choice small{display:block;color:var(--muted,#667085);margin-top:3px}
-.module-status{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
-.module-status select{max-width:180px}.qa-panel{margin-top:14px;padding:14px;border:1px solid var(--line,#d9e0e8);border-radius:12px}
-.qa-panel h3{margin-top:0}.qa-list{padding-right:20px;margin:8px 0}.qa-list li{margin:6px 0}.qa-error{color:#b42318}.qa-warn{color:#9a6700}.qa-ok{color:#067647}
-.module-output{width:100%;min-height:180px;direction:rtl}.revision-list{max-height:240px;overflow:auto}.revision-item{padding:9px;border-bottom:1px solid var(--line,#ddd);display:flex;justify-content:space-between;gap:10px;align-items:center}
-.module-hidden{display:none!important}.module-controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-@media print{.module-workflow,.module-controls,.qa-panel .btn{display:none!important}}
-
+.module-workflow{margin:18px 0;padding:16px;border:1px solid var(--line,#d9e0e8);border-radius:16px;background:var(--card,#fff)}.module-workflow h3{margin:0 0 8px}.module-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:12px}.module-choice{display:flex;align-items:flex-start;gap:9px;padding:10px;border:1px solid var(--line,#d9e0e8);border-radius:10px;background:#fff}.module-choice input{margin-top:4px}.module-choice small{display:block;color:var(--muted,#667085);margin-top:3px}.module-status{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}.module-status select{max-width:180px}.qa-panel{margin-top:14px;padding:14px;border:1px solid var(--line,#d9e0e8);border-radius:12px}.qa-panel h3{margin-top:0}.qa-list{padding-right:20px;margin:8px 0}.qa-list li{margin:6px 0}.qa-error{color:#b42318}.qa-warn{color:#9a6700}.qa-ok{color:#067647}.module-output{width:100%;min-height:180px;direction:rtl}.revision-list{max-height:240px;overflow:auto}.revision-item{padding:9px;border-bottom:1px solid var(--line,#ddd);display:flex;justify-content:space-between;gap:10px;align-items:center}.module-hidden{display:none!important}.module-controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}@media print{.module-workflow,.module-controls,.qa-panel .btn{display:none!important}}
 </style>
 </head>
 <body>
@@ -292,24 +282,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
  <textarea data-k="structuredData" class="hidden" aria-hidden="true"></textarea>
 
 </header>
-
-<section class="module-workflow" id="moduleWorkflow" aria-labelledby="moduleWorkflowTitle">
- <h3 id="moduleWorkflowTitle">مسیر کاری ماژولار پروژه</h3>
- <p class="sub">ماژول‌های موردنیاز را انتخاب کنید. ایده و اطلاعات پایه همیشه در هسته پروژه باقی می‌ماند؛ سایر بخش‌ها مستقل‌اند و می‌توانید بدون تکمیل همه مراحل، خروجی همان بخش را بگیرید.</p>
- <div class="module-grid">
-  <label class="module-choice"><input type="checkbox" data-module="idea" checked disabled><span><b>ایده و شناخت</b><small>تعریف مسئله، نیاز، مخاطب و درخواست</small></span></label>
-  <label class="module-choice"><input type="checkbox" data-module="feasibility" checked><span><b>طرح و امکان‌سنجی</b><small>راهکار، دامنه، منابع، هزینه، ریسک و امکان‌پذیری</small></span></label>
-  <label class="module-choice"><input type="checkbox" data-module="proposal" checked><span><b>پروپوزال و اقناع</b><small>ارزش پیشنهادی، توانمندی، شواهد و سند نهایی</small></span></label>
-  <label class="module-choice"><input type="checkbox" data-module="planning" checked><span><b>برنامه اجرایی</b><small>زمان‌بندی، تحویل‌دادنی، RACI و KPI</small></span></label>
-  <label class="module-choice"><input type="checkbox" data-module="contract"><span><b>توافق و قرارداد</b><small>طرفین، تعهدات، پرداخت، مالکیت و خاتمه</small></span></label>
-  <label class="module-choice"><input type="checkbox" data-module="execution"><span><b>مدیریت اجرا</b><small>آغاز، کنترل تغییر، گزارش و ارزیابی</small></span></label>
- </div>
- <div class="module-status"><b>وضعیت ماژول فعال:</b><select id="moduleStatusSelect"><option value="not_started">شروع نشده</option><option value="in_progress">در حال انجام</option><option value="draft">پیش‌نویس</option><option value="review">در حال بازبینی</option><option value="approved">تأییدشده</option><option value="on_hold">متوقف موقت</option><option value="archived">بایگانی</option></select><span id="moduleStatusHint" class="hint">وضعیت مستقل هر ماژول در پرونده ذخیره می‌شود.</span></div>
- <div class="module-controls"><button class="btn secondary" type="button" onclick="generateActiveModulePrompt()">ساخت پرامپت ماژول جاری</button><button class="btn secondary" type="button" onclick="generateSelectedModulesPrompt()">ساخت پرامپت ترکیبی ماژول‌های انتخاب‌شده</button><button class="btn ghost" type="button" onclick="runProjectQA()">اجرای کنترل کیفیت</button></div>
- <div class="qa-panel" id="qaPanel" aria-live="polite"><h3>کنترل کیفیت و خلأهای اطلاعاتی</h3><p class="sub">پس از ورود اطلاعات، کنترل‌های ساختاری و قواعدی در همین مرورگر اجرا می‌شوند. این کنترل‌ها جایگزین راستی‌آزمایی انسانی یا تحلیل تخصصی حقوقی/مالی نیستند.</p><div id="qaResults">برای مشاهده گزارش، «اجرای کنترل کیفیت» را انتخاب کنید.</div></div>
-</section>
-
-<nav class="sticky"><div class="stickyin">
+<section class="module-workflow" id="moduleWorkflow" aria-labelledby="moduleWorkflowTitle"><h3 id="moduleWorkflowTitle">مسیر کاری ماژولار پروژه</h3><p class="sub">ماژول‌های موردنیاز را انتخاب کنید. ایده و اطلاعات پایه همیشه در هسته پروژه باقی می‌ماند؛ سایر بخش‌ها مستقل‌اند و می‌توانید بدون تکمیل همه مراحل، خروجی همان بخش را بگیرید.</p><div class="module-grid"><label class="module-choice"><input type="checkbox" data-module="idea" checked disabled><span><b>ایده و شناخت</b><small>تعریف مسئله، نیاز، مخاطب و درخواست</small></span></label><label class="module-choice"><input type="checkbox" data-module="feasibility" checked><span><b>طرح و امکان‌سنجی</b><small>راهکار، دامنه، منابع، هزینه، ریسک و امکان‌پذیری</small></span></label><label class="module-choice"><input type="checkbox" data-module="proposal" checked><span><b>پروپوزال و اقناع</b><small>ارزش پیشنهادی، توانمندی، شواهد و سند نهایی</small></span></label><label class="module-choice"><input type="checkbox" data-module="planning" checked><span><b>برنامه اجرایی</b><small>زمان‌بندی، تحویل‌دادنی، RACI و KPI</small></span></label><label class="module-choice"><input type="checkbox" data-module="contract"><span><b>توافق و قرارداد</b><small>طرفین، تعهدات، پرداخت، مالکیت و خاتمه</small></span></label><label class="module-choice"><input type="checkbox" data-module="execution"><span><b>مدیریت اجرا</b><small>آغاز، کنترل تغییر، گزارش و ارزیابی</small></span></label></div><div class="module-status"><b>وضعیت ماژول فعال:</b><select id="moduleStatusSelect"><option value="not_started">شروع نشده</option><option value="in_progress">در حال انجام</option><option value="draft">پیش‌نویس</option><option value="review">در حال بازبینی</option><option value="approved">تأییدشده</option><option value="on_hold">متوقف موقت</option><option value="archived">بایگانی</option></select><span id="moduleStatusHint" class="hint">وضعیت مستقل هر ماژول در پرونده ذخیره می‌شود.</span></div><div class="module-controls"><button class="btn secondary" type="button" onclick="generateActiveModulePrompt()">ساخت پرامپت ماژول جاری</button><button class="btn secondary" type="button" onclick="generateSelectedModulesPrompt()">ساخت پرامپت ترکیبی ماژول‌های انتخاب‌شده</button><button class="btn ghost" type="button" onclick="runProjectQA()">اجرای کنترل کیفیت</button></div><div class="qa-panel" id="qaPanel" aria-live="polite"><h3>کنترل کیفیت و خلأهای اطلاعاتی</h3><p class="sub">پس از ورود اطلاعات، کنترل‌های ساختاری و قواعدی در همین مرورگر اجرا می‌شوند. این کنترل‌ها جایگزین راستی‌آزمایی انسانی یا تحلیل تخصصی حقوقی/مالی نیستند.</p><div id="qaResults">برای مشاهده گزارش، «اجرای کنترل کیفیت» را انتخاب کنید.</div></div></section>\n<nav class="sticky"><div class="stickyin">
  <div class="steps">
   <button class="stepbtn active" data-step="0" onclick="go(0)">۱. ایده و تشخیص<small>Idea · Need · Audience</small></button>
   <button class="stepbtn" data-step="1" onclick="go(1)">۲. طرح و امکان‌سنجی<small>Plan · Scope · Feasibility</small></button>
@@ -518,9 +491,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
  <div class="statusrow" id="outputStatus"></div>
  <textarea id="promptOutput" class="prompt" readonly></textarea>
  <hr><h2>ویرایش و دریافت سند نهایی</h2><p class="sub">متن سند تولیدشده توسط هوش مصنوعی را اینجا جای‌گذاری و ویرایش کنید. هر چهار قالب از همین متن واحد تولید می‌شوند.</p><div class="field"><label for="documentTypeSelect">سند مستقل برای ویرایش و خروجی</label><select id="documentTypeSelect" onchange="changeDocumentType(this.value)"><option value="idea-brief">01 · Idea Brief — خلاصه ایده</option><option value="discovery-report">02 · Discovery Report — گزارش شناخت</option><option value="concept-design">03 · Concept Design — طراحی مفهوم</option><option value="feasibility-report">04 · Feasibility Report — امکان‌سنجی</option><option value="proposal">05 · Proposal — پروپوزال</option><option value="execution-plan">06 · Execution Plan — برنامه اجرایی</option><option value="project-readiness">07 · Project Readiness — آمادگی اجرا</option><option value="draft-contract">08 · Draft Contract — پیش‌نویس قرارداد</option><option value="agreement-annexes">09 · Agreement Annexes — پیوست‌های توافق</option><option value="project-management-kit">10 · Project Management Kit — بسته مدیریت پروژه</option><option value="final-dossier" selected>11 · Final Project Dossier — پرونده نهایی</option></select></div>
-<textarea id="documentOutput" class="prompt" rows="24" placeholder="متن همین سند را از مدل هوش مصنوعی اینجا قرار دهید یا ویرایش کنید..."></textarea><div class="actions"><button class="btn secondary" onclick="exportDocumentHTML()">دانلود HTML</button><button class="btn secondary" onclick="exportDocumentPDF()">چاپ / ذخیره PDF</button><button class="btn secondary" onclick="exportDocumentDOCX()">دانلود Word (.docx)</button><button class="btn secondary" onclick="exportDocumentTXT()">دانلود TXT</button></div>
-<div class="module-controls"><button class="btn secondary" type="button" onclick="saveDocumentRevision()">ثبت نسخه سند فعلی</button><button class="btn ghost" type="button" onclick="showDocumentRevisions()">تاریخچه نسخه‌های سند</button></div><div id="documentRevisionPanel" class="qa-panel hidden"><h3>تاریخچه نسخه‌های اسناد</h3><div id="documentRevisionList" class="revision-list"></div></div>
-<div class="note warning">PDF از پنجره چاپ مرورگر ساخته می‌شود. برای حفظ نسخه‌های مختلف سند، پیش از جای‌گذاری متن جدید «ثبت نسخه جدید» را بزنید.</div>
+<textarea id="documentOutput" class="prompt" rows="24" placeholder="متن همین سند را از مدل هوش مصنوعی اینجا قرار دهید یا ویرایش کنید..."></textarea><div class="actions"><button class="btn secondary" onclick="exportDocumentHTML()">دانلود HTML</button><button class="btn secondary" onclick="exportDocumentPDF()">چاپ / ذخیره PDF</button><button class="btn secondary" onclick="exportDocumentDOCX()">دانلود Word (.docx)</button><button class="btn secondary" onclick="exportDocumentTXT()">دانلود TXT</button></div><div class="module-controls"><button class="btn secondary" type="button" onclick="saveDocumentRevision()">ثبت نسخه سند فعلی</button><button class="btn ghost" type="button" onclick="showDocumentRevisions()">تاریخچه نسخه‌های سند</button></div><div id="documentRevisionPanel" class="qa-panel hidden"><h3>تاریخچه نسخه‌های اسناد</h3><div id="documentRevisionList" class="revision-list"></div></div><div class="note warning">PDF از پنجره چاپ مرورگر ساخته می‌شود. برای حفظ نسخه‌های مختلف سند، پیش از جای‌گذاری متن جدید «ثبت نسخه جدید» را بزنید.</div>
  <div class="actions"><button class="btn" onclick="copyPrompt()">کپی پرامپت جامع</button><div class="right"><button class="btn secondary" onclick="downloadPrompt()">دانلود TXT</button><button class="btn secondary" onclick="go(0)">بازگشت و اصلاح</button></div></div>
  <div class="note">این فایل HTML کاملاً آفلاین است و خودش به مدل هوش مصنوعی وصل نمی‌شود. تحلیل تشخیصی، اعتبارسنجی، ذخیره محلی و تولید پرامپت در مرورگر انجام می‌شود؛ برای نگارش پروپوزال نهایی، پرامپت را در یک مدل هوش مصنوعی اجرا کنید.</div>
 </section>
@@ -742,10 +713,7 @@ function changeDocumentType(type){const area=document.getElementById('documentOu
 function documentBaseName(){const label=document.getElementById('documentTypeSelect')?.selectedOptions?.[0]?.textContent||'document';const slug=(get('title')||'proposal-studio').replace(/[\\/:*?"<>|]+/g,'-').replace(/\s+/g,'-').slice(0,45)||'proposal-studio';return slug+'-'+(state.activeDocumentType||'final-dossier')}
 function getDocumentText(){const value=document.getElementById('documentOutput')?.value||'';if(!value.trim())throw new Error('ابتدا متن سند نهایی را وارد کنید.');return value}
 function exportDocumentTXT(){try{downloadBlob(getDocumentText(),documentBaseName()+'.txt','text/plain;charset=utf-8')}catch(e){alert(e.message)}}
-function exportDocumentHTML(){try{const text=getDocumentText(),safe=text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');const html='<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+documentBaseName()+'</title><style>body{font-family:Tahoma,Arial,sans-serif;direction:rtl;text-align:right;max-width:900px;margin:40px auto;padding:24px;color:#1A4350;line-height:2;white-space:pre-wrap}</style></head><body><h1>'+documentBaseName()+'</h1><main>'+safe+'</main>
-
-
-</body></html>';downloadBlob(html,documentBaseName()+'.html','text/html;charset=utf-8')}catch(e){alert(e.message)}}
+function exportDocumentHTML(){try{const text=getDocumentText(),safe=text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');const html='<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+documentBaseName()+'</title><style>body{font-family:Tahoma,Arial,sans-serif;direction:rtl;text-align:right;max-width:900px;margin:40px auto;padding:24px;color:#1A4350;line-height:2;white-space:pre-wrap}</style></head><body><h1>'+documentBaseName()+'</h1><main>'+safe+'</main></body></html>';downloadBlob(html,documentBaseName()+'.html','text/html;charset=utf-8')}catch(e){alert(e.message)}}
 function exportDocumentPDF(){try{const text=getDocumentText(),w=window.open('','_blank');if(!w)throw new Error('مرورگر پنجره چاپ را مسدود کرده است.');const safe=text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');w.document.write('<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><title>'+documentBaseName()+'</title><style>@page{size:A4;margin:18mm}body{font-family:Tahoma,Arial,sans-serif;direction:rtl;text-align:right;line-height:2;color:#1A4350;white-space:pre-wrap}</style></head><body>'+safe+'</body></html>');w.document.close();w.focus();w.print()}catch(e){alert(e.message)}}
 function xmlEscape(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;')}
 function crc32(bytes){let crc=-1;for(let i=0;i<bytes.length;i++){crc^=bytes[i];for(let j=0;j<8;j++)crc=(crc>>>1)^((crc&1)?0xEDB88320:0)}return (crc^(-1))>>>0}
@@ -771,7 +739,7 @@ function normalizeProjectData(data){
  if(data.schema!==undefined){
   if(data.schema!=='proposal-studio-project')throw new Error('این فایل، فایل پشتیبان Proposal Studio نیست.');
   const version=Number(data.schema_version||0);
-  if(![1,2,3,4,5].includes(version))throw new Error('نسخه فایل پشتیبان پشتیبانی نمی‌شود.');
+  if(![2,3,4].includes(version))throw new Error('نسخه فایل پشتیبان پشتیبانی نمی‌شود.');
   obj=data.project;
  }else if(data.project&&typeof data.project==='object'&&!Array.isArray(data.project)){
   obj=data.project;
@@ -824,7 +792,7 @@ function applyProjectData(data){
 function exportData(){
  try{
   const project=getAll();
-  const payload={schema:'proposal-studio-project',schema_version:5,app:'Proposal Studio',exported_at:new Date().toISOString(),project_title:project.title||'',project};
+  const payload={schema:'proposal-studio-project',schema_version:4,app:'Proposal Studio',exported_at:new Date().toISOString(),project_title:project.title||'',project};
   const base=(project.title||'proposal-studio-project').replace(/[\\/:*?"<>|]+/g,'-').replace(/\s+/g,'-').slice(0,60)||'proposal-studio-project';
   downloadBlob(JSON.stringify(payload,null,2),base+'-backup.json','application/json;charset=utf-8');
   alert('فایل پشتیبان JSON دانلود شد. آن را در محل امن نگهداری کنید و برای بازیابی در فرم دیگر استفاده کنید.');
@@ -1398,5 +1366,4 @@ document.addEventListener('change',e=>{
 });
 ps4ApplyVisibility();ps4SetActiveModuleFromStep(state.step);
 document.addEventListener('input',e=>{if(e.target.matches('[data-k]')){clearTimeout(window.__ps4qaTimer);window.__ps4qaTimer=setTimeout(()=>runProjectQA(),500)}});
-</script>
-</body></html>
+</script>\n</body></html>
