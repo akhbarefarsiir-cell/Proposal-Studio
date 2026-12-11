@@ -245,6 +245,46 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 
 /* Proposal Studio 4.0 — modular workflow, quality assurance and document history */
 .module-workflow{margin:18px 0;padding:16px;border:1px solid var(--line,#d9e0e8);border-radius:16px;background:var(--card,#fff)}.module-workflow h3{margin:0 0 8px}.module-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:12px}.module-choice{display:flex;align-items:flex-start;gap:9px;padding:10px;border:1px solid var(--line,#d9e0e8);border-radius:10px;background:#fff}.module-choice input{margin-top:4px}.module-choice small{display:block;color:var(--muted,#667085);margin-top:3px}.module-status{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}.module-status select{max-width:180px}.qa-panel{margin-top:14px;padding:14px;border:1px solid var(--line,#d9e0e8);border-radius:12px}.qa-panel h3{margin-top:0}.qa-list{padding-right:20px;margin:8px 0}.qa-list li{margin:6px 0}.qa-error{color:#b42318}.qa-warn{color:#9a6700}.qa-ok{color:#067647}.module-output{width:100%;min-height:180px;direction:rtl}.revision-list{max-height:240px;overflow:auto}.revision-item{padding:9px;border-bottom:1px solid var(--line,#ddd);display:flex;justify-content:space-between;gap:10px;align-items:center}.module-hidden{display:none!important}.module-controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}@media print{.module-workflow,.module-controls,.qa-panel .btn{display:none!important}}
+
+/* Refined workflow navigation */
+.module-workflow{position:relative;max-width:1260px;margin:22px auto 16px;padding:24px 26px;border:1px solid #dfe7e5;border-radius:22px;background:linear-gradient(145deg,#fffefa 0%,#f4f7f4 100%);box-shadow:0 12px 32px rgba(27,61,65,.07);overflow:hidden}
+.module-workflow:before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,var(--theme-primary),var(--theme-accent),#d6b27a)}
+.workflow-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin-bottom:18px}
+.workflow-kicker{display:inline-flex;align-items:center;gap:7px;color:var(--theme-primary);font-size:11px;font-weight:800;letter-spacing:.04em;margin-bottom:7px}
+.workflow-kicker:before{content:"";width:20px;height:2px;background:var(--theme-accent);border-radius:4px}
+.module-workflow h3{font-size:21px;color:var(--theme-primary);margin:0 0 6px}
+.module-workflow>.sub{max-width:760px;line-height:1.9;margin:0;color:#65777a}
+.module-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin:18px 0}
+.module-choice{position:relative;display:flex;align-items:flex-start;gap:12px;min-height:82px;padding:15px 14px;border:1px solid #e0e7e4;border-radius:15px;background:#fff;cursor:pointer;transition:border-color .18s,box-shadow .18s,transform .18s}
+.module-choice:hover{border-color:#9bb8ae;box-shadow:0 7px 18px rgba(26,67,80,.08);transform:translateY(-1px)}
+.module-choice:has(input:checked){border-color:var(--theme-primary);background:linear-gradient(145deg,#f5faf7,#fff);box-shadow:inset 0 0 0 1px rgba(26,67,80,.08)}
+.module-choice input{width:17px;height:17px;accent-color:var(--theme-primary);flex:0 0 auto;margin:3px 0 0}
+.module-choice b{display:block;color:#264b4d;font-size:14px;margin-bottom:4px}
+.module-choice small{display:block;color:#758487;font-size:11px;line-height:1.7}
+.module-status{padding:11px 13px;border-radius:12px;background:#eef3f0;border:1px solid #e0e9e4}
+.module-status b{font-size:12px;color:#34595a}
+.module-status select{border:1px solid #d1ded8;border-radius:9px;background:#fff;padding:7px 10px}
+.module-controls{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.module-controls .btn{border-radius:10px}
+.qa-panel{background:#fff;border-color:#e4eae7;border-radius:15px}
+.sticky{top:0;background:rgba(255,253,248,.96);backdrop-filter:blur(14px);border-bottom:1px solid #e3e9e5;box-shadow:0 7px 20px rgba(27,61,65,.07)}
+.stickyin{max-width:1260px;padding:12px 18px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.stepbtn{position:relative;display:flex;align-items:center;gap:11px;min-height:66px;padding:10px 13px;text-align:right;border:1px solid #e0e7e4;border-radius:14px;background:#fff;color:#52686a;transition:all .18s}
+.stepbtn:hover{border-color:#9bb8ae;transform:translateY(-1px);box-shadow:0 5px 14px rgba(26,67,80,.07)}
+.stepbtn .step-number{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border-radius:11px;background:#edf2ef;color:#466867;font-size:14px;font-weight:800}
+.stepbtn .step-copy{display:block;min-width:0;font-size:13px;font-weight:800;line-height:1.5}
+.stepbtn small{display:block;margin-top:2px;font-size:10px;font-weight:500;line-height:1.5;color:#829092}
+.stepbtn.active{background:linear-gradient(135deg,#214f50,#2f6963);border-color:#214f50;color:#fff;outline:0;box-shadow:0 7px 18px rgba(33,79,80,.2)}
+.stepbtn.active .step-number{background:rgba(255,255,255,.17);color:#fff}
+.stepbtn.active small{color:#d8e9e4}
+.stepbtn.done{background:#f1f7f2;border-color:#d6e5d9;color:#2c6250}
+.stepbtn.done .step-number{background:#dcece0;color:#276a56}
+.progress{margin-top:10px;height:5px}
+.module-hidden{display:none!important}
+@media(max-width:760px){.module-workflow{margin:14px 12px;padding:19px 15px;border-radius:17px}.module-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.module-choice{min-height:76px;padding:12px 10px}.steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.stepbtn{min-height:60px;padding:8px}.stepbtn .step-number{width:29px;height:29px;flex-basis:29px;border-radius:9px}.stepbtn .step-copy{font-size:11px}.stepbtn small{font-size:9px}}
+@media(max-width:430px){.module-grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.stepbtn{gap:7px}.workflow-heading{display:block}}
+
 </style>
 </head>
 <body>
@@ -284,12 +324,12 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 </header>
 <section class="module-workflow" id="moduleWorkflow" aria-labelledby="moduleWorkflowTitle"><h3 id="moduleWorkflowTitle">مسیر کاری ماژولار پروژه</h3><p class="sub">ماژول‌های موردنیاز را انتخاب کنید. ایده و اطلاعات پایه همیشه در هسته پروژه باقی می‌ماند؛ سایر بخش‌ها مستقل‌اند و می‌توانید بدون تکمیل همه مراحل، خروجی همان بخش را بگیرید.</p><div class="module-grid"><label class="module-choice"><input type="checkbox" data-module="idea" checked disabled><span><b>ایده و شناخت</b><small>تعریف مسئله، نیاز، مخاطب و درخواست</small></span></label><label class="module-choice"><input type="checkbox" data-module="feasibility" checked><span><b>طرح و امکان‌سنجی</b><small>راهکار، دامنه، منابع، هزینه، ریسک و امکان‌پذیری</small></span></label><label class="module-choice"><input type="checkbox" data-module="proposal" checked><span><b>پروپوزال و اقناع</b><small>ارزش پیشنهادی، توانمندی، شواهد و سند نهایی</small></span></label><label class="module-choice"><input type="checkbox" data-module="planning" checked><span><b>برنامه اجرایی</b><small>زمان‌بندی، تحویل‌دادنی، RACI و KPI</small></span></label><label class="module-choice"><input type="checkbox" data-module="contract"><span><b>توافق و قرارداد</b><small>طرفین، تعهدات، پرداخت، مالکیت و خاتمه</small></span></label><label class="module-choice"><input type="checkbox" data-module="execution"><span><b>مدیریت اجرا</b><small>آغاز، کنترل تغییر، گزارش و ارزیابی</small></span></label></div><div class="module-status"><b>وضعیت ماژول فعال:</b><select id="moduleStatusSelect"><option value="not_started">شروع نشده</option><option value="in_progress">در حال انجام</option><option value="draft">پیش‌نویس</option><option value="review">در حال بازبینی</option><option value="approved">تأییدشده</option><option value="on_hold">متوقف موقت</option><option value="archived">بایگانی</option></select><span id="moduleStatusHint" class="hint">وضعیت مستقل هر ماژول در پرونده ذخیره می‌شود.</span></div><div class="module-controls"><button class="btn secondary" type="button" onclick="generateActiveModulePrompt()">ساخت پرامپت ماژول جاری</button><button class="btn secondary" type="button" onclick="generateSelectedModulesPrompt()">ساخت پرامپت ترکیبی ماژول‌های انتخاب‌شده</button><button class="btn ghost" type="button" onclick="runProjectQA()">اجرای کنترل کیفیت</button></div><div class="qa-panel" id="qaPanel" aria-live="polite"><h3>کنترل کیفیت و خلأهای اطلاعاتی</h3><p class="sub">پس از ورود اطلاعات، کنترل‌های ساختاری و قواعدی در همین مرورگر اجرا می‌شوند. این کنترل‌ها جایگزین راستی‌آزمایی انسانی یا تحلیل تخصصی حقوقی/مالی نیستند.</p><div id="qaResults">برای مشاهده گزارش، «اجرای کنترل کیفیت» را انتخاب کنید.</div></div></section>\n<nav class="sticky"><div class="stickyin">
  <div class="steps">
-  <button class="stepbtn active" data-step="0" onclick="go(0)">۱. ایده و تشخیص<small>Idea · Need · Audience</small></button>
-  <button class="stepbtn" data-step="1" onclick="go(1)">۲. طرح و امکان‌سنجی<small>Plan · Scope · Feasibility</small></button>
-  <button class="stepbtn" data-step="2" onclick="go(2)">۳. پروپوزال و اقناع<small>Proposal · Value · Ask</small></button>
-  <button class="stepbtn" data-step="3" onclick="go(3)">۴. برنامه اجرایی<small>Execution · Readiness</small></button>
-  <button class="stepbtn" data-step="4" onclick="go(4)">۵. توافق و قرارداد<small>Agreement · Contract</small></button>
-  <button class="stepbtn" data-step="5" onclick="go(5)">۶. شروع و مدیریت<small>Launch · Governance</small></button>
+  <button type="button" class="stepbtn active" data-step="0" onclick="go(0)"><span class="step-number">۱</span><span class="step-copy">ایده و تشخیص<small>Idea · Need · Audience</small></span></button>
+  <button type="button" class="stepbtn" data-step="1" onclick="go(1)"><span class="step-number">۲</span><span class="step-copy">طرح و امکان‌سنجی<small>Plan · Scope · Feasibility</small></span></button>
+  <button type="button" class="stepbtn" data-step="2" onclick="go(2)"><span class="step-number">۳</span><span class="step-copy">پروپوزال و اقناع<small>Proposal · Value · Ask</small></span></button>
+  <button type="button" class="stepbtn" data-step="3" onclick="go(3)"><span class="step-number">۴</span><span class="step-copy">برنامه اجرایی<small>Execution · Readiness</small></span></button>
+  <button type="button" class="stepbtn" data-step="4" onclick="go(4)"><span class="step-number">۵</span><span class="step-copy">توافق و قرارداد<small>Agreement · Contract</small></span></button>
+  <button type="button" class="stepbtn" data-step="5" onclick="go(5)"><span class="step-number">۶</span><span class="step-copy">شروع و مدیریت<small>Launch · Governance</small></span></button>
  </div><div class="progress" role="progressbar" aria-label="پیشرفت تکمیل فرم" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progress"></span></div>
 </div></nav>
 
@@ -621,7 +661,7 @@ function renderLive(){
 }
 function quickOk(x){let map={'عنوان و ایده':['title','idea'],'مسئله و ضرورت':['problem','consequence'],'مخاطب و تصمیم‌گیرنده':['audience','audienceType'],'هدف و درخواست مشخص':['ask'],'راهکار و محدوده':['solution','inScope'],'روش، زمان و منابع':['method','duration','resources'],'شواهد و ریسک':['evidence','risks'],'خروجی و شاخص موفقیت':['deliverables','kpis']};return map[x].some(k=>get(k))}
 function update(){renderLive()}
-function go(i){state.step=Math.max(0,Math.min(5,i));$$('.stage').forEach((e,j)=>e.classList.toggle('hidden',j!==state.step));$('#outputPanel').classList.add('hidden');$('#nextBtn').textContent=state.step===5?'تولید پرامپت جامع':'مرحله بعد';if(state.step===1)ensureSpecial();renderLive();window.scrollTo({top:0,behavior:'smooth'})}
+function go(i){state.step=Math.max(0,Math.min(5,i));$('.stage').forEach((e,j)=>e.classList.toggle('hidden',j!==state.step));$('#outputPanel').classList.add('hidden');$('#nextBtn').textContent=state.step===5?'تولید پرامپت جامع':'مرحله بعد';if(state.step===1)ensureSpecial();renderLive();}
 function prev(){if(state.step>0)go(state.step-1)}
 function next(){if(state.step<5){go(state.step+1)}else generatePrompt()}
 function getEmbeddedFontCSS(){
@@ -800,11 +840,13 @@ function exportData(){
 }
 function importData(ev){
  const file=ev.target.files?.[0];if(!file)return;
- if(file.size>5*1024*1024){alert('حجم فایل بیش از ۵ مگابایت است.');ev.target.value='';return;}
+ if(file.size>10*1024*1024){alert('حجم فایل بیش از ۱۰ مگابایت است.');ev.target.value='';return;}
  const reader=new FileReader();
  reader.onload=()=>{
   try{
-   const parsed=JSON.parse(reader.result);
+   const rawText=String(reader.result||'').replace(/^\\uFEFF/,'').trim();
+   if(!rawText)throw new Error('فایل خالی است یا محتوای متنی ندارد.');
+   const parsed=JSON.parse(rawText);
    const project=normalizeProjectData(parsed);
    const hasCurrent=filledCount()>0||Object.values(state.specialValues).some(v=>String(v||'').trim())||group('goal').length>0||checks().length>0;
    if(hasCurrent&&!confirm('اطلاعات فایل JSON جایگزین اطلاعات فعلی این فرم می‌شود. برای جلوگیری از حذف اطلاعات فعلی، ابتدا از آن خروجی JSON بگیرید. آیا از جایگزینی مطمئن هستید؟'))return;
@@ -815,7 +857,7 @@ function importData(ev){
   finally{ev.target.value='';}
  };
  reader.onerror=()=>{alert('خواندن فایل ممکن نشد.');ev.target.value='';};
- reader.readAsText(file);
+ reader.readAsText(file,'UTF-8');
 }
 
 document.addEventListener('input',e=>{if(e.target.matches('[data-k]'))update()});document.addEventListener('change',e=>{if(e.target.matches('[data-k],[data-group],[data-q]')){if(e.target.matches('[data-k]')&&state.step===0)ensureSpecial();update()}});
@@ -1345,8 +1387,8 @@ normalizeProjectData=function(data){
  // Legacy field aliases from early exports.
  const aliases={projectTitle:'title',projectIdea:'idea',problemStatement:'problem',targetAudience:'audience',request:'ask',projectDuration:'duration'};
  Object.entries(aliases).forEach(([oldKey,newKey])=>{if(!obj[newKey]&&typeof obj[oldKey]==='string')obj[newKey]=obj[oldKey]});
- if(obj.moduleSelection!==undefined&&(!obj.moduleSelection||typeof obj.moduleSelection!=='object'||Array.isArray(obj.moduleSelection)))throw new Error('ساختار انتخاب ماژول‌ها معتبر نیست.');
- if(obj.moduleStatus!==undefined&&(!obj.moduleStatus||typeof obj.moduleStatus!=='object'||Array.isArray(obj.moduleStatus)))throw new Error('ساختار وضعیت ماژول‌ها معتبر نیست.');
+ if(obj.moduleSelection!==undefined&&(!obj.moduleSelection||typeof obj.moduleSelection!=='object'||Array.isArray(obj.moduleSelection)||Object.entries(obj.moduleSelection).some(([k,v])=>!Object.prototype.hasOwnProperty.call(PS4_MODULES,k)||typeof v!=='boolean')))throw new Error('ساختار انتخاب ماژول‌ها معتبر نیست.');
+ if(obj.moduleStatus!==undefined&&(!obj.moduleStatus||typeof obj.moduleStatus!=='object'||Array.isArray(obj.moduleStatus)||Object.entries(obj.moduleStatus).some(([k,v])=>!Object.prototype.hasOwnProperty.call(PS4_MODULES,k)||!Object.prototype.hasOwnProperty.call(PS4_STATUS_LABEL,v))))throw new Error('ساختار وضعیت ماژول‌ها معتبر نیست.');
  return obj;
 };
 const ps4OldExport=exportData;
