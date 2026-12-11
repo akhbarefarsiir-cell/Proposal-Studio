@@ -308,6 +308,30 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 @media(min-width:901px){.top{padding-top:20px;padding-bottom:22px}.top h1{margin:4px 0;font-size:clamp(22px,2.4vw,30px)}.top .note{margin:8px 0;padding:7px 11px}.top>p:not(.note):not(.data-transfer-help){font-size:12px;line-height:1.55}.top-actions{margin-top:10px}.redesigned-tools{max-width:1000px}.workspace-primary{gap:8px}}
 @media(max-width:700px){.workspace-primary{align-items:stretch}.workspace-primary>.btn{flex:1 1 42%}.template-picker{width:100%}.template-picker select{flex:1;min-width:120px}.workspace-more-actions .btn{flex:1 1 44%}.workspace-help{line-height:1.6}}
 
+
+/* Compact six-stage navigation: low height, clear active state, usable on touch screens */
+.stickyin{padding:6px 12px 5px}
+.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;align-items:stretch}
+.stepbtn{min-width:0;min-height:40px;height:40px;padding:5px 8px;gap:7px;border-radius:9px;display:flex;align-items:center;justify-content:flex-start;font-size:12px;line-height:1.35;white-space:nowrap;overflow:hidden}
+.stepbtn .step-number{width:24px;height:24px;min-width:24px;flex:0 0 24px;border-radius:7px;font-size:11px}
+.stepbtn .step-copy{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px}
+.stepbtn .step-copy small{display:none!important}
+.stepbtn.active{border-color:var(--brand2,#6574d8);background:#eef0ff;color:#29388f;box-shadow:inset 0 0 0 1px rgba(57,73,171,.14)}
+.stepbtn.done{background:#edf7f2;color:#087e5b}
+.progress{height:3px;margin-top:5px}
+.sticky{z-index:30}
+.stepbtn:focus-visible{outline:2px solid #6574d8;outline-offset:1px}
+@media(max-width:900px){
+ .stickyin{padding:6px 10px 5px}
+ .steps{display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;padding:1px 0 4px;scroll-snap-type:x proximity}
+ .stepbtn{flex:0 0 auto;min-width:128px;max-width:160px;scroll-snap-align:start}
+}
+@media(max-width:520px){
+ .stepbtn{min-width:116px;height:38px;min-height:38px;padding:4px 7px}
+ .stepbtn .step-copy{font-size:10px}
+ .stickyin{padding-inline:8px}
+}
+
 </style>
 </head>
 <body>
@@ -1431,8 +1455,8 @@ exportData=function(){
 };
 const ps4OldGo=go;
 go=function(i){ps4OldGo(i);ps4SetActiveModuleFromStep(state.step);const s=document.getElementById('moduleStatusSelect');if(s)s.value=ps4.status[ps4.activeModule]||'not_started';};
-next=function(){const active=ps4ActiveModules().map(ps4StageForModule).sort((a,b)=>a-b),idx=active.indexOf(state.step);if(idx>=0&&idx<active.length-1)ps4Go(active[idx+1]);else if(state.step!==5&&active.includes(5))ps4Go(5);else generatePrompt()};
-prev=function(){const active=ps4ActiveModules().map(ps4StageForModule).sort((a,b)=>a-b),idx=active.indexOf(state.step);if(idx>0)ps4Go(active[idx-1]);};
+next=function(){if(state.step<5)ps4Go(state.step+1);else generatePrompt()};
+prev=function(){if(state.step>0)ps4Go(state.step-1);};
 document.addEventListener('change',e=>{
  if(e.target.matches('[data-module]')){const m=e.target.dataset.module;if(m!=='idea'){ps4.selected[m]=e.target.checked;ps4ApplyVisibility();if(!ps4.selected[m]&&PS4_MODULES[m].steps.includes(state.step))ps4Go(0);}}
  if(e.target.id==='moduleStatusSelect')ps4StatusChanged(e.target.value);
