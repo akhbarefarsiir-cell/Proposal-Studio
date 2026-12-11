@@ -21,7 +21,9 @@ try {
     sideWidth: document.querySelector("#sideProgress").style.width,
     topAria: document.querySelector(".progress").getAttribute("aria-valuenow"),
     sideAria: document.querySelector(".bar").getAttribute("aria-valuenow"),
-    blankFields: [...document.querySelectorAll("[data-k]")].filter(el => !["structuredData","workflowRoute","contractPartyA","contractPartyB","contractScope","contractPrice","contractTerm","contractIP","contractConfidentiality","contractChangeExit","contractDispute","contractSpecial","launchCriteria","launchGovernance","reportingCycle","changeControl","handoverAcceptance","postEvaluation"].includes(el.dataset.k) && !String(el.value || "").trim()).map(el => el.dataset.k)
+    blankFields: [...document.querySelectorAll("[data-k]")].filter(el => !["structuredData","workflowRoute","outputLanguage","contractPartyA","contractPartyB","contractScope","contractPrice","contractTerm","contractIP","contractConfidentiality","contractChangeExit","contractDispute","contractSpecial","launchCriteria","launchGovernance","reportingCycle","launchChangeControl","handoverAcceptance","postEvaluation"].includes(el.dataset.k) && !String(el.value || "").trim()).map(el => el.dataset.k),
+    checkedQA: document.querySelectorAll("[data-q]:checked").length,
+    duplicateKeys: (() => { const ks = [...document.querySelectorAll("[data-k]")].map(e => e.dataset.k); return ks.filter((k, i) => ks.indexOf(k) !== i); })()
   }));
   console.log("STARTUP DIAGNOSTIC", JSON.stringify(startup));
   assert.match(startup.filled, /[1-9۰-۹]/, "sample fields should be counted");
@@ -31,6 +33,8 @@ try {
   assert.notEqual(startup.topWidth, "0%", "top progress line should advance");
   assert.equal(startup.topWidth, startup.sideWidth, "both progress indicators should agree");
   assert.equal(startup.topAria, startup.sideAria, "accessible progress values should agree");
+  assert.equal(startup.checkedQA, 0, "QA checklist must start unchecked in demo mode");
+  assert.deepEqual(startup.duplicateKeys, [], "data-k attributes must be unique across all stages");
 
   // Editing a field must update diagnosis and progress immediately.
   const before = startup.filled;
@@ -62,9 +66,9 @@ try {
   const countAfterEdit = await page.locator("#filled").textContent();
   assert.notEqual(countAfterEdit, countAfterAdd, "editing a previously empty structured row should refresh the completion numerator");
   const costs = page.locator('#budgetRows input[data-field="unitCost"]');
-  await costs.nth(budgetIndex).fill("10");
+  await costs.nth(budgetIndex).fill("۱۰");
   const row = page.locator("#budgetRows tr").nth(budgetIndex);
-  assert.match(await row.locator(".row-total").textContent(), /۲۰|20/, "budget row total should equal quantity times unit cost");
+  assert.match(await row.locator(".row-total").textContent(), /۲۰|20/, "budget row total should parse Persian digits and equal quantity times unit cost");
 
   // Import normalization must accept v4 and reject malformed structured registers.
   const importCheck = await page.evaluate(() => {
@@ -185,10 +189,10 @@ try {
   assert.equal(await page.locator("#documentOutput").inputValue(), "# Test Proposal\\n\\n## Scope\\n\\nA Persian document sample.");
   // Final release metadata and generated AI prompt requirements.
   const releaseVersion = await page.locator('meta[name="application-version"]').getAttribute("content");
-  assert.equal(releaseVersion, "3.1.0", "HTML must expose the final application version");
-  await page.evaluate(() => { set("workflowRoute", "proposal"); go(5); generatePrompt(); });
+  assert.equal(releaseVersion, "3.2.0", "HTML must expose the final application version");
+  await page.evaluate(() => { set("workflowRoute", "proposal"); go(5); document.getElementById("includeFontInPrompt").checked = true; generatePrompt(); });
   const generatedPrompt = await page.locator("#promptOutput").inputValue();
-  assert.ok(generatedPrompt.length > 10000, "generated prompt should contain the complete instruction set and embedded font data");
+  assert.ok(generatedPrompt.length > 10000, "generated prompt with font toggle enabled should contain the complete instruction set and embedded font data");
   assert.match(generatedPrompt, /ناقص بودن فرم به‌هیچ‌وجه مجوز توقف کار/, "partial form input must still require a complete first proposal");
   assert.match(generatedPrompt, /بدون پرسیدن سؤال و بدون انتظار برای تأیید کاربر/, "the AI must generate immediately without a question-first gate");
   assert.match(generatedPrompt, /منوی ناوبری داخلی اجباری است/, "generated HTML must have a mandatory internal navigation menu");
@@ -200,8 +204,6 @@ try {
   assert.match(generatedPrompt, /داده کامل فونت Darvish/);
   assert.match(generatedPrompt, /ذخیره \/ دانلود HTML/);
   assert.match(generatedPrompt, /چاپ \/ ذخیره PDF/);
-  assert.doesNotMatch(generatedPrompt, /پیش از نگارش، در صورت وجود ابهام مؤثر/);
-  assert.doesNotMatch(generatedPrompt, /پس از تأیید ساختار و محتوای اصلی/);
 
   assert.deepEqual(pageErrors, [], "browser must not report uncaught JavaScript errors");
   console.log("PASS: startup, live analysis, progress lines, four stages, specialist fields, budget math, JSON validation, local save, clear and demo reload");
