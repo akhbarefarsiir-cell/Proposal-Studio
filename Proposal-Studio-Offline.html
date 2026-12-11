@@ -285,6 +285,29 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 @media(max-width:760px){.module-workflow{margin:14px 12px;padding:19px 15px;border-radius:17px}.module-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.module-choice{min-height:76px;padding:12px 10px}.steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.stepbtn{min-height:60px;padding:8px}.stepbtn .step-number{width:29px;height:29px;flex-basis:29px;border-radius:9px}.stepbtn .step-copy{font-size:11px}.stepbtn small{font-size:9px}}
 @media(max-width:430px){.module-grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.stepbtn{gap:7px}.workflow-heading{display:block}}
 
+
+/* Compact workspace toolbar and dependable stage navigation */
+.redesigned-tools{display:flex;flex-direction:column;gap:9px;margin-top:14px;padding:12px 14px;border:1px solid rgba(255,255,255,.22);border-radius:14px;background:rgba(9,20,58,.22)}
+.workspace-primary{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.workspace-primary>.btn{min-height:38px;padding:7px 13px}
+.template-picker{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:4px 7px;border:1px solid rgba(255,255,255,.24);border-radius:10px;background:rgba(255,255,255,.08);font-size:12px}
+.template-picker select{min-width:175px;max-width:230px;padding:7px 9px;border:1px solid #dce2f4;border-radius:8px;background:#fff;color:#27356e;font:inherit}
+.template-picker .btn{padding:7px 11px}
+.workspace-more{border-top:1px solid rgba(255,255,255,.2);padding-top:7px}
+.workspace-more summary{cursor:pointer;list-style:none;font-size:12px;font-weight:700;color:#fff;display:flex;align-items:center;gap:9px}
+.workspace-more summary::-webkit-details-marker{display:none}
+.workspace-more summary:after{content:"＋";font-size:15px;margin-right:auto}
+.workspace-more[open] summary:after{content:"−"}
+.workspace-more summary span{font-weight:400;opacity:.76}
+.workspace-more-actions{display:flex;gap:7px;flex-wrap:wrap;padding-top:9px}
+.workspace-more-actions .btn{padding:6px 10px;font-size:12px}
+.workspace-help{margin:0!important;color:#e4e9ff!important;font-size:10px!important;opacity:.9}
+.workspace-more .btn.danger{background:#fff1f0;color:#a52a21;border-color:#ffd2ce}
+.stepbtn{cursor:pointer;pointer-events:auto;position:relative;z-index:1}
+.stepbtn:focus-visible{outline:3px solid #7180dd;outline-offset:2px}
+@media(min-width:901px){.top{padding-top:20px;padding-bottom:22px}.top h1{margin:4px 0;font-size:clamp(22px,2.4vw,30px)}.top .note{margin:8px 0;padding:7px 11px}.top>p:not(.note):not(.data-transfer-help){font-size:12px;line-height:1.55}.top-actions{margin-top:10px}.redesigned-tools{max-width:1000px}.workspace-primary{gap:8px}}
+@media(max-width:700px){.workspace-primary{align-items:stretch}.workspace-primary>.btn{flex:1 1 42%}.template-picker{width:100%}.template-picker select{flex:1;min-width:120px}.workspace-more-actions .btn{flex:1 1 44%}.workspace-help{line-height:1.6}}
+
 </style>
 </head>
 <body>
@@ -303,33 +326,35 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
  <p class="data-transfer-help">برای ادامه کار در دستگاه یا مرورگر دیگر، ابتدا «دانلود فایل پشتیبان JSON» را بزنید. در فرم دیگر، فایل را با «ورود اطلاعات از فایل JSON» انتخاب کنید؛ پاسخ‌ها و مسیرهای تخصصی شما بازیابی می‌شوند.</p>
 
  <div class="demo-ribbon"><strong>حالت نمونه:</strong> این نسخه با یک پروژه فرضی و داده‌های کاملاً ساختگی بارگذاری می‌شود تا تمام بخش‌ها، جدول‌ها و مسیرهای تخصصی قابل مشاهده و آزمایش باشند. ارقام، نام‌ها، نتایج و زمان‌ها واقعی نیستند؛ پیش از استفاده رسمی آن‌ها را جایگزین کنید.</div>
- <div class="workspace-tools">
-  <button class="btn secondary" onclick="loadDemoData()">بارگذاری مجدد داده نمونه</button>
-  <button class="btn ghost" onclick="clearProject()">پاک‌سازی و شروع خالی</button>
-  <button class="btn ghost" onclick="saveLocalProject()">ذخیره در کتابخانه محلی</button>
-  <button class="btn ghost" onclick="saveProjectVersion()">ثبت نسخه جدید</button>
-  <button class="btn ghost" onclick="openProjectLibrary()">کتابخانه و نسخه‌ها</button>
-  <select id="templateSelect" class="template-select" aria-label="قالب آغازین">
-   <option value="">قالب آغازین را انتخاب کنید…</option>
-   <option value="technical">پیشنهاد فنی و مالی</option>
-   <option value="project">پروپوزال پروژه</option>
-   <option value="feasibility">مطالعه امکان‌سنجی</option>
-   <option value="partnership">پیشنهاد همکاری</option>
-  </select>
-  <button class="btn ghost" onclick="applySelectedTemplate()">اعمال قالب</button>
-  <button class="btn ghost" onclick="exportAIHandoff()">خروجی بسته انتقال به AI</button>
+ <div class="workspace-tools redesigned-tools" aria-label="ابزارهای پروژه">
+  <div class="workspace-primary">
+   <button class="btn secondary" type="button" onclick="saveLocalProject()" title="ذخیره وضعیت فعلی پروژه در همین مرورگر">ذخیره پروژه</button>
+   <button class="btn ghost" type="button" onclick="openProjectLibrary()">کتابخانه و نسخه‌ها</button>
+   <label class="template-picker"><span>شروع از قالب</span><select id="templateSelect" aria-label="انتخاب قالب آغازین">
+    <option value="">انتخاب قالب…</option><option value="technical">پیشنهاد فنی و مالی</option><option value="project">پروپوزال پروژه</option><option value="feasibility">مطالعه امکان‌سنجی</option><option value="partnership">پیشنهاد همکاری</option>
+   </select><button class="btn secondary" type="button" onclick="applySelectedTemplate()">اعمال</button></label>
+  </div>
+  <details class="workspace-more"><summary>ابزارهای بیشتر <span>نسخه‌برداری، نمونه و انتقال اطلاعات</span></summary>
+   <div class="workspace-more-actions">
+    <button class="btn ghost" type="button" onclick="saveProjectVersion()" title="ثبت یک نقطه بازیابی از وضعیت فعلی پروژه">ثبت نسخه بازیابی</button>
+    <button class="btn ghost" type="button" onclick="loadDemoData()">بارگذاری داده نمونه</button>
+    <button class="btn danger" type="button" onclick="clearProject()">پاک‌سازی و شروع خالی</button>
+    <button class="btn ghost" type="button" onclick="exportAIHandoff()">خروجی بسته انتقال به AI</button>
+   </div>
+  </details>
+  <p class="workspace-help">ذخیره پروژه برای نگهداری و ادامه کار است؛ «ثبت نسخه بازیابی» یک نقطه بازگشت از وضعیت فعلی می‌سازد.</p>
  </div>
  <textarea data-k="structuredData" class="hidden" aria-hidden="true"></textarea>
 
 </header>
-<section class="module-workflow" id="moduleWorkflow" aria-labelledby="moduleWorkflowTitle"><div class="workflow-heading"><div><span class="workflow-kicker">PROJECT WORKFLOW</span><h3 id="moduleWorkflowTitle">مسیر کاری ماژولار پروژه</h3><p class="sub">مسیر متناسب با نیازتان را انتخاب کنید؛ لازم نیست همه مراحل را طی کنید. اطلاعات پایه و ایده در تمام بخش‌ها مشترک می‌ماند.</p></div></div><div class="module-grid"><label class="module-choice"><input type="checkbox" data-module="idea" checked disabled><span><b>ایده و شناخت</b><small>تعریف مسئله، نیاز، مخاطب و درخواست</small></span></label><label class="module-choice"><input type="checkbox" data-module="feasibility" checked><span><b>طرح و امکان‌سنجی</b><small>راهکار، دامنه، منابع، هزینه، ریسک و امکان‌پذیری</small></span></label><label class="module-choice"><input type="checkbox" data-module="proposal" checked><span><b>پروپوزال و اقناع</b><small>ارزش پیشنهادی، توانمندی، شواهد و سند نهایی</small></span></label><label class="module-choice"><input type="checkbox" data-module="planning" checked><span><b>برنامه اجرایی</b><small>زمان‌بندی، تحویل‌دادنی، RACI و KPI</small></span></label><label class="module-choice"><input type="checkbox" data-module="contract"><span><b>توافق و قرارداد</b><small>طرفین، تعهدات، پرداخت، مالکیت و خاتمه</small></span></label><label class="module-choice"><input type="checkbox" data-module="execution"><span><b>مدیریت اجرا</b><small>آغاز، کنترل تغییر، گزارش و ارزیابی</small></span></label></div><div class="module-status"><b>وضعیت ماژول فعال:</b><select id="moduleStatusSelect"><option value="not_started">شروع نشده</option><option value="in_progress">در حال انجام</option><option value="draft">پیش‌نویس</option><option value="review">در حال بازبینی</option><option value="approved">تأییدشده</option><option value="on_hold">متوقف موقت</option><option value="archived">بایگانی</option></select><span id="moduleStatusHint" class="hint">وضعیت مستقل هر ماژول در پرونده ذخیره می‌شود.</span></div><div class="module-controls"><button class="btn secondary" type="button" onclick="generateActiveModulePrompt()">ساخت پرامپت ماژول جاری</button><button class="btn secondary" type="button" onclick="generateSelectedModulesPrompt()">ساخت پرامپت ترکیبی ماژول‌های انتخاب‌شده</button><button class="btn ghost" type="button" onclick="runProjectQA()">اجرای کنترل کیفیت</button></div><div class="qa-panel" id="qaPanel" aria-live="polite"><h3>کنترل کیفیت و خلأهای اطلاعاتی</h3><p class="sub">پس از ورود اطلاعات، کنترل‌های ساختاری و قواعدی در همین مرورگر اجرا می‌شوند. این کنترل‌ها جایگزین راستی‌آزمایی انسانی یا تحلیل تخصصی حقوقی/مالی نیستند.</p><div id="qaResults">برای مشاهده گزارش، «اجرای کنترل کیفیت» را انتخاب کنید.</div></div></section>\n<nav class="sticky"><div class="stickyin">
+\n<nav class="sticky"><div class="stickyin">
  <div class="steps">
-  <button type="button" class="stepbtn active" data-step="0" onclick="go(0)"><span class="step-number">۱</span><span class="step-copy">ایده و تشخیص<small>Idea · Need · Audience</small></span></button>
-  <button type="button" class="stepbtn" data-step="1" onclick="go(1)"><span class="step-number">۲</span><span class="step-copy">طرح و امکان‌سنجی<small>Plan · Scope · Feasibility</small></span></button>
-  <button type="button" class="stepbtn" data-step="2" onclick="go(2)"><span class="step-number">۳</span><span class="step-copy">پروپوزال و اقناع<small>Proposal · Value · Ask</small></span></button>
-  <button type="button" class="stepbtn" data-step="3" onclick="go(3)"><span class="step-number">۴</span><span class="step-copy">برنامه اجرایی<small>Execution · Readiness</small></span></button>
-  <button type="button" class="stepbtn" data-step="4" onclick="go(4)"><span class="step-number">۵</span><span class="step-copy">توافق و قرارداد<small>Agreement · Contract</small></span></button>
-  <button type="button" class="stepbtn" data-step="5" onclick="go(5)"><span class="step-number">۶</span><span class="step-copy">شروع و مدیریت<small>Launch · Governance</small></span></button>
+  <button type="button" class="stepbtn active" data-step="0" onclick="ps4Go(0)"><span class="step-number">۱</span><span class="step-copy">ایده و تشخیص<small>Idea · Need · Audience</small></span></button>
+  <button type="button" class="stepbtn" data-step="1" onclick="ps4Go(1)"><span class="step-number">۲</span><span class="step-copy">طرح و امکان‌سنجی<small>Plan · Scope · Feasibility</small></span></button>
+  <button type="button" class="stepbtn" data-step="2" onclick="ps4Go(2)"><span class="step-number">۳</span><span class="step-copy">پروپوزال و اقناع<small>Proposal · Value · Ask</small></span></button>
+  <button type="button" class="stepbtn" data-step="3" onclick="ps4Go(3)"><span class="step-number">۴</span><span class="step-copy">برنامه اجرایی<small>Execution · Readiness</small></span></button>
+  <button type="button" class="stepbtn" data-step="4" onclick="ps4Go(4)"><span class="step-number">۵</span><span class="step-copy">توافق و قرارداد<small>Agreement · Contract</small></span></button>
+  <button type="button" class="stepbtn" data-step="5" onclick="ps4Go(5)"><span class="step-number">۶</span><span class="step-copy">شروع و مدیریت<small>Launch · Governance</small></span></button>
  </div><div class="progress" role="progressbar" aria-label="پیشرفت تکمیل فرم" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progress"></span></div>
 </div></nav>
 
@@ -532,7 +557,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
  <textarea id="promptOutput" class="prompt" readonly></textarea>
  <hr><h2>ویرایش و دریافت سند نهایی</h2><p class="sub">متن سند تولیدشده توسط هوش مصنوعی را اینجا جای‌گذاری و ویرایش کنید. هر چهار قالب از همین متن واحد تولید می‌شوند.</p><div class="field"><label for="documentTypeSelect">سند مستقل برای ویرایش و خروجی</label><select id="documentTypeSelect" onchange="changeDocumentType(this.value)"><option value="idea-brief">01 · Idea Brief — خلاصه ایده</option><option value="discovery-report">02 · Discovery Report — گزارش شناخت</option><option value="concept-design">03 · Concept Design — طراحی مفهوم</option><option value="feasibility-report">04 · Feasibility Report — امکان‌سنجی</option><option value="proposal">05 · Proposal — پروپوزال</option><option value="execution-plan">06 · Execution Plan — برنامه اجرایی</option><option value="project-readiness">07 · Project Readiness — آمادگی اجرا</option><option value="draft-contract">08 · Draft Contract — پیش‌نویس قرارداد</option><option value="agreement-annexes">09 · Agreement Annexes — پیوست‌های توافق</option><option value="project-management-kit">10 · Project Management Kit — بسته مدیریت پروژه</option><option value="final-dossier" selected>11 · Final Project Dossier — پرونده نهایی</option></select></div>
 <textarea id="documentOutput" class="prompt" rows="24" placeholder="متن همین سند را از مدل هوش مصنوعی اینجا قرار دهید یا ویرایش کنید..."></textarea><div class="actions"><button class="btn secondary" onclick="exportDocumentHTML()">دانلود HTML</button><button class="btn secondary" onclick="exportDocumentPDF()">چاپ / ذخیره PDF</button><button class="btn secondary" onclick="exportDocumentDOCX()">دانلود Word (.docx)</button><button class="btn secondary" onclick="exportDocumentTXT()">دانلود TXT</button></div><div class="module-controls"><button class="btn secondary" type="button" onclick="saveDocumentRevision()">ثبت نسخه سند فعلی</button><button class="btn ghost" type="button" onclick="showDocumentRevisions()">تاریخچه نسخه‌های سند</button></div><div id="documentRevisionPanel" class="qa-panel hidden"><h3>تاریخچه نسخه‌های اسناد</h3><div id="documentRevisionList" class="revision-list"></div></div><div class="note warning">PDF از پنجره چاپ مرورگر ساخته می‌شود. برای حفظ نسخه‌های مختلف سند، پیش از جای‌گذاری متن جدید «ثبت نسخه جدید» را بزنید.</div>
- <div class="actions"><button class="btn" onclick="copyPrompt()">کپی پرامپت جامع</button><div class="right"><button class="btn secondary" onclick="downloadPrompt()">دانلود TXT</button><button class="btn secondary" onclick="go(0)">بازگشت و اصلاح</button></div></div>
+ <div class="actions"><button class="btn" onclick="copyPrompt()">کپی پرامپت جامع</button><div class="right"><button class="btn secondary" onclick="downloadPrompt()">دانلود TXT</button><button class="btn secondary" onclick="ps4Go(0)">بازگشت و اصلاح</button></div></div>
  <div class="note">این فایل HTML کاملاً آفلاین است و خودش به مدل هوش مصنوعی وصل نمی‌شود. تحلیل تشخیصی، اعتبارسنجی، ذخیره محلی و تولید پرامپت در مرورگر انجام می‌شود؛ برای نگارش پروپوزال نهایی، پرامپت را در یک مدل هوش مصنوعی اجرا کنید.</div>
 </section>
 <div class="actions">
@@ -1277,14 +1302,20 @@ function ps4ActiveModules(){return Object.keys(PS4_MODULES).filter(m=>ps4.select
 function ps4SetActiveModuleFromStep(step){const m=Object.keys(PS4_MODULES).find(k=>PS4_MODULES[k].steps.includes(step));if(m){ps4.activeModule=m;const el=document.getElementById('moduleStatusSelect');if(el)el.value=ps4.status[m]||'not_started';}}
 function ps4ApplyVisibility(){
  document.querySelectorAll('[data-module]').forEach(el=>{const m=el.dataset.module;if(m!=='idea')el.checked=!!ps4.selected[m]});
- document.querySelectorAll('.stepbtn[data-step]').forEach(el=>{const m=Object.keys(PS4_MODULES).find(k=>PS4_MODULES[k].steps[0]===Number(el.dataset.step));el.classList.toggle('module-hidden',!!m&&m!=='idea'&&!ps4.selected[m])});
+ document.querySelectorAll('.stepbtn[data-step]').forEach(el=>el.classList.remove('module-hidden'));
  document.querySelectorAll('.stage[id^="stage"]').forEach(el=>{const step=Number(el.id.replace('stage',''));const m=Object.keys(PS4_MODULES).find(k=>PS4_MODULES[k].steps[0]===step);if(m&&m!=='idea')el.classList.toggle('module-hidden',!ps4.selected[m])});
 }
 function ps4Go(step){
- let target=Math.max(0,Math.min(5,step));
- const active=ps4ActiveModules().map(ps4StageForModule).sort((a,b)=>a-b);
- if(!active.includes(target))target=active.find(x=>x>target)??active.filter(x=>x<target).pop()??0;
- ps4SetActiveModuleFromStep(target);go(target);
+ const target=Math.max(0,Math.min(5,Number(step)||0));
+ const module=Object.keys(PS4_MODULES).find(k=>PS4_MODULES[k].steps.includes(target));
+ if(module&&module!=='idea'&&!ps4.selected[module]){
+  ps4.selected[module]=true;
+  const checkbox=document.querySelector('[data-module="'+module+'"]');
+  if(checkbox)checkbox.checked=true;
+  ps4ApplyVisibility();
+ }
+ ps4SetActiveModuleFromStep(target);
+ go(target);
 }
 function ps4StatusChanged(value){ps4.status[ps4.activeModule]=value;document.getElementById('moduleStatusHint').textContent=PS4_STATUS_LABEL[value]||value;saveLocalProject(false)}
 function ps4CollectData(){
