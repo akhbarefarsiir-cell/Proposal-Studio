@@ -585,7 +585,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
  <div class="note">این فایل HTML کاملاً آفلاین است و خودش به مدل هوش مصنوعی وصل نمی‌شود. تحلیل تشخیصی، اعتبارسنجی، ذخیره محلی و تولید پرامپت در مرورگر انجام می‌شود؛ برای نگارش پروپوزال نهایی، پرامپت را در یک مدل هوش مصنوعی اجرا کنید.</div>
 </section>
 <div class="actions">
- <button class="btn secondary" onclick="prev()">مرحله قبل</button>
+ <button class="btn secondary" id="prevStepBtn" onclick="prev()">مرحله قبل</button>
  <div class="right"><button class="btn" id="nextBtn" onclick="next()">مرحله بعد</button></div>
 </div>
 <div class="footer">Proposal Studio نسخه 4.0.0 · نسخه مستقل آفلاین · داده‌ها به اینترنت ارسال نمی‌شوند · کتابخانه و نسخه‌ها فقط در همین مرورگر ذخیره می‌شوند · برای انتقال بین دستگاه‌ها از فایل JSON استفاده کنید</div>
@@ -1329,8 +1329,17 @@ function ps4ApplyVisibility(){
  document.querySelectorAll('.stepbtn[data-step]').forEach(el=>el.classList.remove('module-hidden'));
  document.querySelectorAll('.stage[id^="stage"]').forEach(el=>{const step=Number(el.id.replace('stage',''));const m=Object.keys(PS4_MODULES).find(k=>PS4_MODULES[k].steps[0]===step);if(m&&m!=='idea')el.classList.toggle('module-hidden',!ps4.selected[m])});
 }
+function ps4SyncNavigation(){
+ document.querySelectorAll('.stepbtn[data-step]').forEach(btn=>{
+  const active=Number(btn.dataset.step)===state.step;
+  btn.classList.toggle('active',active);
+  btn.classList.toggle('done',Number(btn.dataset.step)<state.step);
+  if(active)btn.setAttribute('aria-current','step');else btn.removeAttribute('aria-current');
+ });
+}
 function ps4Go(step){
- const target=Math.max(0,Math.min(5,Number(step)||0));
+ const n=Number(step);
+ const target=Number.isFinite(n)?Math.max(0,Math.min(5,Math.trunc(n))):0;
  const module=Object.keys(PS4_MODULES).find(k=>PS4_MODULES[k].steps.includes(target));
  if(module&&module!=='idea'&&!ps4.selected[module]){
   ps4.selected[module]=true;
@@ -1339,7 +1348,11 @@ function ps4Go(step){
   ps4ApplyVisibility();
  }
  ps4SetActiveModuleFromStep(target);
- go(target);
+ // Call the original stage renderer directly; avoid depending on a later global override.
+ ps4OldGo(target);
+ const status=document.getElementById('moduleStatusSelect');
+ if(status)status.value=ps4.status[ps4.activeModule]||'not_started';
+ ps4SyncNavigation();
 }
 function ps4StatusChanged(value){ps4.status[ps4.activeModule]=value;document.getElementById('moduleStatusHint').textContent=PS4_STATUS_LABEL[value]||value;saveLocalProject(false)}
 function ps4CollectData(){
@@ -1454,13 +1467,21 @@ exportData=function(){
  alert('پشتیبان نسخه ۵ ذخیره شد؛ داده‌های فرم، جدول‌ها، انتخاب ماژول‌ها، وضعیت ماژول‌ها و پیش‌نویس اسناد در فایل قرار دارند.');
 };
 const ps4OldGo=go;
-go=function(i){ps4OldGo(i);ps4SetActiveModuleFromStep(state.step);const s=document.getElementById('moduleStatusSelect');if(s)s.value=ps4.status[ps4.activeModule]||'not_started';};
+go=function(i){ps4OldGo(i);ps4SetActiveModuleFromStep(state.step);const s=document.getElementById('moduleStatusSelect');if(s)s.value=ps4.status[ps4.activeModule]||'not_started';ps4SyncNavigation();};
 next=function(){if(state.step<5)ps4Go(state.step+1);else generatePrompt()};
 prev=function(){if(state.step>0)ps4Go(state.step-1);};
+// Capture navigation clicks before inline handlers. This keeps navigation working
+// even if another script or an inline-handler binding interferes with the buttons.
+document.addEventListener('click',e=>{
+ const stepButton=e.target.closest('.stepbtn[data-step]');
+ if(stepButton){e.preventDefault();e.stopImmediatePropagation();ps4Go(stepButton.dataset.step);return;}
+ if(e.target.closest('#nextBtn')){e.preventDefault();e.stopImmediatePropagation();next();return;}
+ if(e.target.closest('#prevStepBtn')){e.preventDefault();e.stopImmediatePropagation();prev();return;}
+},true);
 document.addEventListener('change',e=>{
  if(e.target.matches('[data-module]')){const m=e.target.dataset.module;if(m!=='idea'){ps4.selected[m]=e.target.checked;ps4ApplyVisibility();if(!ps4.selected[m]&&PS4_MODULES[m].steps.includes(state.step))ps4Go(0);}}
  if(e.target.id==='moduleStatusSelect')ps4StatusChanged(e.target.value);
 });
-ps4ApplyVisibility();ps4SetActiveModuleFromStep(state.step);
+ps4ApplyVisibility();ps4SetActiveModuleFromStep(state.step);ps4SyncNavigation();
 document.addEventListener('input',e=>{if(e.target.matches('[data-k]')){clearTimeout(window.__ps4qaTimer);window.__ps4qaTimer=setTimeout(()=>runProjectQA(),500)}});
 </script>\n</body></html>
