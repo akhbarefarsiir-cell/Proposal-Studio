@@ -805,7 +805,7 @@ function generateSelectedModulesPrompt(){
  'هسته مشترک پروژه: '+JSON.stringify(all.idea,null,2),
  ...modules.map(m=>'ماژول '+PS4_MODULES[m].label+':\n'+ps4ModulePrompt(m)),
  'کنترل یکپارچگی اجباری: ناسازگاری اهداف و خروجی‌ها، تعارض دامنه و زمان/بودجه، تعارض نقش‌ها، عدم تطابق ادعا با شواهد، KPI بدون خط مبنا/منبع، ریسک بدون مالک/پاسخ، وابستگی‌های حل‌نشده و شروط قراردادی مبهم را استخراج کن.',
- 'هیچ خلأیی را با حدس پر نکن. گزارش نهایی شامل تصمیم‌های لازم، مالک هر اقدام و اولویت باشد.']:[] .join('\n\n');
+ 'هیچ خلأیی را با حدس پر نکن. گزارش نهایی شامل تصمیم‌های لازم، مالک هر اقدام و اولویت باشد.'].join('\n\n');
  document.getElementById('outputPanel').classList.remove('hidden');document.getElementById('promptOutput').value=prompt;
  document.getElementById('outputStatus').textContent='پرامپت ترکیبی برای '+modules.length+' ماژول';
  document.getElementById('outputPanel').scrollIntoView({behavior:'smooth',block:'start'});
