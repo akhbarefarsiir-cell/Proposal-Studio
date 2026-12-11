@@ -1,6 +1,6 @@
 {
   "name": "proposal-studio",
-  "version": "3.2.0",
+  "version": "3.3.0",
   "private": true,
   "type": "module",
   "description": "Proposal Studio offline single-file HTML tool served on Node.js/Express",

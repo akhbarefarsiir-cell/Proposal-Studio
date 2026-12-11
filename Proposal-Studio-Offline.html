@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta name="application-version" content="3.2.0">
+<meta name="application-version" content="3.3.0">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="سامانه آفلاین تشخیص نیاز، طراحی ساختار، کنترل تناقض و تولید خروجی استاندارد برای شش مرحله ایده تا اجرای پروژه">
@@ -849,12 +849,79 @@ body.quick-mode [data-level="advanced"]{display:none!important}
   .structured-module{padding:12px}
   .library-item{flex-direction:column;align-items:flex-start}
 }
+/* v3.3.0 additions: row actions, charts, clickable analysis, readiness, diff, preview, branding, privacy, in-page dialog */
+.toolbar-btns{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.toolbar-btns .csv-btn{background:var(--surface)!important;color:var(--primary)!important;border:1px solid var(--line-strong)!important;font-size:11.5px!important;padding:5px 9px!important}
+.toolbar-btns .csv-btn:hover{background:var(--cream)!important;border-color:var(--primary)!important}
+.row-actions{display:inline-flex;gap:3px;align-items:center;white-space:nowrap}
+.row-act-btn{border:1px solid var(--line-strong);background:var(--surface);color:var(--primary);border-radius:6px;padding:3px 6px;font-size:11.5px;line-height:1.2;font-weight:700}
+.row-act-btn:hover{background:var(--cream);border-color:var(--primary)}
+.row-act-btn:disabled{opacity:.35;cursor:not-allowed}
+.row-act-btn.del{color:var(--bad);border-color:rgba(155,54,32,.35);background:var(--bad-bg)}
+.row-act-btn.del:hover{background:#F2D2C7}
+.chart-box{margin-top:12px;padding:12px 14px;background:var(--paper);border:1px solid var(--line);border-radius:0 16px 0 16px;overflow-x:auto}
+.chart-box-title{font-size:12px;font-weight:700;color:var(--primary);margin:0 0 8px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.chart-box svg{display:block;max-width:100%;height:auto}
+.issue-jump{background:none;border:0;padding:1px 0;text-align:right;color:inherit;font:inherit;cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;line-height:1.7}
+.issue-jump:hover{color:var(--accent);text-decoration-style:solid}
+.quick-jump{width:100%;background:none;border:0;border-bottom:1px dashed var(--line);padding:6px 4px;display:flex;align-items:center;justify-content:space-between;gap:8px;font:inherit;font-size:12.5px;color:var(--ink);cursor:pointer;text-align:right;border-radius:6px}
+.quick-jump:last-child{border-bottom:0}
+.quick-jump:hover{background:var(--cream-soft);color:var(--primary)}
+.quick-jump strong.ok{color:var(--good)}
+@keyframes psFlash{0%{box-shadow:0 0 0 0 rgba(166,73,50,.55);background:#FFF3E4}60%{box-shadow:0 0 0 6px rgba(166,73,50,.18);background:#FFF8EE}100%{box-shadow:0 0 0 0 rgba(166,73,50,0)}}
+.field-focus-flash{animation:psFlash 1.7s ease-out;border-radius:10px}
+.readiness-box{margin:10px 0 12px;padding:10px 12px;background:var(--paper);border:1px solid var(--line);border-radius:14px 0 14px 0}
+.readiness-head{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;margin-bottom:7px}
+.readiness-head strong{font-size:15px;color:var(--primary)}
+.readiness-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px 10px}
+.r-item{font-size:11px;color:var(--muted)}
+.r-item-top{display:flex;justify-content:space-between;margin-bottom:3px}
+.r-bar{height:5px;background:#E5DDD0;border-radius:4px;overflow:hidden}
+.r-bar span{display:block;height:100%;background:var(--primary);transition:width .2s ease}
+.r-bar.accent span{background:var(--accent)}
+.r-bar.good span{background:var(--good)}
+.library-toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 12px}
+.library-search{flex:1;min-width:200px;padding:8px 11px;border:1px solid var(--line-strong);border-radius:var(--radius-xs);background:var(--paper);color:var(--ink);font-size:13px}
+.diff-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 12px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-sm);margin:8px 0 12px}
+.diff-bar select{flex:1;min-width:150px;padding:6px 9px;border:1px solid var(--line-strong);border-radius:var(--radius-xs);background:var(--surface);font-size:12.5px}
+.diff-card{border:1px solid var(--line);border-radius:var(--radius-sm);overflow:hidden;margin-bottom:10px;background:var(--surface)}
+.diff-head{padding:7px 11px;background:var(--cream-soft);font-size:12.5px;font-weight:700;color:var(--primary);border-bottom:1px solid var(--line)}
+.diff-cols{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line)}
+.diff-old,.diff-new{padding:8px 10px;font-size:12px;line-height:1.7;white-space:pre-wrap;word-break:break-word}
+.diff-old{background:#FDF3F0;color:#6E2616}
+.diff-new{background:#EFF7F3;color:#144435}
+.diff-old small,.diff-new small{display:block;font-weight:700;opacity:.75;margin-bottom:3px}
+.editor-tabs{display:inline-flex;background:#EAE2D5;padding:3px;border-radius:0 11px 0 11px;border:1px solid var(--line);margin-bottom:10px;gap:3px}
+.editor-tabs button{border:0;background:transparent;color:var(--primary);padding:6px 13px;border-radius:0 8px 0 8px;font-size:12.5px;font-weight:700}
+.editor-tabs button.active{background:var(--primary);color:var(--cream)}
+.preview-frame{width:100%;height:560px;border:1px solid var(--line-strong);border-radius:0 18px 0 18px;background:var(--paper);display:block}
+.branding-box{margin:10px 0 14px;border:1px solid var(--line-strong);border-radius:0 16px 0 16px;background:var(--paper);padding:10px 14px}
+.branding-box summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--primary);list-style:none;display:flex;align-items:center;justify-content:space-between}
+.branding-box summary::-webkit-details-marker{display:none}
+.branding-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:12px}
+.branding-grid label{display:block;font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:4px}
+.branding-grid input[type="text"],.branding-grid input[type="file"]{width:100%;padding:7px 9px;border:1px solid var(--line-strong);border-radius:var(--radius-xs);background:var(--surface);font-size:12.5px}
+.color-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.color-row input[type="color"]{width:36px;height:32px;border:1px solid var(--line-strong);border-radius:6px;padding:1px;background:var(--surface);cursor:pointer}
+.swatch{width:22px;height:22px;border-radius:0 7px 0 7px;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.22);cursor:pointer;padding:0}
+.logo-preview{max-height:42px;max-width:140px;object-fit:contain;border:1px solid var(--line);border-radius:6px;background:#fff;padding:3px}
+.privacy-banner{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 14px;margin:8px 0 10px;background:#FBF0DA;color:#6E4108;border:1px solid rgba(154,101,18,.35);border-right:4px solid #B57614;border-radius:var(--radius-sm);font-size:12.5px}
+.payment-warn{color:var(--bad);font-weight:700}
+.payment-ok{color:var(--good);font-weight:700}
+.app-dialog-overlay{display:none;position:fixed;inset:0;z-index:1150;background:rgba(18,49,59,.64);backdrop-filter:blur(3px);align-items:center;justify-content:center;padding:16px}
+.app-dialog-overlay.open{display:flex}
+.app-dialog{width:min(460px,95vw);background:var(--surface);color:var(--ink);border:1px solid var(--line-strong);border-right:5px solid var(--accent);border-radius:0 22px 0 22px;box-shadow:0 24px 60px rgba(18,49,59,.32);padding:20px 22px}
+.app-dialog h3{margin:0 0 8px;font-size:16px;color:var(--primary)}
+.app-dialog p{margin:0 0 14px;font-size:13.5px;line-height:1.85;color:var(--ink)}
+.app-dialog input{width:100%;padding:9px 11px;border:1px solid var(--line-strong);border-radius:var(--radius-xs);background:var(--paper);color:var(--ink);font-size:13.5px;margin-bottom:14px}
+.app-dialog-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+@media(max-width:700px){.diff-cols{grid-template-columns:1fr}.readiness-grid{grid-template-columns:1fr}}
 @media print{
   html,body{background:#fff!important;color:#1A4350!important}
-  .header-controls,.sticky,.side,.actions,.btn,.banner-wrap,.structured-toolbar,.row-remove,.library-overlay,.toast,.stage-head-actions,.inline-sync-bar{display:none!important}
+  .header-controls,.sticky,.side,.actions,.btn,.banner-wrap,.structured-toolbar,.row-remove,.row-actions,.library-overlay,.app-dialog-overlay,.toast,.stage-head-actions,.inline-sync-bar,.privacy-banner,.branding-box,.editor-tabs{display:none!important}
   .wrap{display:block;margin:0;padding:0}
   .stage{display:block!important}
-  .panel,.card-group,.structured-module{background:#fff!important;box-shadow:none!important;border:1px solid #c5cfcd;break-inside:avoid}
+  .panel,.card-group,.structured-module,.chart-box{background:#fff!important;box-shadow:none!important;border:1px solid #c5cfcd;break-inside:avoid}
   .top{background:#1A4350!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .structured-table th{background:#1A4350!important;color:#FEEBD4!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
@@ -865,7 +932,7 @@ body.quick-mode [data-level="advanced"]{display:none!important}
   <div class="top-bar">
     <div class="brand-block">
       <div class="eyebrow-row">
-        <span class="eyebrow">PROPOSAL STUDIO · OFFLINE WORKSPACE · نسخه 3.2.0</span>
+        <span class="eyebrow">PROPOSAL STUDIO · OFFLINE WORKSPACE · نسخه 3.3.0</span>
         <span class="mode-badge" id="projectStatusBadge">حالت نمونه فرضی</span>
       </div>
       <h1>از ایده خام تا پروژه اجراشده</h1>
@@ -981,6 +1048,11 @@ body.quick-mode [data-level="advanced"]{display:none!important}
       <button type="button" class="btn sm soft" onclick="closeProjectLibrary()">بستن ×</button>
     </div>
     <p class="hint">ذخیره‌سازی فقط در همین مرورگر و بدون سقف حذف خودکار نسخه‌ها انجام می‌شود. برای انتقال بین دستگاه‌ها یا پشتیبان امن، فایل JSON دانلود کنید.</p>
+    <div class="library-toolbar" id="libraryToolbar">
+      <input type="search" id="librarySearch" class="library-search" placeholder="جست‌وجو بر اساس عنوان پروژه..." aria-label="جست‌وجو در کتابخانه پروژه‌ها" oninput="onLibrarySearch(this.value)">
+      <button type="button" class="btn sm soft" onclick="exportFullLibrary()">⬇ پشتیبان کل کتابخانه</button>
+      <button type="button" class="btn sm soft" onclick="document.getElementById('libraryImportInput').click()">⬆ ورود کل کتابخانه</button>
+    </div>
     <div class="library-tabs" id="libraryTabs">
       <button type="button" class="active" data-filter="active" onclick="setLibraryFilter('active')">پروژه‌های فعال</button>
       <button type="button" data-filter="archived" onclick="setLibraryFilter('archived')">بایگانی‌شده</button>
@@ -989,6 +1061,21 @@ body.quick-mode [data-level="advanced"]{display:none!important}
     <div id="libraryList"></div>
   </div>
 </div>
+
+<div class="app-dialog-overlay" id="appDialog" role="dialog" aria-modal="true" aria-labelledby="appDialogTitle" onclick="if(event.target===this)resolveAppDialog(null)">
+  <div class="app-dialog">
+    <h3 id="appDialogTitle">تأیید</h3>
+    <p id="appDialogMessage"></p>
+    <input type="text" id="appDialogInput" class="hidden" aria-label="متن ورودی">
+    <div class="app-dialog-actions">
+      <button type="button" class="btn sm soft" id="appDialogCancelBtn" onclick="resolveAppDialog(null)">انصراف</button>
+      <button type="button" class="btn sm secondary hidden" id="appDialogAltBtn" onclick="resolveAppDialog('alt')"></button>
+      <button type="button" class="btn sm accent" id="appDialogConfirmBtn" onclick="confirmAppDialog()">تأیید</button>
+    </div>
+  </div>
+</div>
+<input id="csvImportInput" type="file" accept=".csv,text/csv" class="hidden" onchange="handleCsvImport(event)">
+<input id="libraryImportInput" type="file" accept=".json,application/json" class="hidden" onchange="importFullLibrary(event)">
 
 <div class="wrap">
 <main class="main">
@@ -1095,6 +1182,25 @@ body.quick-mode [data-level="advanced"]{display:none!important}
     <div class="note">تمایز کلیدی: <strong>طرح (Plan)</strong> نقشه انجام کار است؛ <strong>پروپوزال (Proposal)</strong> پیشنهاد مستدل برای جلب موافقت یا اقدام مخاطب است. ممکن است خروجی مناسب، ترکیبی از چند سند باشد.</div>
   </fieldset>
 
+  <div class="structured-module" id="stakeholdersModule" data-level="advanced">
+    <h3>ماتریس ذی‌نفعان (Stakeholder Map)</h3>
+    <p class="module-help">افراد یا واحدهای مؤثر و متأثر از پروژه را به همراه میزان نفوذ، علاقه و استراتژی تعامل ثبت کنید.</p>
+    <div class="structured-toolbar">
+      <span>شناخت تصمیم‌گیرندگان و ذی‌نفعان کلیدی</span>
+      <div class="toolbar-btns">
+        <button type="button" class="csv-btn" onclick="exportTableCSV('stakeholders')">⬇ CSV</button>
+        <button type="button" class="csv-btn" onclick="triggerCsvImport('stakeholders')">⬆ CSV</button>
+        <button type="button" onclick="addStructuredRow('stakeholders')">+ افزودن ذی‌نفع</button>
+      </div>
+    </div>
+    <div class="structured-table-wrap">
+      <table class="structured-table">
+        <thead><tr><th>نام / واحد</th><th>نقش در پروژه</th><th>نفوذ</th><th>علاقه</th><th>استراتژی تعامل</th><th>مسئول ارتباط</th><th>عملیات</th></tr></thead>
+        <tbody id="stakeholderRows"></tbody>
+      </table>
+    </div>
+  </div>
+
   <div class="stage-gate" id="gateBox0" data-gate-box="0"></div>
 </section>
 
@@ -1146,11 +1252,15 @@ body.quick-mode [data-level="advanced"]{display:none!important}
     <p class="module-help">اعداد فارسی و انگلیسی (و کاما) هر دو پشتیبانی می‌شوند. جمع کل <strong>به‌تفکیک هر واحد پول</strong> محاسبه می‌شود تا ارزهای متفاوت اشتباهاً با هم جمع نشوند.</p>
     <div class="structured-toolbar">
       <span>هزینه‌ها بر اساس فعالیت و منبع</span>
-      <button type="button" onclick="addStructuredRow('budget')">+ افزودن ردیف هزینه</button>
+      <div class="toolbar-btns">
+        <button type="button" class="csv-btn" onclick="exportTableCSV('budget')">⬇ CSV</button>
+        <button type="button" class="csv-btn" onclick="triggerCsvImport('budget')">⬆ CSV</button>
+        <button type="button" onclick="addStructuredRow('budget')">+ افزودن ردیف هزینه</button>
+      </div>
     </div>
     <div class="structured-table-wrap">
       <table class="structured-table">
-        <thead><tr><th>دسته</th><th>شرح</th><th>مقدار</th><th>هزینه واحد</th><th>واحد پول / مبنا</th><th>زمان پرداخت</th><th>مبنای محاسبه</th><th>جمع</th><th></th></tr></thead>
+        <thead><tr><th>دسته</th><th>شرح</th><th>مقدار</th><th>هزینه واحد</th><th>واحد پول / مبنا</th><th>زمان پرداخت</th><th>مبنای محاسبه</th><th>جمع</th><th>عملیات</th></tr></thead>
         <tbody id="budgetRows"></tbody>
       </table>
     </div>
@@ -1158,6 +1268,7 @@ body.quick-mode [data-level="advanced"]{display:none!important}
       <span id="budgetTotal">جمع برآورد: ۰</span>
       <span id="budgetCount">تعداد ردیف: ۰</span>
     </div>
+    <div class="chart-box hidden" id="budgetChartBox"></div>
   </div>
 
   <div class="structured-module" id="riskModule">
@@ -1165,12 +1276,36 @@ body.quick-mode [data-level="advanced"]{display:none!important}
     <p class="module-help">احتمال و شدت اثر را از ۱ (بسیار کم) تا ۵ (بسیار زیاد) انتخاب کنید تا امتیاز و سطح خطر به‌صورت رنگی محاسبه شود.</p>
     <div class="structured-toolbar">
       <span>ریسک، مالک و پاسخ کنترلی</span>
-      <button type="button" onclick="addStructuredRow('risks')">+ افزودن ریسک</button>
+      <div class="toolbar-btns">
+        <button type="button" class="csv-btn" onclick="exportTableCSV('risks')">⬇ CSV</button>
+        <button type="button" class="csv-btn" onclick="triggerCsvImport('risks')">⬆ CSV</button>
+        <button type="button" onclick="addStructuredRow('risks')">+ افزودن ریسک</button>
+      </div>
     </div>
     <div class="structured-table-wrap">
       <table class="structured-table">
-        <thead><tr><th>شرح ریسک</th><th>احتمال (۱–۵)</th><th>اثر (۱–۵)</th><th>امتیاز</th><th>پاسخ / اقدام کاهشی</th><th>مالک ریسک</th><th>وضعیت</th><th></th></tr></thead>
+        <thead><tr><th>شرح ریسک</th><th>احتمال (۱–۵)</th><th>اثر (۱–۵)</th><th>امتیاز</th><th>پاسخ / اقدام کاهشی</th><th>مالک ریسک</th><th>وضعیت</th><th>عملیات</th></tr></thead>
         <tbody id="riskRows"></tbody>
+      </table>
+    </div>
+    <div class="chart-box hidden" id="riskHeatmapBox"></div>
+  </div>
+
+  <div class="structured-module" id="alternativesModule" data-level="advanced">
+    <h3>جدول مقایسه گزینه‌های جایگزین / رقبا</h3>
+    <p class="module-help">برای تقویت امکان‌سنجی و اقناع تصمیم‌گیرنده، راهکار پیشنهادی را با گزینه‌های دیگر (مثل وضع موجود، خرید آماده یا رقبا) مقایسه کنید.</p>
+    <div class="structured-toolbar">
+      <span>تحلیل گزینه‌ها و مزیت نسبی</span>
+      <div class="toolbar-btns">
+        <button type="button" class="csv-btn" onclick="exportTableCSV('alternatives')">⬇ CSV</button>
+        <button type="button" class="csv-btn" onclick="triggerCsvImport('alternatives')">⬆ CSV</button>
+        <button type="button" onclick="addStructuredRow('alternatives')">+ افزودن گزینه</button>
+      </div>
+    </div>
+    <div class="structured-table-wrap">
+      <table class="structured-table">
+        <thead><tr><th>گزینه / رقیب</th><th>مزایای کلیدی</th><th>معایب / محدودیت‌ها</th><th>برآورد هزینه / زمان</th><th>تناسب (۱–۵)</th><th>نتیجه مقایسه</th><th>عملیات</th></tr></thead>
+        <tbody id="alternativeRows"></tbody>
       </table>
     </div>
   </div>
@@ -1239,11 +1374,15 @@ body.quick-mode [data-level="advanced"]{display:none!important}
     <p class="module-help">هر شاخص باید تعریف دقیق، خط مبنا، هدف، روش سنجش، منبع داده، دوره پایش و مسئول داشته باشد.</p>
     <div class="structured-toolbar">
       <span>شاخص و روش سنجش</span>
-      <button type="button" onclick="addStructuredRow('kpis')">+ افزودن شاخص</button>
+      <div class="toolbar-btns">
+        <button type="button" class="csv-btn" onclick="exportTableCSV('kpis')">⬇ CSV</button>
+        <button type="button" class="csv-btn" onclick="triggerCsvImport('kpis')">⬆ CSV</button>
+        <button type="button" onclick="addStructuredRow('kpis')">+ افزودن شاخص</button>
+      </div>
     </div>
     <div class="structured-table-wrap">
       <table class="structured-table">
-        <thead><tr><th>شاخص</th><th>تعریف</th><th>خط مبنا</th><th>هدف</th><th>روش سنجش</th><th>منبع داده</th><th>دوره پایش</th><th>مسئول</th><th></th></tr></thead>
+        <thead><tr><th>شاخص</th><th>تعریف</th><th>خط مبنا</th><th>هدف</th><th>روش سنجش</th><th>منبع داده</th><th>دوره پایش</th><th>مسئول</th><th>عملیات</th></tr></thead>
         <tbody id="kpiRows"></tbody>
       </table>
     </div>
@@ -1254,11 +1393,15 @@ body.quick-mode [data-level="advanced"]{display:none!important}
     <p class="module-help">ادعاهای مهم را به مدرک قابل بررسی متصل کنید و وضعیت راستی‌آزمایی هر ردیف را دقیق انتخاب کنید.</p>
     <div class="structured-toolbar">
       <span>ردیابی ادعا تا مدرک</span>
-      <button type="button" onclick="addStructuredRow('evidence')">+ افزودن مدرک / منبع</button>
+      <div class="toolbar-btns">
+        <button type="button" class="csv-btn" onclick="exportTableCSV('evidence')">⬇ CSV</button>
+        <button type="button" class="csv-btn" onclick="triggerCsvImport('evidence')">⬆ CSV</button>
+        <button type="button" onclick="addStructuredRow('evidence')">+ افزودن مدرک / منبع</button>
+      </div>
     </div>
     <div class="structured-table-wrap">
       <table class="structured-table">
-        <thead><tr><th>ادعا / موضوع</th><th>عنوان منبع یا مدرک</th><th>پیوند / شناسه</th><th>تاریخ</th><th>وضعیت راستی‌آزمایی</th><th>مسئول بررسی</th><th></th></tr></thead>
+        <thead><tr><th>ادعا / موضوع</th><th>عنوان منبع یا مدرک</th><th>پیوند / شناسه</th><th>تاریخ</th><th>وضعیت راستی‌آزمایی</th><th>مسئول بررسی</th><th>عملیات</th></tr></thead>
         <tbody id="evidenceRows"></tbody>
       </table>
     </div>
@@ -1300,14 +1443,19 @@ body.quick-mode [data-level="advanced"]{display:none!important}
     <p class="module-help">فعالیت‌های کلیدی، بازه یا مدت، وابستگی و تحویل‌دادنی هر فاز را اینجا وارد کنید.</p>
     <div class="structured-toolbar">
       <span>برنامه مرحله‌ای اجرا</span>
-      <button type="button" onclick="addStructuredRow('timeline')">+ افزودن فعالیت</button>
+      <div class="toolbar-btns">
+        <button type="button" class="csv-btn" onclick="exportTableCSV('timeline')">⬇ CSV</button>
+        <button type="button" class="csv-btn" onclick="triggerCsvImport('timeline')">⬆ CSV</button>
+        <button type="button" onclick="addStructuredRow('timeline')">+ افزودن فعالیت</button>
+      </div>
     </div>
     <div class="structured-table-wrap">
       <table class="structured-table">
-        <thead><tr><th>فعالیت / فاز</th><th>شروع</th><th>مدت</th><th>وابستگی</th><th>نقطه عطف</th><th>تحویل‌دادنی</th><th></th></tr></thead>
+        <thead><tr><th>فعالیت / فاز</th><th>شروع</th><th>مدت</th><th>وابستگی</th><th>نقطه عطف</th><th>تحویل‌دادنی</th><th>عملیات</th></tr></thead>
         <tbody id="timelineRows"></tbody>
       </table>
     </div>
+    <div class="chart-box hidden" id="timelineGanttBox"></div>
   </div>
 
   <div class="structured-module" id="raciModule">
@@ -1315,11 +1463,15 @@ body.quick-mode [data-level="advanced"]{display:none!important}
     <p class="module-help">R = مجری، A = پاسخگوی نهایی (ترجیحاً یک نفر)، C = مشاور، I = مطلع.</p>
     <div class="structured-toolbar">
       <span>تقسیم مسئولیت فعالیت‌ها</span>
-      <button type="button" onclick="addStructuredRow('raci')">+ افزودن مسئولیت</button>
+      <div class="toolbar-btns">
+        <button type="button" class="csv-btn" onclick="exportTableCSV('raci')">⬇ CSV</button>
+        <button type="button" class="csv-btn" onclick="triggerCsvImport('raci')">⬆ CSV</button>
+        <button type="button" onclick="addStructuredRow('raci')">+ افزودن مسئولیت</button>
+      </div>
     </div>
     <div class="structured-table-wrap">
       <table class="structured-table">
-        <thead><tr><th>فعالیت</th><th>R · مجری</th><th>A · پاسخگوی نهایی</th><th>C · مشاور</th><th>I · مطلع</th><th></th></tr></thead>
+        <thead><tr><th>فعالیت</th><th>R · مجری</th><th>A · پاسخگوی نهایی</th><th>C · مشاور</th><th>I · مطلع</th><th>عملیات</th></tr></thead>
         <tbody id="raciRows"></tbody>
       </table>
     </div>
@@ -1379,6 +1531,30 @@ body.quick-mode [data-level="advanced"]{display:none!important}
     </div>
   </fieldset>
 
+  <div class="structured-module" id="paymentsModule">
+    <h3>جدول برنامه پرداخت‌ها (Payment Milestones)</h3>
+    <p class="module-help">اقساط و درصدهای پرداخت را به نقاط عطف و تحویل‌دادنی‌های قابل بررسی متصل کنید.</p>
+    <div class="structured-toolbar">
+      <span>اقساط، درصد و شرط آزادسازی</span>
+      <div class="toolbar-btns">
+        <button type="button" class="csv-btn" onclick="syncPaymentsToContract()">درج در مبلغ قرارداد</button>
+        <button type="button" class="csv-btn" onclick="exportTableCSV('payments')">⬇ CSV</button>
+        <button type="button" class="csv-btn" onclick="triggerCsvImport('payments')">⬆ CSV</button>
+        <button type="button" onclick="addStructuredRow('payments')">+ افزودن قسط</button>
+      </div>
+    </div>
+    <div class="structured-table-wrap">
+      <table class="structured-table">
+        <thead><tr><th>مرحله / قسط</th><th>درصد (٪)</th><th>مبلغ</th><th>واحد پول</th><th>شرط آزادسازی / نقطه عطف</th><th>زمان تقریبی</th><th>عملیات</th></tr></thead>
+        <tbody id="paymentRows"></tbody>
+      </table>
+    </div>
+    <div class="structured-summary" id="paymentSummary">
+      <span id="paymentPctTotal">جمع درصد: ۰٪</span>
+      <span id="paymentAmountTotal">جمع مبالغ: ۰</span>
+    </div>
+  </div>
+
   <div class="note warning">هشدار حقوقی: خروجی این بخش صرفاً چارچوب اولیه توافق است و جایگزین مشاوره حقوقی نیست؛ پیش از امضا حتماً توسط کارشناس حقوقی بررسی شود.</div>
   <div class="stage-gate" id="gateBox4" data-gate-box="4"></div>
 </section>
@@ -1409,6 +1585,25 @@ body.quick-mode [data-level="advanced"]{display:none!important}
     </div>
   </fieldset>
 
+  <div class="structured-module" id="decisionsModule">
+    <h3>دفتر مصوبات، تصمیم‌ها و درخواست تغییر (Change / Decision Log)</h3>
+    <p class="module-help">پس از شروع پروژه، هر تغییر محدوده، تصمیم کمیته راهبری یا مصوبه مهم را با تاریخ و اثر زمان/هزینه اینجا ثبت کنید.</p>
+    <div class="structured-toolbar">
+      <span>ثبت رسمی تصمیم‌ها و تغییرات اجرا</span>
+      <div class="toolbar-btns">
+        <button type="button" class="csv-btn" onclick="exportTableCSV('decisions')">⬇ CSV</button>
+        <button type="button" class="csv-btn" onclick="triggerCsvImport('decisions')">⬆ CSV</button>
+        <button type="button" onclick="addStructuredRow('decisions')">+ افزودن مورد</button>
+      </div>
+    </div>
+    <div class="structured-table-wrap">
+      <table class="structured-table">
+        <thead><tr><th>تاریخ</th><th>نوع</th><th>شرح مصوبه / تغییر</th><th>اثر زمان / هزینه</th><th>تصمیم‌گیرنده</th><th>وضعیت</th><th>عملیات</th></tr></thead>
+        <tbody id="decisionRows"></tbody>
+      </table>
+    </div>
+  </div>
+
   <div class="stage-gate" id="gateBox5" data-gate-box="5"></div>
 </section>
 
@@ -1435,6 +1630,11 @@ body.quick-mode [data-level="advanced"]{display:none!important}
     <span class="mini" id="promptSizeInfo">اندازه پرامپت: ۰ کاراکتر</span>
   </div>
   <p class="hint" style="margin:-6px 0 10px">توصیه: برای جلوگیری از سنگین شدن چت، گزینه بالا را خاموش نگه دارید؛ هنگام زدن «دانلود HTML» یا «چاپ / ذخیره PDF» در بخش پایین، فونت Darvish، تم رنگی و منوی ناوبری <strong>به‌صورت خودکار</strong> اضافه می‌شوند.</p>
+
+  <div class="privacy-banner hidden" id="privacyAlert" role="alert">
+    <span id="privacyAlertText"></span>
+    <button type="button" class="btn sm soft" onclick="maskPromptSensitiveData()">ماسک خودکار در متن پرامپت</button>
+  </div>
 
   <textarea id="promptOutput" class="prompt" readonly aria-label="متن پرامپت تولیدشده"></textarea>
   <div class="actions">
@@ -1476,7 +1676,51 @@ body.quick-mode [data-level="advanced"]{display:none!important}
     </select>
   </div>
 
+  <details class="branding-box" id="brandingBox">
+    <summary><span>شخصی‌سازی جلد، رنگ و لوگوی سند خروجی (اختیاری)</span><span class="mini">▾ تنظیمات برند و نمودار</span></summary>
+    <div class="branding-grid">
+      <div><label for="brandOrgName">نام سازمان / برند</label><input type="text" id="brandOrgName" placeholder="مثلاً گروه فناوری سپهر" oninput="updateBrandingFromUI()"></div>
+      <div><label for="brandAuthorName">تهیه‌کننده / واحد</label><input type="text" id="brandAuthorName" placeholder="مثلاً واحد مدیریت پروژه" oninput="updateBrandingFromUI()"></div>
+      <div><label for="brandDocCode">شماره / کد سند</label><input type="text" id="brandDocCode" placeholder="مثلاً PS-1405-001" oninput="updateBrandingFromUI()"></div>
+      <div>
+        <label for="brandPrimaryColor">رنگ اصلی جلد</label>
+        <div class="color-row">
+          <input type="color" id="brandPrimaryColor" value="#1A4350" oninput="updateBrandingFromUI()">
+          <button type="button" class="swatch" style="background:#1A4350" title="نفتی پیش‌فرض" onclick="applyBrandPreset('#1A4350','#A64932')"></button>
+          <button type="button" class="swatch" style="background:#1F3A3D" title="سبز سنگی" onclick="applyBrandPreset('#1F3A3D','#B86B35')"></button>
+          <button type="button" class="swatch" style="background:#2B3A4A" title="ذغالی کلاسیک" onclick="applyBrandPreset('#2B3A4A','#8C3F2F')"></button>
+          <button type="button" class="swatch" style="background:#3A2E2A" title="قهوه‌ای گرم" onclick="applyBrandPreset('#3A2E2A','#9E4B2E')"></button>
+        </div>
+      </div>
+      <div>
+        <label for="brandAccentColor">رنگ تأکید</label>
+        <div class="color-row">
+          <input type="color" id="brandAccentColor" value="#A64932" oninput="updateBrandingFromUI()">
+          <button type="button" class="btn sm soft" onclick="resetBranding()">بازگشت به پیش‌فرض</button>
+        </div>
+      </div>
+      <div>
+        <label for="brandLogoInput">لوگوی اختیاری (PNG/JPG/WEBP تا ۵۱۲KB)</label>
+        <input type="file" id="brandLogoInput" accept="image/png,image/jpeg,image/webp" onchange="handleBrandLogoUpload(event)">
+        <div style="display:flex;align-items:center;gap:8px;margin-top:6px">
+          <img id="brandLogoPreview" class="logo-preview hidden" alt="پیش‌نمایش لوگو">
+          <button type="button" class="btn sm soft hidden" id="brandLogoRemoveBtn" onclick="removeBrandLogo()">حذف لوگو</button>
+        </div>
+      </div>
+    </div>
+    <label style="display:inline-flex;align-items:center;gap:7px;margin-top:10px;font-size:12.5px;cursor:pointer">
+      <input type="checkbox" id="includeChartsInExport" checked onchange="updateBrandingFromUI()">
+      درج نمودارهای آفلاین SVG (ماتریس ریسک ۵×۵، سهم بودجه و خط زمانی) در خروجی HTML / PDF
+    </label>
+  </details>
+
+  <div class="editor-tabs" role="tablist" aria-label="حالت ویرایش یا پیش‌نمایش سند">
+    <button type="button" role="tab" id="tabEditDoc" class="active" aria-selected="true" onclick="setDocumentView('edit')">ویرایشگر متن (Markdown)</button>
+    <button type="button" role="tab" id="tabPreviewDoc" aria-selected="false" onclick="setDocumentView('preview')">پیش‌نمایش زنده سند</button>
+  </div>
+
   <textarea id="documentOutput" class="prompt" rows="18" placeholder="# عنوان سند&#10;&#10;## خلاصه مدیریتی&#10;متن تولیدشده توسط هوش مصنوعی را اینجا قرار دهید یا دکمه «ساخت پیش‌نویس آفلاین از فرم» را بزنید..." oninput="onDocumentDraftInput()"></textarea>
+  <iframe id="livePreviewFrame" class="preview-frame hidden" sandbox="" title="پیش‌نمایش زنده سند خروجی"></iframe>
 
   <div class="actions">
     <div class="group-btns">
@@ -1490,15 +1734,15 @@ body.quick-mode [data-level="advanced"]{display:none!important}
 </section>
 
 <div class="actions" id="stageNavBar">
-  <button type="button" class="btn soft" id="prevBtn" onclick="prev()">← مرحله قبل</button>
+  <button type="button" class="btn soft" id="prevBtn" onclick="prev()">→ مرحله قبل</button>
   <div class="group-btns">
     <button type="button" class="btn secondary" id="stagePromptBtn" onclick="generateStagePrompt(state.step)">پرامپت همین مرحله</button>
-    <button type="button" class="btn accent" id="nextBtn" onclick="next()">مرحله بعد →</button>
+    <button type="button" class="btn accent" id="nextBtn" onclick="next()">مرحله بعد ←</button>
   </div>
 </div>
 
 <footer class="footer">
-  Proposal Studio نسخه 3.2.0 · ابزار مستقل آفلاین · بدون ارسال خودکار داده به اینترنت · کتابخانه و پیش‌نویس خودکار فقط در همین مرورگر ذخیره می‌شوند · برای انتقال امن از فایل JSON استفاده کنید
+  Proposal Studio نسخه 3.3.0 · ابزار مستقل آفلاین · بدون ارسال خودکار داده به اینترنت · کتابخانه و پیش‌نویس خودکار فقط در همین مرورگر ذخیره می‌شوند · برای انتقال امن از فایل JSON استفاده کنید
 </footer>
 </main>
 
@@ -1507,6 +1751,7 @@ body.quick-mode [data-level="advanced"]{display:none!important}
     <h3>تحلیل زنده پروژه</h3>
     <div class="metric"><span>پیشرفت مسیر فعال</span><strong id="percent">۰٪</strong></div>
     <div class="bar" role="progressbar" aria-label="پیشرفت تکمیل پروژه" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="sideProgress"></span></div>
+    <div class="readiness-box" id="readinessBox"></div>
     <div class="metric"><span>موارد تکمیل‌شده</span><strong id="filled">۰</strong></div>
     <div class="metric"><span>نیازمند توجه / تناقض</span><strong id="issues">۰</strong></div>
     <div class="metric"><span>نوع سند محتمل</span><strong id="docType">در انتظار داده</strong></div>
@@ -1722,12 +1967,32 @@ const DEMO_STRUCTURED = {
     { activity: 'تصویب معماری و امنیت', responsible: 'معمار فنی', accountable: 'مدیر فناوری اطلاعات', consulted: 'مسئول امنیت', informed: 'مدیر پروژه' },
     { activity: 'توسعه و آزمون', responsible: 'تیم توسعه و آزمون', accountable: 'مدیر پروژه', consulted: 'مالک فرایند', informed: 'کمیته راهبری' },
     { activity: 'پذیرش پایلوت', responsible: 'کاربران منتخب', accountable: 'مالک فرایند', consulted: 'کنترل کیفیت', informed: 'حامی پروژه' }
+  ],
+  stakeholders: [
+    { name: 'معاونت اجرایی (نمونه)', role: 'حامی و تصمیم‌گیرنده', influence: 'زیاد', interest: 'زیاد', strategy: 'مدیریت نزدیک و گزارش‌دهی دوهفته‌یک‌بار', owner: 'مدیر پروژه' },
+    { name: 'واحد فناوری و امنیت', role: 'تأییدکننده فنی', influence: 'زیاد', interest: 'متوسط', strategy: 'مشارکت زودهنگام در طراحی معماری', owner: 'معمار فنی' },
+    { name: 'کاربران واحدهای داخلی', role: 'بهره‌بردار نهایی', influence: 'متوسط', interest: 'زیاد', strategy: 'مصاحبه نیازسنجی و مشارکت در پایلوت', owner: 'تحلیلگر کسب‌وکار' }
+  ],
+  alternatives: [
+    { name: 'توسعه راهکار یکپارچه پیشنهادی', pros: 'انطباق کامل با فرایند داخلی، مالکیت داده', cons: 'نیاز به ۱۲ هفته طراحی و پیاده‌سازی', costTime: 'متوسط · ۱۲ هفته', fit: '5', verdict: 'گزینه پیشنهادی' },
+    { name: 'ادامه وضع موجود (ایمیل و فرم پراکنده)', pros: 'بدون هزینه توسعه اولیه', cons: 'پیگیری دشوار و خطای انسانی بالا', costTime: 'کم در کوتاه‌مدت', fit: '1', verdict: 'ردشده' },
+    { name: 'خرید نرم‌افزار آماده خارجی/داخلی', pros: 'استقرار سریع‌تر اولیه', cons: 'محدودیت سفارشی‌سازی و وابستگی لایسنس', costTime: 'متوسط تا زیاد · ۶ هفته', fit: '3', verdict: 'جایگزین قابل بررسی' }
+  ],
+  payments: [
+    { milestone: 'قسط ۱ · پیش‌پرداخت و شروع', percent: '30', amount: '96000000', currency: 'تومان (نمونه)', trigger: 'امضای قرارداد و تصویب منشور شروع', timing: 'ابتدای هفته ۱' },
+    { milestone: 'قسط ۲ · تأیید طراحی و نمونه اولیه', percent: '30', amount: '96000000', currency: 'تومان (نمونه)', trigger: 'صورتجلسه تأیید معماری و UX', timing: 'پایان هفته ۴' },
+    { milestone: 'قسط ۳ · تحویل نسخه پایلوت', percent: '25', amount: '80000000', currency: 'تومان (نمونه)', trigger: 'گزارش آزمون و راه‌اندازی پایلوت', timing: 'پایان هفته ۹' },
+    { milestone: 'قسط ۴ · پذیرش نهایی و آموزش', percent: '15', amount: '48000000', currency: 'تومان (نمونه)', trigger: 'امضای صورتجلسه تحویل نهایی', timing: 'پایان هفته ۱۲' }
+  ],
+  decisions: [
+    { date: 'هفته ۱ (نمونه)', kind: 'تصمیم', summary: 'اجرای پروژه در قالب پایلوت محدود به دو واحد پیش از تعمیم سازمانی', impact: 'کاهش ریسک تغییر بدون افزایش بودجه', approver: 'کمیته راهبری', status: 'تصویب‌شده' }
   ]
 };
-const APP_VERSION = '3.2.0';
+const APP_VERSION = '3.3.0';
 const LIBRARY_KEY = 'proposal-studio-library-v1';
 const AUTOSAVE_KEY = 'proposal-studio-autosave-v1';
 const MODE_KEY = 'proposal-studio-ui-mode-v1';
+const DEFAULT_BRANDING = { orgName: '', authorName: '', docCode: '', primaryColor: '#1A4350', accentColor: '#A64932', logoDataUrl: '', includeCharts: true };
 
 const state = {
   step: 0,
@@ -1735,11 +2000,15 @@ const state = {
   projectId: null,
   documentDrafts: {},
   activeDocumentType: 'final-dossier',
+  documentView: 'edit',
   isDemo: true,
   isDirty: false,
   formMode: 'full',
   showAllIssues: false,
   libraryFilter: 'active',
+  libraryQuery: '',
+  pendingCsvTable: null,
+  branding: { ...DEFAULT_BRANDING },
   lastPromptMode: { type: 'full', stage: 0 },
   stageGates: {
     0: { status: 'draft', note: '' },
@@ -1822,12 +2091,82 @@ document.addEventListener('click', e => {
   const m = $('#toolsMenu');
   if (m && m.hasAttribute('open') && !m.contains(e.target)) m.removeAttribute('open');
 });
+/* ===== Accessible in-page Confirm / Prompt modal (replaces native confirm/prompt) ===== */
+let activeDialogResolve = null;
+let activeDialogMode = 'confirm';
+function openAppDialog({ mode = 'confirm', title = 'تأیید عملیات', message = '', defaultValue = '', placeholder = '', confirmText = 'تأیید', cancelText = 'انصراف', altText = '' }) {
+  if (activeDialogResolve) activeDialogResolve(null);
+  activeDialogMode = mode;
+  $('#appDialogTitle').textContent = title;
+  $('#appDialogMessage').textContent = message;
+  const inp = $('#appDialogInput');
+  if (mode === 'prompt') {
+    inp.classList.remove('hidden');
+    inp.value = defaultValue;
+    inp.placeholder = placeholder;
+  } else {
+    inp.classList.add('hidden');
+    inp.value = '';
+  }
+  $('#appDialogConfirmBtn').textContent = confirmText;
+  $('#appDialogCancelBtn').textContent = cancelText;
+  const altBtn = $('#appDialogAltBtn');
+  if (altText) {
+    altBtn.textContent = altText;
+    altBtn.classList.remove('hidden');
+  } else {
+    altBtn.classList.add('hidden');
+  }
+  const overlay = $('#appDialog');
+  overlay.classList.add('open');
+  window.setTimeout(() => { (mode === 'prompt' ? inp : $('#appDialogConfirmBtn'))?.focus(); if (mode === 'prompt') inp.select(); }, 20);
+  return new Promise(resolve => { activeDialogResolve = resolve; });
+}
+function confirmAppDialog() {
+  if (!activeDialogResolve) return;
+  const val = activeDialogMode === 'prompt' ? $('#appDialogInput').value : true;
+  resolveAppDialog(val);
+}
+function resolveAppDialog(value) {
+  const overlay = $('#appDialog');
+  if (overlay) overlay.classList.remove('open');
+  const fn = activeDialogResolve;
+  activeDialogResolve = null;
+  if (fn) fn(value);
+}
+function uiConfirm(message, opts = {}) {
+  return openAppDialog({ mode: 'confirm', title: opts.title || 'تأیید عملیات', message, confirmText: opts.confirmText || 'بله، ادامه بده', cancelText: opts.cancelText || 'انصراف', altText: opts.altText || '' }).then(r => opts.altText ? r : r === true);
+}
+function uiPrompt(message, defaultValue = '', opts = {}) {
+  return openAppDialog({ mode: 'prompt', title: opts.title || 'ثبت عنوان', message, defaultValue, placeholder: opts.placeholder || '', confirmText: opts.confirmText || 'ثبت', cancelText: opts.cancelText || 'انصراف' });
+}
+
 document.addEventListener('keydown', e => {
+  const dlg = $('#appDialog');
+  if (dlg && dlg.classList.contains('open')) {
+    if (e.key === 'Escape') { e.preventDefault(); resolveAppDialog(null); return; }
+    if (e.key === 'Enter' && e.target === $('#appDialogInput')) { e.preventDefault(); confirmAppDialog(); return; }
+  }
   if (e.key === 'Escape') {
     closeToolsMenu();
     closeProjectLibrary();
   }
 });
+
+/* Auto-link visible form controls to enclosing field labels for click focus & screen readers */
+function wireFormAccessibility() {
+  let seq = 1;
+  $$('.field').forEach(wrap => {
+    const label = wrap.querySelector(':scope > label');
+    const ctrl = wrap.querySelector('input:not([type="checkbox"]):not([type="radio"]):not(.hidden), textarea:not(.hidden), select:not(.hidden)');
+    if (!label || !ctrl) return;
+    if (!ctrl.id) {
+      const base = ctrl.dataset.k ? 'ps-f-' + ctrl.dataset.k.replace(/[^a-zA-Z0-9_-]/g, '') : 'ps-f-' + (seq++);
+      ctrl.id = document.getElementById(base) ? base + '-' + (seq++) : base;
+    }
+    label.htmlFor = ctrl.id;
+  });
+}
 
 /* ===== Workflow routes & Stage Gate metadata ===== */
 const ROUTE_CONFIG = {
@@ -1841,12 +2180,12 @@ const ROUTE_CONFIG = {
   full: { label: 'پرونده جامع پروژه', stages: [0, 1, 2, 3, 4, 5] }
 };
 const STAGE_META = [
-  { name: 'ایده و تشخیص', doc: '01-Idea-Brief / 02-Discovery-Report', gateQuestion: 'آیا مسئله، مخاطب، هدف و درخواست نهایی آن‌قدر روشن شده که وارد طراحی طرح شویم؟', coreKeys: ['title', 'idea', 'problem', 'audience', 'ask'], tables: [] },
-  { name: 'طرح و امکان‌سنجی', doc: '03-Concept-Design / 04-Feasibility-Report', gateQuestion: 'آیا راهکار، محدوده، امکان‌پذیری، برآورد اولیه هزینه و ریسک‌ها قابل دفاع است؟', coreKeys: ['solution', 'outputDescription', 'generalObjective', 'feasibility'], tables: ['budget', 'risks'] },
-  { name: 'پروپوزال و اقناع', doc: '05-Proposal', gateQuestion: 'آیا ارزش پیشنهادی، خروجی/پیامد و شواهد برای ارائه و تصمیم مخاطب آماده است؟', coreKeys: ['proposer', 'value', 'deliverables', 'outcomes'], tables: ['kpis', 'evidence'] },
-  { name: 'برنامه اجرایی', doc: '06-Execution-Plan / 07-Project-Readiness', gateQuestion: 'آیا زمان‌بندی، مسئولیت‌ها (RACI)، حاکمیت و معیار پذیرش برای اجرا شفاف است؟', coreKeys: ['governance', 'acceptance', 'milestones'], tables: ['timeline', 'raci'] },
-  { name: 'توافق و قرارداد', doc: '08-Draft-Contract / 09-Agreement-Annexes', gateQuestion: 'آیا بندهای کلیدی توافق بررسی و برای بازبینی حقوقی نهایی ارسال شده‌اند؟', coreKeys: ['contractPartyA', 'contractPartyB', 'contractScope', 'contractPrice'], tables: [] },
-  { name: 'شروع و مدیریت', doc: '10-Project-Management-Kit', gateQuestion: 'آیا پیش‌نیازهای شروع رسمی (مجوز، پرداخت، دسترسی و کمیته راهبری) تکمیل شده‌اند؟', coreKeys: ['launchCriteria', 'launchGovernance', 'reportingCycle', 'handoverAcceptance'], tables: [] }
+  { name: 'ایده و تشخیص', doc: '01-Idea-Brief / 02-Discovery-Report', gateQuestion: 'آیا مسئله، مخاطب، هدف و درخواست نهایی آن‌قدر روشن شده که وارد طراحی طرح شویم؟', coreKeys: ['title', 'idea', 'problem', 'audience', 'ask'], tables: ['stakeholders'], optionalTables: ['stakeholders'] },
+  { name: 'طرح و امکان‌سنجی', doc: '03-Concept-Design / 04-Feasibility-Report', gateQuestion: 'آیا راهکار، محدوده، امکان‌پذیری، برآورد اولیه هزینه و ریسک‌ها قابل دفاع است؟', coreKeys: ['solution', 'outputDescription', 'generalObjective', 'feasibility'], tables: ['budget', 'risks', 'alternatives'], optionalTables: ['alternatives'] },
+  { name: 'پروپوزال و اقناع', doc: '05-Proposal', gateQuestion: 'آیا ارزش پیشنهادی، خروجی/پیامد و شواهد برای ارائه و تصمیم مخاطب آماده است؟', coreKeys: ['proposer', 'value', 'deliverables', 'outcomes'], tables: ['kpis', 'evidence'], optionalTables: [] },
+  { name: 'برنامه اجرایی', doc: '06-Execution-Plan / 07-Project-Readiness', gateQuestion: 'آیا زمان‌بندی، مسئولیت‌ها (RACI)، حاکمیت و معیار پذیرش برای اجرا شفاف است؟', coreKeys: ['governance', 'acceptance', 'milestones'], tables: ['timeline', 'raci'], optionalTables: [] },
+  { name: 'توافق و قرارداد', doc: '08-Draft-Contract / 09-Agreement-Annexes', gateQuestion: 'آیا بندهای کلیدی توافق بررسی و برای بازبینی حقوقی نهایی ارسال شده‌اند؟', coreKeys: ['contractPartyA', 'contractPartyB', 'contractScope', 'contractPrice'], tables: ['payments'], optionalTables: ['payments'] },
+  { name: 'شروع و مدیریت', doc: '10-Project-Management-Kit', gateQuestion: 'آیا پیش‌نیازهای شروع رسمی (مجوز، پرداخت، دسترسی و کمیته راهبری) تکمیل شده‌اند؟', coreKeys: ['launchCriteria', 'launchGovernance', 'reportingCycle', 'handoverAcceptance'], tables: ['decisions'], optionalTables: ['decisions'] }
 ];
 const GATE_STATUS_LABELS = {
   draft: 'در حال تکمیل',
@@ -2146,14 +2485,26 @@ function ensureSpecial() {
       box.appendChild(wrap);
     });
   });
+  wireFormAccessibility();
 }
 
-/* ===== Structured registers ===== */
+/* ===== Structured registers (10 modules across 6 stages) ===== */
 const RISK_SCALE_OPTIONS = ['', '1', '2', '3', '4', '5'];
+const LEVEL_3_OPTIONS = ['', 'کم', 'متوسط', 'زیاد'];
 const RISK_STATUS_OPTIONS = ['', 'باز / نیازمند پیگیری', 'اقدام پیشگیرانه', 'کنترل‌شده در برنامه', 'منتقل‌شده / پذیرفته‌شده', 'بسته‌شده'];
 const EVIDENCE_STATUS_OPTIONS = ['', 'تأییدشده', 'ارائه‌شده توسط کاربر (تأییدنشده)', 'در انتظار مدرک', 'در انتظار بررسی', 'فرض کاری', 'نمونه / تأییدنشده'];
+const ALT_VERDICT_OPTIONS = ['', 'گزینه پیشنهادی', 'جایگزین قابل بررسی', 'ردشده', 'نیازمند بررسی بیشتر'];
+const DECISION_KIND_OPTIONS = ['', 'تصمیم', 'درخواست تغییر', 'مصوبه جلسه', 'مسئله / ریسک اجرایی'];
+const DECISION_STATUS_OPTIONS = ['', 'پیشنهادی / در بررسی', 'تصویب‌شده', 'اجراشده', 'ردشده / معلق'];
 
 const STRUCTURED_CONFIG = {
+  stakeholders: {
+    body: 'stakeholderRows',
+    fields: ['name', 'role', 'influence', 'interest', 'strategy', 'owner'],
+    labels: ['نام / واحد', 'نقش', 'نفوذ', 'علاقه', 'استراتژی تعامل', 'مسئول ارتباط'],
+    selects: { influence: LEVEL_3_OPTIONS, interest: LEVEL_3_OPTIONS },
+    emptyText: 'هنوز ذی‌نفعی ثبت نشده است.'
+  },
   budget: {
     body: 'budgetRows',
     fields: ['category', 'description', 'quantity', 'unitCost', 'currency', 'paymentTime', 'basis'],
@@ -2169,6 +2520,14 @@ const STRUCTURED_CONFIG = {
     selects: { probability: RISK_SCALE_OPTIONS, impact: RISK_SCALE_OPTIONS, status: RISK_STATUS_OPTIONS },
     score: true,
     emptyText: 'هنوز ریسکی ثبت نشده است.'
+  },
+  alternatives: {
+    body: 'alternativeRows',
+    fields: ['name', 'pros', 'cons', 'costTime', 'fit', 'verdict'],
+    labels: ['گزینه / رقیب', 'مزایای کلیدی', 'معایب', 'برآورد هزینه/زمان', 'تناسب (۱–۵)', 'نتیجه مقایسه'],
+    selects: { fit: RISK_SCALE_OPTIONS, verdict: ALT_VERDICT_OPTIONS },
+    scaleFields: new Set(['fit']),
+    emptyText: 'هنوز گزینه جایگزین یا رقیبی ثبت نشده است.'
   },
   kpis: {
     body: 'kpiRows',
@@ -2194,9 +2553,23 @@ const STRUCTURED_CONFIG = {
     fields: ['activity', 'responsible', 'accountable', 'consulted', 'informed'],
     labels: ['فعالیت', 'R', 'A', 'C', 'I'],
     emptyText: 'هنوز ردیفی در ماتریس مسئولیت ثبت نشده است.'
+  },
+  payments: {
+    body: 'paymentRows',
+    fields: ['milestone', 'percent', 'amount', 'currency', 'trigger', 'timing'],
+    labels: ['مرحله / قسط', 'درصد (٪)', 'مبلغ', 'واحد پول', 'شرط آزادسازی', 'زمان تقریبی'],
+    numFields: new Set(['percent', 'amount']),
+    emptyText: 'هنوز قسط یا مرحله پرداختی ثبت نشده است.'
+  },
+  decisions: {
+    body: 'decisionRows',
+    fields: ['date', 'kind', 'summary', 'impact', 'approver', 'status'],
+    labels: ['تاریخ', 'نوع', 'شرح مصوبه / تغییر', 'اثر زمان / هزینه', 'تصمیم‌گیرنده', 'وضعیت'],
+    selects: { kind: DECISION_KIND_OPTIONS, status: DECISION_STATUS_OPTIONS },
+    emptyText: 'هنوز مصوبه یا درخواست تغییری ثبت نشده است.'
   }
 };
-const structured = { budget: [], risks: [], kpis: [], evidence: [], timeline: [], raci: [] };
+const structured = { stakeholders: [], budget: [], risks: [], alternatives: [], kpis: [], evidence: [], timeline: [], raci: [], payments: [], decisions: [] };
 
 function structuredBlank(type) {
   return Object.fromEntries(STRUCTURED_CONFIG[type].fields.map(k => [k, '']));
@@ -2275,7 +2648,9 @@ function renderStructured() {
           list.forEach(val => {
             const opt = document.createElement('option');
             opt.value = val;
-            opt.textContent = val === '' ? '—' : (cfg.score && (field === 'probability' || field === 'impact') ? formatNumber(Number(val)) : val);
+            const isScaleField = (cfg.score && (field === 'probability' || field === 'impact')) || cfg.scaleFields?.has(field);
+            const numericVal = val !== '' ? Number(normalizeDigits(val)) : NaN;
+            opt.textContent = val === '' ? '—' : (isScaleField && Number.isFinite(numericVal) ? formatNumber(numericVal) : val);
             if (val === currentVal) opt.selected = true;
             control.appendChild(opt);
           });
@@ -2305,17 +2680,33 @@ function renderStructured() {
         tr.insertBefore(makeRiskScoreCell(row.probability, row.impact), tr.children[3]);
       }
       const action = document.createElement('td');
-      const remove = document.createElement('button');
-      remove.type = 'button';
-      remove.className = 'row-remove';
-      remove.textContent = 'حذف';
-      remove.onclick = () => removeStructuredRow(type, index);
-      action.appendChild(remove);
+      const box = document.createElement('div');
+      box.className = 'row-actions';
+      const mkBtn = (label, title, cls, disabled, fn) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'row-act-btn' + (cls ? ' ' + cls : '');
+        b.textContent = label;
+        b.title = title;
+        b.setAttribute('aria-label', title + ' ردیف ' + (index + 1));
+        b.disabled = disabled;
+        b.onclick = fn;
+        return b;
+      };
+      box.append(
+        mkBtn('↑', 'انتقال به بالا', '', index === 0, () => moveStructuredRow(type, index, -1)),
+        mkBtn('↓', 'انتقال به پایین', '', index === rows.length - 1, () => moveStructuredRow(type, index, 1)),
+        mkBtn('⧉', 'کپی ردیف', '', false, () => duplicateStructuredRow(type, index)),
+        mkBtn('×', 'حذف ردیف', 'del', false, () => removeStructuredRow(type, index))
+      );
+      action.appendChild(box);
       tr.appendChild(action);
       body.appendChild(tr);
     });
   });
   updateBudgetSummary();
+  updatePaymentSummary();
+  renderAllCharts();
 }
 function normalizeDigitsIfScale(type, field, val) {
   if (type === 'risks' && (field === 'probability' || field === 'impact')) {
@@ -2376,6 +2767,27 @@ function addStructuredRow(type) {
   markDirty();
   update();
 }
+function moveStructuredRow(type, index, delta) {
+  const rows = structured[type];
+  const next = index + delta;
+  if (!rows || next < 0 || next >= rows.length) return;
+  const [moved] = rows.splice(index, 1);
+  rows.splice(next, 0, moved);
+  persistStructured();
+  renderStructured();
+  markDirty();
+  update();
+}
+function duplicateStructuredRow(type, index) {
+  const rows = structured[type];
+  if (!rows || !rows[index]) return;
+  rows.splice(index + 1, 0, JSON.parse(JSON.stringify(rows[index])));
+  persistStructured();
+  renderStructured();
+  markDirty();
+  update();
+  showToast('ردیف کپی شد.', 'info');
+}
 function removeStructuredRow(type, index) {
   if (!structured[type]) return;
   structured[type].splice(index, 1);
@@ -2384,6 +2796,265 @@ function removeStructuredRow(type, index) {
   markDirty();
   update();
 }
+
+/* CSV export (UTF-8 BOM + formula-injection neutralization) & RFC-4180 import */
+function csvSafeCell(value) {
+  let s = String(value ?? '');
+  if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+  return '"' + s.replace(/"/g, '""') + '"';
+}
+function exportTableCSV(type) {
+  const cfg = STRUCTURED_CONFIG[type];
+  if (!cfg) return;
+  const headers = [...cfg.labels];
+  if (cfg.total) headers.push('جمع');
+  if (cfg.score) headers.splice(3, 0, 'امتیاز');
+  const rows = (structured[type] || []).filter(structuredRowHasValue).map(r => {
+    const vals = cfg.fields.map(f => r[f] ?? '');
+    if (cfg.total) vals.push(String(parseNum(r.quantity) * parseNum(r.unitCost)));
+    if (cfg.score) vals.splice(3, 0, String(parseNum(r.probability) * parseNum(r.impact)));
+    return vals.map(csvSafeCell).join(',');
+  });
+  const csv = '\uFEFF' + [headers.map(csvSafeCell).join(','), ...rows].join('\r\n');
+  downloadBlob(csv, `${safeSlug(get('title'), 'proposal-studio')}-${type}-${todayStamp()}.csv`, 'text/csv;charset=utf-8');
+  showToast('فایل CSV با پشتیبانی اکسل و فارسی دانلود شد.', 'good');
+}
+function parseCSVText(raw) {
+  const text = String(raw || '').replace(/^\uFEFF/, '');
+  const rows = [];
+  let row = [], cell = '', inQuotes = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i], next = text[i + 1];
+    if (inQuotes) {
+      if (ch === '"' && next === '"') { cell += '"'; i++; }
+      else if (ch === '"') inQuotes = false;
+      else cell += ch;
+    } else {
+      if (ch === '"') inQuotes = true;
+      else if (ch === ',') { row.push(cell); cell = ''; }
+      else if (ch === '\r' && next === '\n') { row.push(cell); rows.push(row); row = []; cell = ''; i++; }
+      else if (ch === '\n' || ch === '\r') { row.push(cell); rows.push(row); row = []; cell = ''; }
+      else cell += ch;
+    }
+  }
+  if (cell.length || row.length) { row.push(cell); rows.push(row); }
+  return rows.filter(r => r.some(c => String(c).trim() !== ''));
+}
+function triggerCsvImport(type) {
+  state.pendingCsvTable = type;
+  const inp = $('#csvImportInput');
+  if (inp) { inp.value = ''; inp.click(); }
+}
+function handleCsvImport(ev) {
+  const file = ev.target.files?.[0];
+  const type = state.pendingCsvTable;
+  state.pendingCsvTable = null;
+  if (!file || !type || !STRUCTURED_CONFIG[type]) return;
+  if (file.size > 2 * 1024 * 1024) { showToast('حجم فایل CSV بیش از ۲ مگابایت است.', 'bad'); ev.target.value = ''; return; }
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const matrix = parseCSVText(reader.result);
+      if (!matrix.length) { showToast('فایل CSV خالی است.', 'warn'); return; }
+      const cfg = STRUCTURED_CONFIG[type];
+      const firstRow = matrix[0].map(c => c.trim());
+      const headerMatches = firstRow.filter(h => cfg.labels.includes(h) || cfg.fields.includes(h)).length;
+      const startIdx = headerMatches >= 2 ? 1 : 0;
+      const colMap = cfg.fields.map((f, fi) => {
+        if (startIdx === 1) {
+          const byLabel = firstRow.indexOf(cfg.labels[fi]);
+          if (byLabel !== -1) return byLabel;
+          const byKey = firstRow.indexOf(f);
+          if (byKey !== -1) return byKey;
+        }
+        return fi;
+      });
+      const added = [];
+      for (let i = startIdx; i < matrix.length; i++) {
+        const src = matrix[i];
+        const obj = structuredBlank(type);
+        cfg.fields.forEach((f, fi) => { obj[f] = String(src[colMap[fi]] ?? '').replace(/^'(?=[=+\-@])/, '').trim(); });
+        if (structuredRowHasValue(obj)) added.push(obj);
+      }
+      if (!added.length) { showToast('ردیف معتبری در فایل CSV پیدا نشد.', 'warn'); return; }
+      structured[type].push(...added);
+      persistStructured();
+      renderStructured();
+      markDirty();
+      update();
+      showToast(formatNumber(added.length) + ' ردیف از فایل CSV به جدول اضافه شد.', 'good');
+    } catch (e) {
+      showToast('خواندن فایل CSV ممکن نشد.', 'bad');
+    } finally {
+      ev.target.value = '';
+    }
+  };
+  reader.readAsText(file, 'utf-8');
+}
+
+/* Payment schedule summary & sync */
+function updatePaymentSummary() {
+  const pctEl = $('#paymentPctTotal');
+  const amtEl = $('#paymentAmountTotal');
+  if (!pctEl || !amtEl) return;
+  const rows = (structured.payments || []).filter(structuredRowHasValue);
+  const pctSum = rows.reduce((s, r) => s + parseNum(r.percent), 0);
+  const byCurr = new Map();
+  rows.forEach(r => {
+    const a = parseNum(r.amount);
+    if (!a) return;
+    const c = (r.currency || 'بدون واحد').trim();
+    byCurr.set(c, (byCurr.get(c) || 0) + a);
+  });
+  const rounded = Math.round(pctSum * 100) / 100;
+  pctEl.className = !rows.length ? '' : rounded === 100 ? 'payment-ok' : 'payment-warn';
+  pctEl.textContent = 'جمع درصد: ' + formatNumber(rounded) + '٪' + (!rows.length ? '' : rounded === 100 ? ' (تکمیل ✓)' : ' (باید ۱۰۰٪ باشد)');
+  amtEl.textContent = 'جمع مبالغ: ' + (byCurr.size ? [...byCurr.entries()].map(([c, v]) => formatNumber(v) + ' ' + c).join('  +  ') : '۰');
+}
+function syncPaymentsToContract() {
+  const rows = (structured.payments || []).filter(structuredRowHasValue);
+  if (!rows.length) { showToast('ابتدا حداقل یک قسط در جدول پرداخت ثبت کنید.', 'warn'); return; }
+  const lines = rows.map((r, i) => `${formatNumber(i + 1)}) ${r.milestone || 'قسط'}: ${r.percent ? formatNumber(parseNum(r.percent)) + '٪' : ''}${r.amount ? ' (' + formatNumber(parseNum(r.amount)) + (r.currency ? ' ' + r.currency : '') + ')' : ''}${r.trigger ? ' — ' + r.trigger : ''}${r.timing ? ' [' + r.timing + ']' : ''}`);
+  const summary = 'برنامه اقساط:\n' + lines.join('\n');
+  const current = get('contractPrice');
+  const cleaned = current.replace(/\n*برنامه اقساط:[\s\S]*$/m, '').trim();
+  set('contractPrice', (cleaned ? cleaned + '\n\n' : '') + summary);
+  markDirty();
+  update();
+  showToast('خلاصه اقساط به فیلد «مبلغ و شیوه پرداخت» قرارداد منتقل شد.', 'good');
+}
+
+/* Offline SVG charts (Budget bar, 5x5 Risk heatmap, Mini Gantt timeline) */
+function buildBudgetChartSVG(colors) {
+  const primary = colors?.primary || '#1A4350';
+  const accent = colors?.accent || '#A64932';
+  const rows = (structured.budget || []).filter(r => parseNum(r.quantity) * parseNum(r.unitCost) > 0);
+  if (!rows.length) return '';
+  const { map: currTotals } = computeBudgetByCurrency();
+  const sortedCurrs = [...currTotals.entries()].sort((a, b) => b[1] - a[1]);
+  const mainCurr = sortedCurrs[0][0];
+  const byCat = new Map();
+  rows.forEach(r => {
+    const c = (r.currency || 'بدون واحد مشخص').trim();
+    if (c !== mainCurr) return;
+    const cat = (r.category || r.description || 'سایر').trim();
+    byCat.set(cat, (byCat.get(cat) || 0) + parseNum(r.quantity) * parseNum(r.unitCost));
+  });
+  const entries = [...byCat.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8);
+  if (!entries.length) return '';
+  const total = entries.reduce((s, [, v]) => s + v, 0) || 1;
+  const maxVal = entries[0][1] || 1;
+  const rowH = 30, padTop = 10, w = 640, labelW = 165, valW = 135, barMax = w - labelW - valW - 24;
+  const h = padTop + entries.length * rowH + 10;
+  const bars = entries.map(([cat, val], i) => {
+    const y = padTop + i * rowH;
+    const bw = Math.max(6, Math.round((val / maxVal) * barMax));
+    const pct = Math.round((val / total) * 100);
+    const fill = i % 2 === 0 ? primary : accent;
+    const shortCat = cat.length > 22 ? cat.slice(0, 21) + '…' : cat;
+    return `<g transform="translate(0,${y})">` +
+      `<text x="${w - 8}" y="18" text-anchor="end" font-size="11.5" fill="${primary}" font-family="Darvish,Tahoma,sans-serif">${esc(shortCat)}</text>` +
+      `<rect x="${valW + 10}" y="5" width="${barMax}" height="18" rx="5" fill="#EAE2D5"/>` +
+      `<rect x="${valW + 10 + (barMax - bw)}" y="5" width="${bw}" height="18" rx="5" fill="${fill}"/>` +
+      `<text x="${valW}" y="18" text-anchor="end" font-size="11" fill="#4E666B" font-family="Darvish,Tahoma,sans-serif">${esc(formatNumber(val))} (${esc(formatNumber(pct))}٪)</text>` +
+      `</g>`;
+  }).join('');
+  const note = sortedCurrs.length > 1 ? ` · ارزهای دیگر در جدول تفکیک شده‌اند` : '';
+  return `<div class="chart-box-title"><span>نمودار سهم سرفصل‌های بودجه (${esc(mainCurr)}${esc(note)})</span><span>جمع: ${esc(formatNumber(total))}</span></div>` +
+    `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="نمودار سهم سرفصل‌های بودجه">${bars}</svg>`;
+}
+function buildRiskHeatmapSVG() {
+  const counts = Array.from({ length: 5 }, () => Array(5).fill(0));
+  let total = 0;
+  (structured.risks || []).forEach(r => {
+    const p = Math.round(parseNum(r.probability));
+    const im = Math.round(parseNum(r.impact));
+    if (p >= 1 && p <= 5 && im >= 1 && im <= 5) { counts[p - 1][im - 1]++; total++; }
+  });
+  if (!total) return '';
+  const cell = 44, ox = 72, oy = 14, w = ox + 5 * cell + 20, h = oy + 5 * cell + 42;
+  const colorFor = s => s <= 4 ? '#DCEFE5' : s <= 9 ? '#FBEBC8' : s <= 15 ? '#F5CBB6' : '#E7A190';
+  const textFor = s => s <= 4 ? '#154D3A' : s <= 9 ? '#74480B' : s <= 15 ? '#87331C' : '#6A1B0E';
+  let cells = '';
+  for (let p = 5; p >= 1; p--) {
+    const rowY = oy + (5 - p) * cell;
+    cells += `<text x="${ox - 10}" y="${rowY + 26}" text-anchor="end" font-size="11" fill="#4E666B" font-family="Darvish,Tahoma,sans-serif">احتمال ${esc(formatNumber(p))}</text>`;
+    for (let im = 1; im <= 5; im++) {
+      const colX = ox + (im - 1) * cell;
+      const sc = p * im;
+      const cnt = counts[p - 1][im - 1];
+      cells += `<rect x="${colX + 2}" y="${rowY + 2}" width="${cell - 4}" height="${cell - 4}" rx="7" fill="${colorFor(sc)}" stroke="${cnt ? textFor(sc) : 'rgba(26,67,80,.14)'}" stroke-width="${cnt ? 2 : 1}"/>`;
+      cells += `<text x="${colX + cell / 2}" y="${rowY + 27}" text-anchor="middle" font-size="${cnt ? 14 : 10}" font-weight="${cnt ? 700 : 400}" opacity="${cnt ? 1 : 0.45}" fill="${textFor(sc)}" font-family="Darvish,Tahoma,sans-serif">${cnt ? esc(formatNumber(cnt)) : '·'}</text>`;
+    }
+  }
+  for (let im = 1; im <= 5; im++) {
+    cells += `<text x="${ox + (im - 1) * cell + cell / 2}" y="${oy + 5 * cell + 18}" text-anchor="middle" font-size="11" fill="#4E666B" font-family="Darvish,Tahoma,sans-serif">اثر ${esc(formatNumber(im))}</text>`;
+  }
+  cells += `<text x="${ox + 2.5 * cell}" y="${h - 6}" text-anchor="middle" font-size="11" fill="#4E666B" font-family="Darvish,Tahoma,sans-serif">شدت اثر (۱ تا ۵) — اعداد داخل خانه‌ها تعداد ریسک‌های ثبت‌شده هستند</text>`;
+  return `<div class="chart-box-title"><span>ماتریس تصویری ۵×۵ ریسک (Heatmap)</span><span>کل ریسک‌های امتیازدهی‌شده: ${esc(formatNumber(total))}</span></div>` +
+    `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="ماتریس حرارتی ۵ در ۵ ریسک">${cells}</svg>`;
+}
+function buildTimelineGanttSVG(colors) {
+  const primary = colors?.primary || '#1A4350';
+  const accent = colors?.accent || '#A64932';
+  const rows = (structured.timeline || []).filter(r => (r.activity || '').trim());
+  if (!rows.length) return '';
+  let cursor = 1;
+  const parsed = rows.slice(0, 12).map(r => {
+    const st = normalizeDigits(r.start || '');
+    const du = normalizeDigits(r.duration || '');
+    const range = st.match(/(\d+(?:\.\d+)?)\s*(?:تا|-|–|to)\s*(\d+(?:\.\d+)?)/i);
+    let start, end;
+    if (range) {
+      start = Math.max(1, Number(range[1]));
+      end = Math.max(start, Number(range[2]));
+    } else {
+      const sm = st.match(/(\d+(?:\.\d+)?)/);
+      const dm = du.match(/(\d+(?:\.\d+)?)/);
+      start = sm ? Math.max(1, Number(sm[1])) : cursor;
+      const len = dm ? Math.max(1, Number(dm[1])) : 1;
+      end = start + len - 1;
+    }
+    cursor = end + 1;
+    return { label: r.activity.trim(), start, span: Math.max(1, end - start + 1), meta: (r.start || r.duration || '').trim() };
+  });
+  const maxUnit = Math.max(...parsed.map(p => p.start + p.span - 1), 1);
+  const w = 640, labelW = 195, trackW = w - labelW - 26, rowH = 30, padTop = 10;
+  const h = padTop + parsed.length * rowH + 24;
+  const unitW = trackW / maxUnit;
+  let content = '';
+  const step = maxUnit > 16 ? Math.ceil(maxUnit / 12) : 1;
+  for (let u = 1; u <= maxUnit; u += step) {
+    const x = 14 + trackW - (u - 1) * unitW;
+    content += `<line x1="${x}" y1="${padTop}" x2="${x}" y2="${h - 22}" stroke="rgba(26,67,80,.12)" stroke-dasharray="3 3"/>`;
+    content += `<text x="${x - (unitW * step) / 2}" y="${h - 6}" text-anchor="middle" font-size="10.5" fill="#4E666B" font-family="Darvish,Tahoma,sans-serif">${esc(formatNumber(u))}</text>`;
+  }
+  parsed.forEach((p, i) => {
+    const y = padTop + i * rowH;
+    const bw = Math.max(10, p.span * unitW - 3);
+    const bx = 14 + trackW - (p.start - 1 + p.span) * unitW + 1.5;
+    const shortLbl = p.label.length > 26 ? p.label.slice(0, 25) + '…' : p.label;
+    content += `<g transform="translate(0,${y})">` +
+      `<text x="${w - 8}" y="18" text-anchor="end" font-size="11.5" fill="${primary}" font-family="Darvish,Tahoma,sans-serif">${esc(shortLbl)}</text>` +
+      `<rect x="14" y="6" width="${trackW}" height="16" rx="5" fill="#EAE2D5"/>` +
+      `<rect x="${bx}" y="6" width="${bw}" height="16" rx="5" fill="${i % 2 === 0 ? primary : accent}"/>` +
+      `</g>`;
+  });
+  return `<div class="chart-box-title"><span>نمای خط زمانی (Mini Gantt)</span><span>${esc(formatNumber(parsed.length))} فعالیت · بازه تقریبی ${esc(formatNumber(maxUnit))} واحد</span></div>` +
+    `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="نمودار خط زمانی فعالیت‌ها">${content}</svg>`;
+}
+function renderAllCharts() {
+  const setBox = (id, html) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.innerHTML = html;
+    el.classList.toggle('hidden', !html);
+  };
+  setBox('budgetChartBox', buildBudgetChartSVG());
+  setBox('riskHeatmapBox', buildRiskHeatmapSVG());
+  setBox('timelineGanttBox', buildTimelineGanttSVG());
+}
+
 function handleStructuredChange(event) {
   const el = event.target;
   if (!el || !el.matches('[data-table][data-row][data-field]')) return;
@@ -2399,15 +3070,17 @@ function handleStructuredChange(event) {
     const cell = tr?.querySelector('.row-total');
     if (cell) cell.textContent = formatNumber(parseNum(row.quantity) * parseNum(row.unitCost));
     updateBudgetSummary();
-  }
-  if (type === 'risks') {
+    renderAllCharts();
+  } else if (type === 'risks') {
     const tr = el.closest('tr');
     const row = structured.risks[index];
     const cell = tr?.querySelector('.row-total');
-    if (cell) {
-      const fresh = makeRiskScoreCell(row.probability, row.impact);
-      cell.replaceWith(fresh);
-    }
+    if (cell) cell.replaceWith(makeRiskScoreCell(row.probability, row.impact));
+    renderAllCharts();
+  } else if (type === 'timeline') {
+    renderAllCharts();
+  } else if (type === 'payments') {
+    updatePaymentSummary();
   }
   markDirty();
   update();
@@ -2434,15 +3107,33 @@ function filledTableRows(type) {
 function stageFields(stageIndex) {
   const sec = document.getElementById('stage' + stageIndex);
   if (!sec) return [];
-  return [...sec.querySelectorAll('[data-k]')].filter(e => e.dataset.k !== 'structuredData');
+  const quick = state.formMode === 'quick';
+  return [...sec.querySelectorAll('[data-k]')].filter(e => {
+    if (e.dataset.k === 'structuredData') return false;
+    if (quick && e.closest('[data-level="advanced"]')) return false;
+    return true;
+  });
 }
 function stageCompletion(stageIndex) {
   const fields = stageFields(stageIndex);
-  const tables = STAGE_META[stageIndex]?.tables || [];
-  const total = fields.length + tables.reduce((n, t) => n + (structured[t]?.length || 0), 0);
-  const done = fields.filter(e => e.value.trim() !== '').length + tables.reduce((n, t) => n + filledTableRows(t), 0);
+  const meta = STAGE_META[stageIndex] || { tables: [], optionalTables: [], coreKeys: [] };
+  const quick = state.formMode === 'quick';
+  const tables = meta.tables.filter(t => !(quick && meta.optionalTables?.includes(t)));
+  let tableTotal = 0, tableDone = 0;
+  tables.forEach(t => {
+    const filled = filledTableRows(t);
+    if (filled > 0) {
+      tableTotal += filled;
+      tableDone += filled;
+    } else if (!meta.optionalTables?.includes(t)) {
+      // Do not penalize unedited blank rows added by user; count 1 slot when a core table is still empty.
+      tableTotal += 1;
+    }
+  });
+  const total = fields.length + tableTotal;
+  const done = fields.filter(e => e.value.trim() !== '').length + tableDone;
   const pct = total ? Math.round((done / total) * 100) : 0;
-  const coreKeys = STAGE_META[stageIndex]?.coreKeys || [];
+  const coreKeys = meta.coreKeys || [];
   const coreDone = coreKeys.filter(k => get(k) !== '').length;
   const isComplete = coreKeys.length > 0 && coreDone === coreKeys.length;
   return { done, total, pct, coreDone, coreTotal: coreKeys.length, isComplete };
@@ -2468,97 +3159,149 @@ function diagnose() {
   const contentOnlyTypes = activeTypes(false);
   const d = types.map(t => special[t].label).join(' + ');
   const goals = group('goal');
-  const issues = [];
-  const contradictions = [];
+  const issueItems = [];
+  const contradictionItems = [];
+  const addIssue = (text, stage, key) => issueItems.push({ text, stage, key });
+  const addContra = (text, stage, key) => contradictionItems.push({ text, stage, key });
 
   const financialRelevant = types.some(t => ['business', 'investment', 'grant', 'project', 'tender', 'feasibility'].includes(t)) || /بودجه|سرمایه|هزینه|پرداخت|تأمین مالی/.test(get('ask'));
   const executionRelevant = types.some(t => ['project', 'technical', 'investment', 'grant', 'tender', 'social', 'feasibility'].includes(t));
 
   // Stage 0
-  if (!get('title') && !get('idea')) issues.push('عنوان یا شرح اولیه موضوع ثبت نشده است.');
-  if (!get('docFamily') && !get('selfDoc')) issues.push('خانواده ارتباطی یا نوع دقیق سند مشخص نشده است.');
-  if (!get('dataStatus')) issues.push('وضعیت کلی اعتبار اطلاعات هنوز تعیین نشده است.');
-  if (!get('problem')) issues.push('مسئله، نیاز یا فرصت هنوز توضیح داده نشده است.');
-  if (!get('audience') && !get('audienceType')) issues.push('مخاطب یا گروه تصمیم‌گیرنده مشخص نشده است.');
-  if (!goals.length && !get('ask')) issues.push('هدف ارائه یا درخواست نهایی روشن نیست.');
+  if (!get('title') && !get('idea')) addIssue('عنوان یا شرح اولیه موضوع ثبت نشده است.', 0, 'title');
+  if (!get('docFamily') && !get('selfDoc')) addIssue('خانواده ارتباطی یا نوع دقیق سند مشخص نشده است.', 0, 'docFamily');
+  if (!get('dataStatus')) addIssue('وضعیت کلی اعتبار اطلاعات هنوز تعیین نشده است.', 0, 'dataStatus');
+  if (!get('problem')) addIssue('مسئله، نیاز یا فرصت هنوز توضیح داده نشده است.', 0, 'problem');
+  if (!get('audience') && !get('audienceType')) addIssue('مخاطب یا گروه تصمیم‌گیرنده مشخص نشده است.', 0, 'audience');
+  if (!goals.length && !get('ask')) addIssue('هدف ارائه یا درخواست نهایی روشن نیست.', 0, 'ask');
 
   // Stage 1
   if (hasStage(1)) {
-    if (!get('solution') && !get('outputDescription')) issues.push('راهکار یا خروجی پیشنهادی (مرحله ۲) تعریف نشده است.');
-    if (!get('generalObjective') && !get('specificObjectives')) issues.push('اهداف کلی یا اختصاصی (مرحله ۲) ثبت نشده‌اند.');
-    if (executionRelevant && !get('method') && !get('phases') && !filledTableRows('timeline')) issues.push('روش یا مراحل اجرا مشخص نشده است.');
+    if (!get('solution') && !get('outputDescription')) addIssue('راهکار یا خروجی پیشنهادی (مرحله ۲) تعریف نشده است.', 1, 'solution');
+    if (!get('generalObjective') && !get('specificObjectives')) addIssue('اهداف کلی یا اختصاصی (مرحله ۲) ثبت نشده‌اند.', 1, 'generalObjective');
+    if (executionRelevant && !get('method') && !get('phases') && !filledTableRows('timeline')) addIssue('روش یا مراحل اجرا مشخص نشده است.', 1, 'method');
     if (financialRelevant && !get('budget') && !get('budgetDetails') && !get('resources') && !filledTableRows('budget')) {
-      issues.push('اطلاعات مالی/بودجه (متن یا جدول بودجه) ثبت نشده است؛ در نبود عدد، «نیازمند برآورد» بنویسید.');
+      addIssue('اطلاعات مالی/بودجه (متن یا جدول بودجه) ثبت نشده است؛ در نبود عدد، «نیازمند برآورد» بنویسید.', 1, '#budgetModule');
     }
-    if (executionRelevant && !get('risks') && !filledTableRows('risks')) issues.push('ریسک‌ها (متن یا ماتریس ریسک) هنوز ثبت نشده‌اند.');
+    if (executionRelevant && !get('risks') && !filledTableRows('risks')) addIssue('ریسک‌ها (متن یا ماتریس ریسک) هنوز ثبت نشده‌اند.', 1, '#riskModule');
   }
 
   // Stage 2
   if (hasStage(2)) {
-    if (!get('proposer')) issues.push('نام پیشنهاددهنده / سازمان مجری (مرحله ۳) وارد نشده است.');
-    if (!get('value')) issues.push('ارزش پیشنهادی برای مخاطب (مرحله ۳) تعریف نشده است.');
-    if (!get('evidence') && !get('sources') && !filledTableRows('evidence')) issues.push('شواهد و منابع پشتیبان (متن یا دفتر شواهد) ثبت نشده‌اند.');
-    if (!get('deliverables')) issues.push('خروجی‌های مستقیم (Outputs) مشخص نشده‌اند.');
-    if (!get('outcomes')) issues.push('پیامدهای مورد انتظار (Outcomes) مشخص نشده‌اند.');
-    if (!get('kpis') && !filledTableRows('kpis')) issues.push('شاخص‌های کلیدی عملکرد (KPI) در متن یا جدول ثبت نشده‌اند.');
+    if (!get('proposer')) addIssue('نام پیشنهاددهنده / سازمان مجری (مرحله ۳) وارد نشده است.', 2, 'proposer');
+    if (!get('value')) addIssue('ارزش پیشنهادی برای مخاطب (مرحله ۳) تعریف نشده است.', 2, 'value');
+    if (!get('evidence') && !get('sources') && !filledTableRows('evidence')) addIssue('شواهد و منابع پشتیبان (متن یا دفتر شواهد) ثبت نشده‌اند.', 2, '#evidenceModule');
+    if (!get('deliverables')) addIssue('خروجی‌های مستقیم (Outputs) مشخص نشده‌اند.', 2, 'deliverables');
+    if (!get('outcomes')) addIssue('پیامدهای مورد انتظار (Outcomes) مشخص نشده‌اند.', 2, 'outcomes');
+    if (!get('kpis') && !filledTableRows('kpis')) addIssue('شاخص‌های کلیدی عملکرد (KPI) در متن یا جدول ثبت نشده‌اند.', 2, '#kpiModule');
     if (types.some(t => ['social', 'policy', 'feasibility', 'investment'].includes(t)) && !get('impact')) {
-      issues.push('برای مسیر فعال، اثر بلندمدت (Impact) بررسی و تعریف شود.');
+      addIssue('برای مسیر فعال، اثر بلندمدت (Impact) بررسی و تعریف شود.', 2, 'impact');
     }
   }
 
   // Stage 3
   if (hasStage(3)) {
-    if (!get('implementation') && !filledTableRows('timeline')) issues.push('برنامه اقدام یا جدول زمان‌بندی (مرحله ۴) خالی است.');
-    if (!get('responsibilities') && !filledTableRows('raci')) issues.push('تقسیم مسئولیت‌ها یا ماتریس RACI (مرحله ۴) ثبت نشده است.');
-    if (!get('acceptance')) issues.push('معیار پذیرش تحویل‌دادنی‌ها (مرحله ۴) مشخص نشده است.');
+    if (!get('implementation') && !filledTableRows('timeline')) addIssue('برنامه اقدام یا جدول زمان‌بندی (مرحله ۴) خالی است.', 3, '#timelineModule');
+    if (!get('responsibilities') && !filledTableRows('raci')) addIssue('تقسیم مسئولیت‌ها یا ماتریس RACI (مرحله ۴) ثبت نشده است.', 3, '#raciModule');
+    if (!get('acceptance')) addIssue('معیار پذیرش تحویل‌دادنی‌ها (مرحله ۴) مشخص نشده است.', 3, 'acceptance');
   }
 
-  // Stage 4 (if active or partially started)
+  // Stage 4 (also checked in default smart full route "")
+  const routeKey = get('workflowRoute');
+  const isDefaultFull = routeKey === '' || routeKey === 'full';
   const contractKeys = ['contractPartyA', 'contractPartyB', 'contractScope', 'contractPrice', 'contractTerm', 'contractIP', 'contractConfidentiality'];
-  const contractStarted = contractKeys.some(k => get(k));
-  if (hasStage(4) && (get('workflowRoute') === 'contract' || get('workflowRoute') === 'full' || contractStarted)) {
-    if (!get('contractPartyA') || !get('contractPartyB')) issues.push('مشخصات هر دو طرف قرارداد (مرحله ۵) هنوز کامل نیست.');
-    if (!get('contractScope')) issues.push('موضوع و محدوده تعهدات قراردادی (مرحله ۵) ثبت نشده است.');
-    if (!get('contractPrice')) issues.push('مبلغ و شیوه پرداخت قراردادی (مرحله ۵) مشخص نشده است.');
+  const contractStarted = contractKeys.some(k => get(k)) || filledTableRows('payments') > 0;
+  if (hasStage(4) && (routeKey === 'contract' || routeKey === 'launch' || isDefaultFull || contractStarted)) {
+    if (!get('contractPartyA') || !get('contractPartyB')) addIssue('مشخصات هر دو طرف قرارداد (مرحله ۵) هنوز کامل نیست.', 4, 'contractPartyA');
+    if (!get('contractScope')) addIssue('موضوع و محدوده تعهدات قراردادی (مرحله ۵) ثبت نشده است.', 4, 'contractScope');
+    if (!get('contractPrice')) addIssue('مبلغ و شیوه پرداخت قراردادی (مرحله ۵) مشخص نشده است.', 4, 'contractPrice');
   }
 
-  // Stage 5 (if active or partially started)
+  // Stage 5 (also checked in default smart full route "")
   const launchKeys = ['launchCriteria', 'launchGovernance', 'reportingCycle', 'launchChangeControl', 'handoverAcceptance', 'postEvaluation'];
-  const launchStarted = launchKeys.some(k => get(k));
-  if (hasStage(5) && (get('workflowRoute') === 'launch' || get('workflowRoute') === 'full' || launchStarted)) {
-    if (!get('launchCriteria')) issues.push('شرایط شروع رسمی پروژه (مرحله ۶) تعریف نشده است.');
-    if (!get('launchGovernance')) issues.push('ساختار راهبری حین اجرا (مرحله ۶) مشخص نشده است.');
-    if (!get('handoverAcceptance')) issues.push('فرایند تحویل و پذیرش نهایی (مرحله ۶) ثبت نشده است.');
+  const launchStarted = launchKeys.some(k => get(k)) || filledTableRows('decisions') > 0;
+  if (hasStage(5) && (routeKey === 'launch' || isDefaultFull || launchStarted)) {
+    if (!get('launchCriteria')) addIssue('شرایط شروع رسمی پروژه (مرحله ۶) تعریف نشده است.', 5, 'launchCriteria');
+    if (!get('launchGovernance')) addIssue('ساختار راهبری حین اجرا (مرحله ۶) مشخص نشده است.', 5, 'launchGovernance');
+    if (!get('handoverAcceptance')) addIssue('فرایند تحویل و پذیرش نهایی (مرحله ۶) ثبت نشده است.', 5, 'handoverAcceptance');
   }
 
   // Contradictions
   if (/ایده خام/.test(get('maturity')) && /آماده اجرا|استقرار|تحویل نهایی/.test(get('phases') + ' ' + get('implementation'))) {
-    contradictions.push('بلوغ پروژه «ایده خام» است اما فعالیت اجرایی/تحویل نهایی ثبت شده؛ سطح بلوغ یا مراحل را بازبینی کنید.');
+    addContra('بلوغ پروژه «ایده خام» است اما فعالیت اجرایی/تحویل نهایی ثبت شده؛ سطح بلوغ یا مراحل را بازبینی کنید.', 0, 'maturity');
   }
   if (/هنوز مشخص نیست/.test(get('audienceType')) && get('audience')) {
-    contradictions.push('نوع مخاطب «نامشخص» انتخاب شده ولی نام مخاطب درج شده است؛ نوع سازمان را تعیین کنید.');
+    addContra('نوع مخاطب «نامشخص» انتخاب شده ولی نام مخاطب درج شده است؛ نوع سازمان را تعیین کنید.', 0, 'audienceType');
   }
   if (/غیردرخواستی/.test(get('solicitation')) && /RFP|RFQ|فراخوان رسمی|مناقصه/i.test(get('guidelines'))) {
-    contradictions.push('ارتباط «غیردرخواستی» انتخاب شده اما به RFP/فراخوان رسمی اشاره شده است.');
+    addContra('ارتباط «غیردرخواستی» انتخاب شده اما به RFP/فراخوان رسمی اشاره شده است.', 0, 'solicitation');
   }
-  // Fixed: checks content signals independent of selfDoc so this rule actually works.
   if (/پروپوزال پژوهشی|research proposal/i.test(get('selfDoc')) && !contentOnlyTypes.includes('research') && (get('idea') || get('problem') || get('domain'))) {
-    contradictions.push('نوع سند انتخابی «پژوهشی» است، اما در عنوان، حوزه یا شرح ایده سرنخ روشن پژوهشی دیده نمی‌شود.');
+    addContra('نوع سند انتخابی «پژوهشی» است، اما در عنوان، حوزه یا شرح ایده سرنخ روشن پژوهشی دیده نمی‌شود.', 0, 'selfDoc');
   }
   if (/نیازمند برآورد/.test(get('budget')) && get('budgetDetails') && /مبلغ قطعی|نهایی|تأییدشده/.test(get('budgetDetails'))) {
-    contradictions.push('بودجه کل «نیازمند برآورد» است اما توضیحات بودجه، مبلغ قطعی را القا می‌کند.');
+    addContra('بودجه کل «نیازمند برآورد» است اما توضیحات بودجه، مبلغ قطعی را القا می‌کند.', 2, 'budget');
   }
   if (/Business Plan|طرح کسب.?وکار/.test(get('selfDoc')) && /فقط فروش یک خدمت|یک قرارداد مشخص/.test(get('idea') + ' ' + get('problem'))) {
-    contradictions.push('ممکن است Business Proposal برای یک معامله مشخص مناسب‌تر از Business Plan جامع باشد.');
+    addContra('ممکن است Business Proposal برای یک معامله مشخص مناسب‌تر از Business Plan جامع باشد.', 0, 'selfDoc');
   }
   if (/مستند و عمدتاً تأییدشده/.test(get('dataStatus')) && structured.evidence.some(r => /نمونه|تأییدنشده|در انتظار/.test(r.verification || ''))) {
-    contradictions.push('وضعیت کلی داده‌ها «مستند و تأییدشده» انتخاب شده ولی هنوز ردیف‌های تأییدنشده/نمونه در دفتر شواهد وجود دارد.');
+    addContra('وضعیت کلی داده‌ها «مستند و تأییدشده» انتخاب شده ولی هنوز ردیف‌های تأییدنشده/نمونه در دفتر شواهد وجود دارد.', 2, '#evidenceModule');
   }
   if (computeBudgetByCurrency().map.size > 1) {
-    contradictions.push('در جدول بودجه بیش از یک واحد پول ثبت شده است؛ جمع کل به‌صورت تفکیکی نمایش داده می‌شود و بدون نرخ معتبر تبدیل نشده است.');
+    addContra('در جدول بودجه بیش از یک واحد پول ثبت شده است؛ جمع کل به‌صورت تفکیکی نمایش داده می‌شود و بدون نرخ معتبر تبدیل نشده است.', 1, '#budgetModule');
+  }
+  const payRows = (structured.payments || []).filter(structuredRowHasValue);
+  if (payRows.length) {
+    const payPct = Math.round(payRows.reduce((s, r) => s + parseNum(r.percent), 0) * 100) / 100;
+    if (payPct !== 100) addContra('مجموع درصد اقساط پرداخت (' + formatNumber(payPct) + '٪) برابر با ۱۰۰٪ نیست.', 4, '#paymentsModule');
   }
 
-  return { types, d, issues, contradictions, financialRelevant, executionRelevant };
+  return {
+    types, d,
+    issues: issueItems.map(i => i.text),
+    contradictions: contradictionItems.map(i => i.text),
+    issueItems, contradictionItems,
+    financialRelevant, executionRelevant
+  };
+}
+
+function jumpToField(stageIdx, keyOrSel) {
+  if (typeof stageIdx === 'number' && stageIdx >= 0 && stageIdx <= 5) go(stageIdx);
+  if (!keyOrSel) return;
+  window.setTimeout(() => {
+    const el = keyOrSel.startsWith('#') ? document.querySelector(keyOrSel) : document.querySelector(`[data-k="${keyOrSel}"]`);
+    if (!el) return;
+    if (state.formMode === 'quick' && el.closest('[data-level="advanced"]')) {
+      setFormMode('full', false);
+      showToast('برای نمایش این فیلد، نمای فرم به «حالت جامع» تغییر یافت.', 'info');
+    }
+    const target = el.closest('.field') || el;
+    target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    target.classList.remove('field-focus-flash');
+    void target.offsetWidth;
+    target.classList.add('field-focus-flash');
+    if (typeof el.focus === 'function' && el.matches('input,textarea,select,button')) {
+      el.focus({ preventScroll: true });
+    }
+  }, 60);
+}
+
+function computeReadiness(completionPct) {
+  const stages = activeRoute().stages;
+  const evRows = (structured.evidence || []).filter(structuredRowHasValue);
+  let evidencePct = 0;
+  if (evRows.length) {
+    const verified = evRows.filter(r => /تأییدشده/.test(r.verification || '') && !/تأییدنشده/.test(r.verification || '')).length;
+    const partial = evRows.filter(r => /در انتظار|فرض کاری|ارائه‌شده/.test(r.verification || '')).length;
+    evidencePct = Math.round(((verified + partial * 0.35) / evRows.length) * 100);
+  }
+  const goCount = stages.filter(i => state.stageGates[i]?.status === 'go').length;
+  const gatePct = stages.length ? Math.round((goCount / stages.length) * 100) : 0;
+  const totalQa = $$('[data-q]').length || 1;
+  const qaPct = Math.round((checks().length / totalQa) * 100);
+  const overall = Math.round(completionPct * 0.4 + evidencePct * 0.2 + gatePct * 0.2 + qaPct * 0.2);
+  return { overall, completionPct, evidencePct, gatePct, qaPct };
 }
 
 function toggleAllIssues() {
@@ -2593,8 +3336,8 @@ function markAsRealProject(notify = false) {
   if (notify) showToast('حالت نمونه غیرفعال شد؛ این فرم اکنون به‌عنوان پروژه واقعی تلقی می‌شود.', 'good');
 }
 
-function returnToDemoMode() {
-  if (loadDemoData('technical', false)) {
+async function returnToDemoMode() {
+  if (await loadDemoData('technical', false)) {
     showToast('حالت نمونه فرضی دوباره بارگذاری شد.', 'good');
   }
 }
@@ -2606,6 +3349,7 @@ function renderLive() {
   const pct = n ? Math.max(0, Math.min(100, Math.round((a / n) * 100))) : 0;
   const d = diagnose();
   const totalAlerts = d.issues.length + d.contradictions.length;
+  const rd = computeReadiness(pct);
 
   $('#routeBadge').textContent = 'مسیر فعال: ' + route.label;
   $('#percent').textContent = formatNumber(pct) + '٪';
@@ -2617,33 +3361,49 @@ function renderLive() {
   $('.progress').setAttribute('aria-valuenow', String(pct));
   $('.bar').setAttribute('aria-valuenow', String(pct));
 
-  const visibleIssues = state.showAllIssues ? d.issues : d.issues.slice(0, 6);
-  const moreCount = d.issues.length - visibleIssues.length;
+  const rdBox = $('#readinessBox');
+  if (rdBox) {
+    rdBox.innerHTML =
+      `<div class="readiness-head"><span>شاخص آمادگی ارسال</span><strong>${formatNumber(rd.overall)} / ۱۰۰</strong></div>` +
+      `<div class="readiness-grid">` +
+        `<div class="r-item"><div class="r-item-top"><span>تکمیل فرم</span><span>${formatNumber(rd.completionPct)}٪</span></div><div class="r-bar"><span style="width:${rd.completionPct}%"></span></div></div>` +
+        `<div class="r-item"><div class="r-item-top"><span>اعتبار شواهد</span><span>${formatNumber(rd.evidencePct)}٪</span></div><div class="r-bar good"><span style="width:${rd.evidencePct}%"></span></div></div>` +
+        `<div class="r-item"><div class="r-item-top"><span>دروازه تصمیم</span><span>${formatNumber(rd.gatePct)}٪</span></div><div class="r-bar accent"><span style="width:${rd.gatePct}%"></span></div></div>` +
+        `<div class="r-item"><div class="r-item-top"><span>کنترل کیفیت</span><span>${formatNumber(rd.qaPct)}٪</span></div><div class="r-bar good"><span style="width:${rd.qaPct}%"></span></div></div>` +
+      `</div>`;
+  }
+
+  const renderJumpLi = item => {
+    const keyArg = item.key ? `'${item.key.replace(/'/g, '')}'` : "''";
+    return `<li><button type="button" class="issue-jump" onclick="jumpToField(${item.stage},${keyArg})">${esc(item.text)}</button></li>`;
+  };
+  const visibleIssues = state.showAllIssues ? d.issueItems : d.issueItems.slice(0, 6);
+  const moreCount = d.issueItems.length - visibleIssues.length;
   $('#liveAnalysis').innerHTML =
     `<div class="statusrow">` +
     `<span class="pill ${totalAlerts ? 'warn' : 'good'}">${totalAlerts ? 'نیازمند تکمیل' : 'وضعیت اولیه مناسب'}</span>` +
     `<span class="pill">${formatNumber(d.types.length)} مسیر تخصصی</span>` +
     `</div>` +
-    `<b>موارد ناقص (${formatNumber(d.issues.length)}):</b>` +
-    `<ul>${visibleIssues.map(x => '<li>' + esc(x) + '</li>').join('') || '<li>خلأ اصلی در مسیر فعال شناسایی نشد.</li>'}</ul>` +
-    (d.issues.length > 6 ? `<button type="button" class="link-btn" onclick="toggleAllIssues()">${state.showAllIssues ? 'نمایش خلاصه (۶ مورد)' : 'نمایش همه موارد (+' + formatNumber(moreCount) + ' مورد دیگر)'}</button>` : '') +
-    (d.contradictions.length ? `<b>تناقض‌ها و هشدارها (${formatNumber(d.contradictions.length)}):</b><ul>${d.contradictions.map(x => '<li>' + esc(x) + '</li>').join('')}</ul>` : '');
+    `<b>موارد ناقص (${formatNumber(d.issueItems.length)}):</b>` +
+    `<ul>${visibleIssues.map(renderJumpLi).join('') || '<li>خلأ اصلی در مسیر فعال شناسایی نشد.</li>'}</ul>` +
+    (d.issueItems.length > 6 ? `<button type="button" class="link-btn" onclick="toggleAllIssues()">${state.showAllIssues ? 'نمایش خلاصه (۶ مورد)' : 'نمایش همه موارد (+' + formatNumber(moreCount) + ' مورد دیگر)'}</button>` : '') +
+    (d.contradictionItems.length ? `<b>تناقض‌ها و هشدارها (${formatNumber(d.contradictionItems.length)}):</b><ul>${d.contradictionItems.map(renderJumpLi).join('')}</ul>` : '');
 
   $('#recommendations').innerHTML = d.types.map(t =>
     `<div class="reco"><strong>${esc(special[t].label)}</strong><small>${esc(special[t].desc)}</small></div>`
   ).join('') || 'هنوز داده کافی برای پیشنهاد وجود ندارد.';
 
-  // Real per-stage readiness in sidebar
+  // Clickable per-stage readiness list in sidebar
   $('#quickList').innerHTML = STAGE_META.map((meta, idx) => {
     const comp = stageCompletion(idx);
     const inRoute = route.stages.includes(idx);
     const gate = state.stageGates[idx]?.status || 'draft';
-    const label = !inRoute ? 'اختیاری' : gate === 'go' ? 'تأیید ✓' : comp.isComplete ? 'کامل ✓' : formatNumber(comp.coreDone) + '/' + formatNumber(comp.coreTotal);
+    const label = !inRoute ? 'اختیاری' : gate === 'go' ? 'تأیید ✓' : comp.isComplete ? formatNumber(comp.pct) + '٪ ✓' : formatNumber(comp.coreDone) + '/' + formatNumber(comp.coreTotal);
     const okClass = (inRoute && (comp.isComplete || gate === 'go')) ? ' class="ok"' : '';
-    return `<div class="metric"><span>${formatNumber(idx + 1)}. ${esc(meta.name)}</span><strong${okClass}>${label}</strong></div>`;
+    return `<button type="button" class="quick-jump" onclick="go(${idx})"><span>${formatNumber(idx + 1)}. ${esc(meta.name)}</span><strong${okClass}>${label}</strong></button>`;
   }).join('');
 
-  // Step buttons: real completion % + optional state + stage gate dot
+  // Step buttons: always display real % (plus ✓ when 100%)
   $$('.stepbtn').forEach((b, i) => {
     const comp = stageCompletion(i);
     const inRoute = route.stages.includes(i);
@@ -2652,12 +3412,13 @@ function renderLive() {
     b.classList.toggle('done', inRoute && comp.isComplete);
     b.classList.toggle('optional', !inRoute);
     const pctEl = document.getElementById('stepPct' + i);
-    if (pctEl) pctEl.textContent = !inRoute ? 'اختیاری' : comp.isComplete ? '✓' : formatNumber(comp.pct) + '٪';
+    if (pctEl) pctEl.textContent = !inRoute ? 'اختیاری' : comp.pct === 100 ? '۱۰۰٪ ✓' : formatNumber(comp.pct) + '٪';
     const dot = document.getElementById('gateDot' + i);
     if (dot) dot.className = 'gate-dot' + (gate !== 'draft' ? ' ' + gate : '');
   });
 
   updateBudgetSummary();
+  updatePaymentSummary();
   updateStatusBadge();
 }
 
@@ -2671,6 +3432,7 @@ function setFormMode(mode, persist = true) {
   if (persist) {
     try { localStorage.setItem(MODE_KEY, state.formMode); } catch (e) { /* ignore */ }
   }
+  renderLive();
 }
 
 function go(i) {
@@ -2679,7 +3441,7 @@ function go(i) {
   $('#outputPanel').classList.add('hidden');
   $('#stageNavBar').classList.remove('hidden');
   $('#prevBtn').disabled = state.step === 0;
-  $('#nextBtn').textContent = state.step === 5 ? 'تولید پرامپت جامع ←' : 'مرحله بعد →';
+  $('#nextBtn').textContent = state.step === 5 ? 'تولید پرامپت جامع ←' : 'مرحله بعد ←';
   if (state.step === 1) ensureSpecial();
   renderStageGates();
   renderLive();
@@ -2704,7 +3466,7 @@ function fillIfAllowed(pairs, overwrite) {
   });
   return filled;
 }
-function prefillContractFromStages() {
+async function prefillContractFromStages() {
   const scopeParts = [
     get('solution') && 'موضوع و راهکار: ' + get('solution'),
     get('deliverables') && 'تحویل‌دادنی‌ها: ' + get('deliverables'),
@@ -2735,7 +3497,11 @@ function prefillContractFromStages() {
   ];
   const anyExisting = pairs.some(([k]) => get(k));
   let overwrite = false;
-  if (anyExisting) overwrite = confirm('برخی فیلدهای قرارداد از قبل پر هستند. آیا جایگزین شوند؟ (لغو = فقط فیلدهای خالی پر می‌شوند)');
+  if (anyExisting) {
+    const ans = await uiConfirm('برخی فیلدهای قرارداد از قبل پر هستند. چگونه منتقل شوند؟', { title: 'انتقال اطلاعات به قرارداد', confirmText: 'جایگزینی همه', altText: 'فقط فیلدهای خالی', cancelText: 'انصراف' });
+    if (ans === null) return;
+    overwrite = ans === true;
+  }
   const count = fillIfAllowed(pairs, overwrite);
   if (count) {
     markDirty();
@@ -2746,7 +3512,7 @@ function prefillContractFromStages() {
     showToast('فیلد خالی جدیدی برای انتقال وجود نداشت.', 'info');
   }
 }
-function prefillLaunchFromExecution() {
+async function prefillLaunchFromExecution() {
   const pairs = [
     ['launchCriteria', [get('dependencies'), 'تأیید رسمی قرارداد و ابلاغ شروع کار.'].filter(Boolean).join('\n')],
     ['launchGovernance', get('governance')],
@@ -2756,7 +3522,11 @@ function prefillLaunchFromExecution() {
   ];
   const anyExisting = pairs.some(([k]) => get(k));
   let overwrite = false;
-  if (anyExisting) overwrite = confirm('برخی فیلدهای مرحله ۶ از قبل پر هستند. آیا جایگزین شوند؟ (لغو = فقط فیلدهای خالی پر می‌شوند)');
+  if (anyExisting) {
+    const ans = await uiConfirm('برخی فیلدهای مرحله ۶ از قبل پر هستند. چگونه منتقل شوند؟', { title: 'انتقال اطلاعات به مرحله شروع', confirmText: 'جایگزینی همه', altText: 'فقط فیلدهای خالی', cancelText: 'انصراف' });
+    if (ans === null) return;
+    overwrite = ans === true;
+  }
   const count = fillIfAllowed(pairs, overwrite);
   if (count) {
     markDirty();
@@ -2816,12 +3586,16 @@ const PROJECT_SECTION_DEFS = [
   ['تحویل و پذیرش نهایی', 'handoverAcceptance'], ['ارزیابی پس از اجرا', 'postEvaluation']
 ];
 const STRUCTURED_LABELS = {
+  stakeholders: 'ماتریس ذی‌نفعان (Stakeholder Map)',
   budget: 'جدول بودجه و برآورد',
   risks: 'ماتریس ریسک',
+  alternatives: 'جدول مقایسه گزینه‌های جایگزین / رقبا',
   kpis: 'ماتریس KPI',
   evidence: 'دفتر شواهد و منابع',
   timeline: 'جدول زمان‌بندی و نقاط عطف',
-  raci: 'ماتریس مسئولیت RACI'
+  raci: 'ماتریس مسئولیت RACI',
+  payments: 'جدول برنامه پرداخت‌ها (Payment Milestones)',
+  decisions: 'دفتر مصوبات، تصمیم‌ها و درخواست تغییر'
 };
 
 function collectContextLines() {
@@ -2855,6 +3629,51 @@ function collectContextLines() {
   return { d, o, lines };
 }
 
+/* ===== Sensitive-data scanner for prompts (runs locally before copying) ===== */
+function scanSensitiveData(raw) {
+  const text = normalizeDigits(raw || '');
+  const found = [];
+  const emails = text.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g) || [];
+  if (emails.length) found.push(`ایمیل (${formatNumber(emails.length)})`);
+  const phones = text.match(/(?:\+98|0098|0)9\d{2}[\s-]?\d{3}[\s-]?\d{4}\b/g) || [];
+  if (phones.length) found.push(`شماره موبایل (${formatNumber(phones.length)})`);
+  const ibans = text.match(/\bIR\d{24}\b/gi) || [];
+  const cards = text.match(/\b(?:\d{4}[-\s]?){3}\d{4}\b/g) || [];
+  if (ibans.length + cards.length) found.push(`شبا / شماره کارت (${formatNumber(ibans.length + cards.length)})`);
+  const nationalIds = text.match(/(?:کد\s*ملی|شماره\s*ملی|national\s*id)[^\d\n]{0,12}\d{10}\b/gi) || [];
+  if (nationalIds.length) found.push(`کد ملی (${formatNumber(nationalIds.length)})`);
+  const secrets = text.match(/(?:api[_-]?key|password|secret|token|رمز\s*عبور|کلید\s*محرمانه)\s*[:=]\s*\S+/gi) || [];
+  if (secrets.length) found.push(`کلید/رمز احتمالی (${formatNumber(secrets.length)})`);
+  return found;
+}
+function renderPrivacyAlert(text) {
+  const box = $('#privacyAlert');
+  const msg = $('#privacyAlertText');
+  if (!box || !msg) return;
+  const found = scanSensitiveData(text);
+  if (!found.length) {
+    box.classList.add('hidden');
+    msg.textContent = '';
+    return;
+  }
+  msg.textContent = 'هشدار حریم خصوصی پیش از ارسال به هوش مصنوعی: موارد احتمالی زیر در متن پرامپت دیده شد ← ' + found.join('، ') + '.';
+  box.classList.remove('hidden');
+}
+function maskPromptSensitiveData() {
+  const field = $('#promptOutput');
+  if (!field || !field.value) return;
+  let s = field.value;
+  s = s.replace(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g, '[ایمیل حذف‌شده]');
+  s = s.replace(/(?:\+98|0098|0|۰)(?:9|۹)[0-9۰-۹]{2}[\s-]?[0-9۰-۹]{3}[\s-]?[0-9۰-۹]{4}/g, '[شماره تلفن حذف‌شده]');
+  s = s.replace(/\bIR[0-9۰-۹]{24}\b/gi, '[شماره شبا حذف‌شده]');
+  s = s.replace(/\b(?:[0-9۰-۹]{4}[-\s]?){3}[0-9۰-۹]{4}\b/g, '[شماره کارت حذف‌شده]');
+  s = s.replace(/((?:کد\s*ملی|شماره\s*ملی|national\s*id)[^\d۰-۹\n]{0,12})[0-9۰-۹]{10}/gi, '$1[کد ملی حذف‌شده]');
+  s = s.replace(/((?:api[_-]?key|password|secret|token|رمز\s*عبور|کلید\s*محرمانه)\s*[:=]\s*)\S+/gi, '$1[مقدار محرمانه حذف‌شده]');
+  field.value = s;
+  renderPrivacyAlert(s);
+  showToast('داده‌های حساس شناسایی‌شده فقط در متن این پرامپت ماسک شدند (فرم اصلی دست‌نخورده است).', 'good', 4500);
+}
+
 function showPromptPanel(title, promptText, statusHTML) {
   $$('.stage').forEach(s => s.classList.add('hidden'));
   $('#stageNavBar').classList.add('hidden');
@@ -2863,7 +3682,9 @@ function showPromptPanel(title, promptText, statusHTML) {
   $('#outputStatus').innerHTML = statusHTML;
   const approxTokens = Math.ceil(promptText.length / 3.5);
   $('#promptSizeInfo').textContent = `اندازه پرامپت: ${formatNumber(promptText.length)} کاراکتر (حدود ${formatNumber(approxTokens)} توکن)`;
+  renderPrivacyAlert(promptText);
   $('#outputPanel').classList.remove('hidden');
+  if (state.documentView === 'preview') refreshLivePreview();
   renderLive();
   $('#outputPanel').scrollIntoView({ behavior: 'smooth' });
 }
@@ -3015,12 +3836,31 @@ async function copyPrompt() {
   }
 }
 
-/* ===== Offline instant Markdown draft builder ===== */
-function draftDocumentFromForm() {
+/* ===== Offline instant Markdown draft builder (document-type-aware, zero skipped fields in final-dossier) ===== */
+const DOC_DRAFT_SECTIONS = {
+  'idea-brief': ['s1', 't:stakeholders'],
+  'discovery-report': ['s1', 't:stakeholders', 't:evidence', 'special'],
+  'concept-design': ['s1', 's2', 't:alternatives', 'special'],
+  'feasibility-report': ['s1', 's2', 't:budget', 't:risks', 't:alternatives', 't:evidence', 'special'],
+  'proposal': ['s1', 's2', 's3', 't:budget', 't:risks', 't:alternatives', 't:kpis', 't:evidence', 't:timeline'],
+  'execution-plan': ['s2', 's4', 't:timeline', 't:raci', 't:risks', 't:kpis'],
+  'project-readiness': ['s4', 't:timeline', 't:raci', 't:risks', 'gates'],
+  'draft-contract': ['s5', 't:payments'],
+  'agreement-annexes': ['s2', 's4', 's5', 't:budget', 't:timeline', 't:raci', 't:payments', 't:kpis'],
+  'project-management-kit': ['s4', 's6', 't:timeline', 't:raci', 't:risks', 't:kpis', 't:decisions', 'gates'],
+  'final-dossier': ['s1', 's2', 'special', 's3', 't:stakeholders', 't:budget', 't:risks', 't:alternatives', 't:kpis', 't:evidence', 't:timeline', 't:raci', 's4', 's5', 't:payments', 's6', 't:decisions', 'gates']
+};
+
+async function draftDocumentFromForm() {
   const area = $('#documentOutput');
-  if (area.value.trim() && !confirm('متن فعلی ویرایشگر با پیش‌نویس ساخته‌شده از داده‌های فرم جایگزین می‌شود. ادامه می‌دهید؟')) return;
+  if (area.value.trim()) {
+    const ok = await uiConfirm('متن فعلی ویرایشگر با پیش‌نویس ساخته‌شده از داده‌های فرم جایگزین می‌شود. ادامه می‌دهید؟', { title: 'ساخت پیش‌نویس آفلاین', confirmText: 'بله، جایگزین شود' });
+    if (!ok) return;
+  }
   const title = get('title') || 'پروژه بدون عنوان';
+  const docKey = state.activeDocumentType || 'final-dossier';
   const docLabel = $('#documentTypeSelect')?.selectedOptions?.[0]?.textContent || 'سند پروژه';
+  const plan = DOC_DRAFT_SECTIONS[docKey] || DOC_DRAFT_SECTIONS['final-dossier'];
   const out = [];
   out.push(`# ${title}`);
   out.push(`> نوع سند: ${docLabel} | مسیر: ${activeRoute().label} | وضعیت داده: ${state.isDemo ? 'نمونه فرضی (غیرواقعی)' : (get('dataStatus') || 'نیازمند ارزیابی')} | نسخه فرم: ${APP_VERSION}`);
@@ -3029,34 +3869,103 @@ function draftDocumentFromForm() {
     const body = items.filter(([, v]) => v && String(v).trim()).map(([k, v]) => `### ${k}\n${String(v).trim()}`);
     if (body.length) out.push(`## ${heading}\n\n${body.join('\n\n')}\n`);
   };
-  addSec('۱. ایده، مسئله و مخاطب', [
-    ['شرح ایده', get('idea')],
-    ['مسئله، نیاز یا فرصت', get('problem')],
-    ['پیامد وضعیت موجود', get('consequence')],
-    ['مخاطب و تصمیم‌گیرنده', [get('audience'), get('audienceType'), get('decisionMaker')].filter(Boolean).join(' — ')],
-    ['اهداف انتخاب‌شده', group('goal').join('، ')],
-    ['درخواست نهایی (The Ask)', get('ask')]
-  ]);
-  addSec('۲. راهکار، محدوده و امکان‌سنجی', [
-    ['راهکار پیشنهادی', get('solution')],
-    ['خروجی نهایی موردانتظار', get('outputDescription')],
-    ['هدف کلی', get('generalObjective')],
-    ['اهداف اختصاصی', get('specificObjectives')],
-    ['داخل محدوده (In Scope)', get('inScope')],
-    ['خارج از محدوده (Out of Scope)', get('outScope')],
-    ['روش‌شناسی', get('method')],
-    ['مدت و وابستگی‌ها', [get('duration'), get('dependencies')].filter(Boolean).join('\n')],
-    ['امکان‌سنجی و گزینه‌های جایگزین', get('feasibility')]
-  ]);
-  addSec('۳. ارزش پیشنهادی و نتایج', [
-    ['پیشنهاددهنده', get('proposer')],
-    ['ارزش پیشنهادی', get('value')],
-    ['منافع مورد انتظار', get('benefits')],
-    ['خروجی‌های مستقیم (Outputs)', get('deliverables')],
-    ['پیامدها (Outcomes)', get('outcomes')],
-    ['اثر بلندمدت (Impact)', get('impact')],
-    ['بودجه کل و تأمین مالی', [get('budget') || formatBudgetTotalsText(), get('fundingModel')].filter(Boolean).join(' — ')]
-  ]);
+  const sectionBuilders = {
+    s1: () => addSec('۱. ایده، نیاز و تشخیص نوع سند', [
+      ['مسیر خروجی', activeRoute().label],
+      ['وضعیت فعلی و مرحله بلوغ', [get('maturity'), get('current')].filter(Boolean).join(' — ')],
+      ['حوزه، ماهیت و فوریت', [get('domain'), get('nature'), get('urgency')].filter(Boolean).join(' | ')],
+      ['شرح خام ایده', get('idea')],
+      ['مسئله، نیاز یا فرصت', get('problem')],
+      ['پیامد وضعیت موجود', get('consequence')],
+      ['دامنه مکانی / سازمانی', get('location')],
+      ['مخاطب، نوع سازمان و تصمیم‌گیرنده', [get('audience'), get('audienceType'), get('decisionMaker')].filter(Boolean).join(' — ')],
+      ['نیازها و دغدغه‌های مخاطب', get('audienceNeeds')],
+      ['گروه‌های هدف و ذی‌نفعان (خلاصه)', [get('targetGroups'), get('stakeholders')].filter(Boolean).join('\n')],
+      ['نحوه ارتباط / فراخوان', get('solicitation')],
+      ['خانواده و نوع سند', [get('docFamily'), get('selfDoc')].filter(Boolean).join(' — ')],
+      ['اهداف انتخاب‌شده', group('goal').join('، ')],
+      ['درخواست نهایی (The Ask)', get('ask')]
+    ]),
+    s2: () => addSec('۲. طراحی طرح، راهکار و امکان‌سنجی', [
+      ['راهکار پیشنهادی', get('solution')],
+      ['خروجی نهایی موردانتظار', get('outputDescription')],
+      ['هدف کلی', get('generalObjective')],
+      ['اهداف اختصاصی', get('specificObjectives')],
+      ['داخل محدوده (In Scope)', get('inScope')],
+      ['خارج از محدوده (Out of Scope)', get('outScope')],
+      ['روش‌شناسی و فازهای کلان', [get('method'), get('phases')].filter(Boolean).join('\n')],
+      ['مدت و وابستگی‌ها', [get('duration'), get('dependencies')].filter(Boolean).join('\n')],
+      ['منابع انسانی و فنی', [get('humanResources'), get('technicalResources'), get('resources')].filter(Boolean).join('\n')],
+      ['امکان‌سنجی و گزینه‌های جایگزین', get('feasibility')],
+      ['پایداری و تداوم', get('sustainability')],
+      ['ریسک‌های کلیدی (توضیح متنی)', get('risks')]
+    ]),
+    special: () => {
+      const types = activeTypes(true);
+      const spItems = [];
+      const seen = new Set();
+      types.forEach(t => special[t].fields.forEach(([k, l]) => {
+        if (seen.has(k)) return;
+        const val = state.specialValues[k];
+        if (val && String(val).trim()) { seen.add(k); spItems.push([l, val]); }
+      }));
+      addSec('پاسخ‌های تخصصی مسیرهای فعال', spItems);
+    },
+    s3: () => addSec('۳. پروپوزال، ارزش پیشنهادی و شرایط', [
+      ['پیشنهاددهنده / سازمان مجری', [get('proposer'), get('contact')].filter(Boolean).join(' — ')],
+      ['زبان سند', get('outputLanguage') || 'فارسی'],
+      ['توانمندی و سوابق مرتبط', [get('capability'), get('trackRecord')].filter(Boolean).join('\n')],
+      ['ارزش پیشنهادی', get('value')],
+      ['منافع مورد انتظار', get('benefits')],
+      ['خروجی‌های مستقیم (Outputs)', get('deliverables')],
+      ['پیامدها (Outcomes)', get('outcomes')],
+      ['اثر بلندمدت (Impact)', get('impact')],
+      ['شاخص‌های عملکرد (متنی)', get('kpis')],
+      ['بودجه کل و مدل تأمین مالی', [get('budget') || formatBudgetTotalsText(), get('fundingModel')].filter(Boolean).join(' — ')],
+      ['توضیحات تکمیلی بودجه', get('budgetDetails')],
+      ['شواهد و منابع (متنی)', [get('evidence'), get('sources')].filter(Boolean).join('\n')],
+      ['تعهدات، شروط و ضوابط فراخوان', [get('commitments'), get('conditions'), get('guidelines')].filter(Boolean).join('\n')],
+      ['فهرست پیوست‌ها و ضمائم', get('appendices')]
+    ]),
+    s4: () => addSec('۴. برنامه اجرایی و آمادگی', [
+      ['ساختار تیم و حاکمیت پروژه', get('governance')],
+      ['معیار پذیرش تحویل‌دادنی‌ها', get('acceptance')],
+      ['نقاط عطف کلیدی', get('milestones')],
+      ['نظام پایش و گزارش‌دهی', get('monitoring')],
+      ['آموزش و پشتیبانی', get('training')],
+      ['مدیریت تغییر و تداوم', get('changeManagement')],
+      ['یادداشت تکمیلی برنامه اقدام', get('implementation')],
+      ['یادداشت تکمیلی مسئولیت‌ها', get('responsibilities')],
+      ['مسائل و تصمیم‌های باز', get('openIssues')]
+    ]),
+    s5: () => addSec('۵. چارچوب توافق و قرارداد (نیازمند بررسی حقوقی)', [
+      ['طرف اول', get('contractPartyA')],
+      ['طرف دوم', get('contractPartyB')],
+      ['موضوع و محدوده تعهدات (SOW)', get('contractScope')],
+      ['مبلغ و شیوه پرداخت', get('contractPrice')],
+      ['مدت و زمان‌بندی قراردادی', get('contractTerm')],
+      ['مالکیت فکری', get('contractIP')],
+      ['محرمانگی و حفاظت داده', get('contractConfidentiality')],
+      ['تغییر، فسخ و خاتمه', get('contractChangeExit')],
+      ['حل اختلاف و قانون حاکم', get('contractDispute')],
+      ['شرایط ویژه و پیوست‌ها', get('contractSpecial')]
+    ]),
+    s6: () => addSec('۶. شروع رسمی، مدیریت و ارزیابی پروژه', [
+      ['شرایط شروع رسمی (Kick-off)', get('launchCriteria')],
+      ['ساختار راهبری حین اجرا', get('launchGovernance')],
+      ['چرخه گزارش‌دهی اجرایی', get('reportingCycle')],
+      ['کنترل تغییرات و مسائل در اجرا', get('launchChangeControl')],
+      ['تحویل و پذیرش نهایی', get('handoverAcceptance')],
+      ['ارزیابی پس از اجرا و درس‌آموخته‌ها', get('postEvaluation')]
+    ]),
+    gates: () => {
+      const gateLines = STAGE_META.map((m, i) => {
+        const g = state.stageGates[i] || { status: 'draft', note: '' };
+        return `- **مرحله ${formatNumber(i + 1)} (${m.name}):** ${GATE_STATUS_LABELS[g.status] || g.status}${g.note ? ' — ' + g.note : ''}`;
+      });
+      out.push('## وضعیت دروازه‌های تصمیم (Stage Gates)\n\n' + gateLines.join('\n') + '\n');
+    }
+  };
   const addMdTable = (titleText, type) => {
     const rows = (structured[type] || []).filter(structuredRowHasValue);
     if (!rows.length) return;
@@ -3075,41 +3984,21 @@ function draftDocumentFromForm() {
       out.push('| ' + cells.join(' | ') + ' |');
     });
     if (type === 'budget') out.push(`\n**جمع تفکیکی برآورد:** ${formatBudgetTotalsText()}\n`);
-    else out.push('');
+    else if (type === 'payments') {
+      const pctSum = Math.round(rows.reduce((s, r) => s + parseNum(r.percent), 0) * 100) / 100;
+      out.push(`\n**جمع درصد اقساط:** ${formatNumber(pctSum)}٪\n`);
+    } else out.push('');
   };
-  addMdTable('جدول بودجه و برآورد هزینه', 'budget');
-  addMdTable('ماتریس ریسک و پاسخ', 'risks');
-  addMdTable('ماتریس شاخص‌های کلیدی عملکرد (KPI)', 'kpis');
-  addMdTable('دفتر ثبت شواهد و منابع', 'evidence');
-  addMdTable('زمان‌بندی و نقاط عطف', 'timeline');
-  addMdTable('ماتریس مسئولیت (RACI)', 'raci');
-  addSec('۴. برنامه اجرایی و آمادگی', [
-    ['حاکمیت پروژه', get('governance')],
-    ['معیار پذیرش تحویل‌دادنی‌ها', get('acceptance')],
-    ['پایش و گزارش‌دهی', get('monitoring')],
-    ['مدیریت تغییر و آموزش', [get('changeManagement'), get('training')].filter(Boolean).join('\n')],
-    ['مسائل باز', get('openIssues')]
-  ]);
-  addSec('۵. چارچوب توافق و قرارداد (نیازمند بررسی حقوقی)', [
-    ['طرف اول', get('contractPartyA')],
-    ['طرف دوم', get('contractPartyB')],
-    ['موضوع و محدوده تعهدات', get('contractScope')],
-    ['مبلغ و شیوه پرداخت', get('contractPrice')],
-    ['مدت قراردادی', get('contractTerm')],
-    ['مالکیت فکری', get('contractIP')],
-    ['محرمانگی', get('contractConfidentiality')],
-    ['تغییر و فسخ', get('contractChangeExit')],
-    ['حل اختلاف', get('contractDispute')],
-    ['شرایط ویژه و پیوست‌ها', get('contractSpecial')]
-  ]);
-  addSec('۶. شروع رسمی و مدیریت اجرا', [
-    ['شرایط شروع رسمی', get('launchCriteria')],
-    ['ساختار راهبری حین اجرا', get('launchGovernance')],
-    ['چرخه گزارش‌دهی', get('reportingCycle')],
-    ['کنترل تغییرات و مسائل در اجرا', get('launchChangeControl')],
-    ['تحویل و پذیرش نهایی', get('handoverAcceptance')],
-    ['ارزیابی پس از اجرا', get('postEvaluation')]
-  ]);
+
+  plan.forEach(token => {
+    if (token.startsWith('t:')) {
+      const key = token.slice(2);
+      addMdTable(STRUCTURED_LABELS[key] || key, key);
+    } else if (sectionBuilders[token]) {
+      sectionBuilders[token]();
+    }
+  });
+
   const d = diagnose();
   if (d.issues.length || d.contradictions.length) {
     out.push('## اطلاعات پیشنهادی برای نسخه بعدی و هشدارها\n');
@@ -3119,7 +4008,132 @@ function draftDocumentFromForm() {
   }
   area.value = out.join('\n').trim();
   onDocumentDraftInput();
-  showToast('پیش‌نویس ساختاریافته از داده‌های فرم ساخته شد. اکنون می‌توانید آن را ویرایش و خروجی بگیرید.', 'good');
+  showToast(`پیش‌نویس ساختاریافته «${docLabel}» از داده‌های فرم ساخته شد.`, 'good');
+}
+
+/* ===== Branding customization & Live preview ===== */
+function sanitizeHexColor(val, fallback) {
+  return /^#[0-9a-fA-F]{6}$/.test(String(val || '').trim()) ? String(val).trim().toUpperCase() : fallback;
+}
+function sanitizeLogoDataUrl(val) {
+  const s = String(val || '').trim();
+  return /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(s) && s.length < 750000 ? s : '';
+}
+function sanitizeBranding(raw) {
+  const src = raw && typeof raw === 'object' ? raw : {};
+  return {
+    orgName: String(src.orgName || '').slice(0, 120),
+    authorName: String(src.authorName || '').slice(0, 120),
+    docCode: String(src.docCode || '').slice(0, 60),
+    primaryColor: sanitizeHexColor(src.primaryColor, DEFAULT_BRANDING.primaryColor),
+    accentColor: sanitizeHexColor(src.accentColor, DEFAULT_BRANDING.accentColor),
+    logoDataUrl: sanitizeLogoDataUrl(src.logoDataUrl),
+    includeCharts: typeof src.includeCharts === 'boolean' ? src.includeCharts : true
+  };
+}
+function syncBrandingUI() {
+  const b = state.branding || DEFAULT_BRANDING;
+  if ($('#brandOrgName')) $('#brandOrgName').value = b.orgName;
+  if ($('#brandAuthorName')) $('#brandAuthorName').value = b.authorName;
+  if ($('#brandDocCode')) $('#brandDocCode').value = b.docCode;
+  if ($('#brandPrimaryColor')) $('#brandPrimaryColor').value = b.primaryColor;
+  if ($('#brandAccentColor')) $('#brandAccentColor').value = b.accentColor;
+  if ($('#includeChartsInExport')) $('#includeChartsInExport').checked = b.includeCharts;
+  const img = $('#brandLogoPreview');
+  const rm = $('#brandLogoRemoveBtn');
+  if (img && rm) {
+    if (b.logoDataUrl) { img.src = b.logoDataUrl; img.classList.remove('hidden'); rm.classList.remove('hidden'); }
+    else { img.removeAttribute('src'); img.classList.add('hidden'); rm.classList.add('hidden'); }
+  }
+}
+function updateBrandingFromUI() {
+  state.branding = sanitizeBranding({
+    ...state.branding,
+    orgName: $('#brandOrgName')?.value || '',
+    authorName: $('#brandAuthorName')?.value || '',
+    docCode: $('#brandDocCode')?.value || '',
+    primaryColor: $('#brandPrimaryColor')?.value || DEFAULT_BRANDING.primaryColor,
+    accentColor: $('#brandAccentColor')?.value || DEFAULT_BRANDING.accentColor,
+    includeCharts: Boolean($('#includeChartsInExport')?.checked)
+  });
+  markDirty();
+  if (state.documentView === 'preview') refreshLivePreview();
+}
+function applyBrandPreset(primary, accent) {
+  state.branding.primaryColor = sanitizeHexColor(primary, DEFAULT_BRANDING.primaryColor);
+  state.branding.accentColor = sanitizeHexColor(accent, DEFAULT_BRANDING.accentColor);
+  syncBrandingUI();
+  markDirty();
+  if (state.documentView === 'preview') refreshLivePreview();
+}
+function resetBranding() {
+  state.branding = { ...DEFAULT_BRANDING };
+  const inp = $('#brandLogoInput');
+  if (inp) inp.value = '';
+  syncBrandingUI();
+  markDirty();
+  if (state.documentView === 'preview') refreshLivePreview();
+  showToast('تنظیمات جلد به پیش‌فرض Proposal Studio برگشت.', 'info');
+}
+function handleBrandLogoUpload(ev) {
+  const file = ev.target.files?.[0];
+  if (!file) return;
+  if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type)) {
+    showToast('فقط فرمت‌های تصویری PNG، JPG یا WEBP مجاز هستند.', 'bad');
+    ev.target.value = '';
+    return;
+  }
+  if (file.size > 512 * 1024) {
+    showToast('حجم لوگو باید کمتر از ۵۱۲ کیلوبایت باشد.', 'bad');
+    ev.target.value = '';
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = () => {
+    const clean = sanitizeLogoDataUrl(reader.result);
+    if (!clean) { showToast('فایل تصویری معتبر نیست.', 'bad'); return; }
+    state.branding.logoDataUrl = clean;
+    syncBrandingUI();
+    markDirty();
+    if (state.documentView === 'preview') refreshLivePreview();
+    showToast('لوگو روی جلد خروجی‌ها اعمال شد.', 'good');
+  };
+  reader.readAsDataURL(file);
+}
+function removeBrandLogo() {
+  state.branding.logoDataUrl = '';
+  const inp = $('#brandLogoInput');
+  if (inp) inp.value = '';
+  syncBrandingUI();
+  markDirty();
+  if (state.documentView === 'preview') refreshLivePreview();
+}
+function formatPersianDate() {
+  try {
+    return new Date().toLocaleDateString('fa-IR-u-ca-persian', { year: 'numeric', month: 'long', day: 'numeric' });
+  } catch (e) {
+    return new Date().toLocaleDateString('fa-IR');
+  }
+}
+
+let previewTimer = null;
+function setDocumentView(mode) {
+  state.documentView = mode === 'preview' ? 'preview' : 'edit';
+  const isPrev = state.documentView === 'preview';
+  $('#documentOutput')?.classList.toggle('hidden', isPrev);
+  $('#livePreviewFrame')?.classList.toggle('hidden', !isPrev);
+  $('#tabEditDoc')?.classList.toggle('active', !isPrev);
+  $('#tabPreviewDoc')?.classList.toggle('active', isPrev);
+  $('#tabEditDoc')?.setAttribute('aria-selected', String(!isPrev));
+  $('#tabPreviewDoc')?.setAttribute('aria-selected', String(isPrev));
+  if (isPrev) refreshLivePreview();
+}
+function refreshLivePreview() {
+  const frame = $('#livePreviewFrame');
+  if (!frame) return;
+  const text = $('#documentOutput')?.value || '';
+  const content = text.trim() || '# پیش‌نمایش سند\n\nهنوز متنی در ویرایشگر وارد نشده است. روی **«ساخت پیش‌نویس آفلاین از فرم»** بزنید یا خروجی هوش مصنوعی را در تب ویرایشگر قرار دهید.';
+  frame.srcdoc = buildStyledDocumentHTML(content, documentBaseName(), { forPreview: true });
 }
 
 /* ===== Document export (Unified source of truth: HTML, in-page PDF, styled DOCX, TXT) ===== */
@@ -3127,12 +4141,17 @@ function onDocumentDraftInput() {
   const area = $('#documentOutput');
   if (area) state.documentDrafts[state.activeDocumentType || 'final-dossier'] = area.value;
   markDirty();
+  if (state.documentView === 'preview') {
+    if (previewTimer) window.clearTimeout(previewTimer);
+    previewTimer = window.setTimeout(refreshLivePreview, 250);
+  }
 }
 function changeDocumentType(type) {
   const area = $('#documentOutput');
   if (area) state.documentDrafts[state.activeDocumentType || 'final-dossier'] = area.value;
   state.activeDocumentType = type;
   if (area) area.value = state.documentDrafts[type] || '';
+  if (state.documentView === 'preview') refreshLivePreview();
 }
 function documentBaseName() {
   const slug = safeSlug(get('title'), 'proposal-studio');
@@ -3145,8 +4164,9 @@ function getDocumentText() {
 }
 function inlineFormatSafe(raw) {
   let s = esc(raw);
-  s = s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
   s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
+  s = s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+  s = s.replace(/(^|[^\w*])\*([^*\n]+)\*(?!\*)/g, '$1<em>$2</em>');
   return s;
 }
 function markdownToSafeHTML(text) {
@@ -3155,11 +4175,16 @@ function markdownToSafeHTML(text) {
   const toc = [];
   let inList = false;
   let listTag = 'ul';
+  let inCode = false;
+  let codeLines = [];
   let tableRows = [];
   let headingIdx = 0;
 
   const flushList = () => {
     if (inList) { html.push(`</${listTag}>`); inList = false; }
+  };
+  const flushCode = () => {
+    if (inCode) { html.push(`<pre class="doc-code"><code>${esc(codeLines.join('\n'))}</code></pre>`); inCode = false; codeLines = []; }
   };
   const flushTable = () => {
     if (!tableRows.length) return;
@@ -3180,6 +4205,12 @@ function markdownToSafeHTML(text) {
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
     const trimmed = line.trim();
+    if (trimmed.startsWith('```')) {
+      flushList(); flushTable();
+      if (inCode) flushCode(); else { inCode = true; codeLines = []; }
+      continue;
+    }
+    if (inCode) { codeLines.push(line); continue; }
     if (!trimmed) { flushList(); flushTable(); continue; }
     if (trimmed.startsWith('|') && trimmed.includes('|')) {
       flushList();
@@ -3188,7 +4219,7 @@ function markdownToSafeHTML(text) {
     }
     flushTable();
     if (/^---+$/.test(trimmed)) { flushList(); html.push('<hr>'); continue; }
-    const hm = trimmed.match(/^(#{1,3})\s+(.*)$/);
+    const hm = trimmed.match(/^(#{1,4})\s+(.*)$/);
     if (hm) {
       flushList();
       const lvl = hm[1].length;
@@ -3218,18 +4249,38 @@ function markdownToSafeHTML(text) {
     flushList();
     html.push(`<p>${inlineFormatSafe(trimmed)}</p>`);
   }
+  flushCode();
   flushList();
   flushTable();
   return { bodyHTML: html.join('\n'), toc };
 }
 
-function buildStyledDocumentHTML(text, baseName) {
+function buildStyledDocumentHTML(text, baseName, opts = {}) {
   const isFullDoc = /^\s*(<!doctype\s+html|<html[\s>])/i.test(text);
   if (isFullDoc) return text;
+  const forPreview = Boolean(opts.forPreview);
+  const brand = sanitizeBranding(state.branding);
   const { bodyHTML, toc } = markdownToSafeHTML(text);
+  const chartBlocks = brand.includeCharts ? [
+    buildBudgetChartSVG({ primary: brand.primaryColor, accent: brand.accentColor }),
+    buildRiskHeatmapSVG(),
+    buildTimelineGanttSVG({ primary: brand.primaryColor, accent: brand.accentColor })
+  ].filter(Boolean) : [];
+  let chartsSectionHTML = '';
+  if (chartBlocks.length) {
+    toc.push({ id: 'sec-visual-charts', lvl: 2, text: 'نمودارهای خلاصه پروژه' });
+    chartsSectionHTML = `<h2 id="sec-visual-charts">نمودارهای خلاصه پروژه</h2>` +
+      chartBlocks.map(b => `<div class="chart-box">${b}</div>`).join('');
+  }
   const titleText = esc(get('title') || baseName);
   const docLabel = esc($('#documentTypeSelect')?.selectedOptions?.[0]?.textContent || 'سند خروجی');
-  const dateLabel = esc(new Date().toLocaleDateString('fa-IR'));
+  const dateLabel = esc(formatPersianDate());
+  const metaParts = [docLabel];
+  if (brand.orgName) metaParts.push(esc(brand.orgName));
+  if (brand.docCode) metaParts.push('کد سند: ' + esc(brand.docCode));
+  metaParts.push('تاریخ: ' + dateLabel);
+  if (brand.authorName) metaParts.push('تهیه‌کننده: ' + esc(brand.authorName));
+  const logoHTML = brand.logoDataUrl ? `<img class="cover-logo" src="${brand.logoDataUrl}" alt="${esc(brand.orgName || 'لوگو')}">` : '';
   const fontCSS = getEmbeddedFontCSS();
   const tocHTML = toc.length
     ? toc.map(item => `<a class="toc-link lvl-${item.lvl}" href="#${item.id}">${esc(item.text)}</a>`).join('')
@@ -3245,7 +4296,7 @@ function buildStyledDocumentHTML(text, baseName) {
 <title>${titleText}</title>
 <style>
 ${fontCSS}
-:root{--primary:#1A4350;--cream:#FEEBD4;--paper:#F9F5EE;--surface:#FFFCF7;--accent:#A64932;--muted:#4E666B;--line:rgba(26,67,80,.18)}
+:root{--primary:${brand.primaryColor};--cream:#FEEBD4;--paper:#F9F5EE;--surface:#FFFCF7;--accent:${brand.accentColor};--muted:#4E666B;--line:rgba(26,67,80,.18)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;background:var(--paper)}
 body{margin:0;background:var(--paper);color:var(--primary);font-family:Darvish,Tahoma,sans-serif;line-height:2;font-size:15px}
@@ -3255,47 +4306,54 @@ body{margin:0;background:var(--paper);color:var(--primary);font-family:Darvish,T
 .toolbar button{font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;border-radius:0 10px 0 10px;padding:7px 13px;border:1px solid rgba(254,235,212,.5);background:transparent;color:var(--cream)}
 .toolbar button.primary{background:var(--cream);color:var(--primary);border-color:var(--cream)}
 .toolbar button.accent{background:var(--accent);color:#FFFCF7;border-color:var(--accent)}
-.shell{max-width:1200px;margin:24px auto;padding:0 18px 60px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:22px;align-items:start}
-.toc{position:sticky;top:68px;background:var(--surface);border:1px solid var(--line);border-radius:20px 0 20px 0;padding:16px}
-.toc h3{margin:0 0 10px;font-size:14px;padding-bottom:6px;border-bottom:2px solid var(--accent)}
-.toc-link{display:block;color:var(--primary);text-decoration:none;font-size:12.5px;padding:5px 8px;border-radius:6px;line-height:1.6}
+.shell{max-width:1200px;margin:20px auto;padding:0 16px 50px;display:grid;grid-template-columns:${forPreview ? '200px' : '250px'} minmax(0,1fr);gap:20px;align-items:start}
+.toc{position:sticky;top:${forPreview ? '16px' : '68px'};background:var(--surface);border:1px solid var(--line);border-radius:20px 0 20px 0;padding:14px}
+.toc h3{margin:0 0 10px;font-size:13.5px;padding-bottom:6px;border-bottom:2px solid var(--accent)}
+.toc-link{display:block;color:var(--primary);text-decoration:none;font-size:12px;padding:4px 7px;border-radius:6px;line-height:1.6}
 .toc-link:hover{background:var(--cream)}
-.toc-link.lvl-2{padding-right:18px;color:var(--muted)}
+.toc-link.lvl-2{padding-right:16px;color:var(--muted)}
 .toc-empty{font-size:12px;color:var(--muted)}
 .doc-card{background:var(--surface);border:1px solid var(--line);border-radius:0 24px 0 24px;overflow:hidden;box-shadow:0 12px 32px rgba(26,67,80,.08)}
-.doc-cover{background:var(--primary);color:var(--cream);padding:28px 32px;border-bottom:4px solid var(--accent)}
-.doc-cover .meta{font-size:12px;opacity:.88;margin-bottom:6px}
-.doc-cover h1{margin:0;font-size:clamp(22px,2.8vw,30px);color:var(--cream)}
-.doc-body{padding:28px 34px}
+.doc-cover{background:var(--primary);color:var(--cream);padding:26px 30px;border-bottom:4px solid var(--accent);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.cover-logo{max-height:58px;max-width:170px;object-fit:contain;background:#fff;padding:5px 8px;border-radius:0 12px 0 12px}
+.doc-cover .meta{font-size:12px;opacity:.9;margin-bottom:6px}
+.doc-cover h1{margin:0;font-size:clamp(20px,2.6vw,29px);color:var(--cream)}
+.doc-body{padding:26px 32px}
 .doc-body[contenteditable="true"]:focus{outline:2px dashed rgba(166,73,50,.4);outline-offset:-8px}
-.doc-body h1{font-size:23px;color:var(--primary);margin:24px 0 10px}
-.doc-body h2{font-size:18px;color:var(--primary);margin:26px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line);position:relative}
+.doc-body h1{font-size:22px;color:var(--primary);margin:24px 0 10px}
+.doc-body h2{font-size:17.5px;color:var(--primary);margin:24px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line);position:relative}
 .doc-body h2::after{content:"";display:block;width:54px;height:3px;background:var(--accent);position:absolute;right:0;bottom:-2px}
-.doc-body h3{font-size:15.5px;color:var(--accent);margin:18px 0 6px}
+.doc-body h3{font-size:15px;color:var(--accent);margin:16px 0 6px}
+.doc-body h4{font-size:14px;color:var(--primary);margin:14px 0 4px}
 .doc-body p{margin:0 0 12px}
 .doc-body blockquote{margin:14px 0;padding:12px 16px;background:var(--cream);border-right:4px solid var(--accent);border-radius:0 14px 0 14px;font-size:13.5px}
 .doc-body ul,.doc-body ol{padding-right:22px;margin:8px 0 14px}
 .doc-body code{background:var(--cream);padding:1px 6px;border-radius:4px;font-size:13px}
+.doc-code{background:var(--paper);border:1px solid var(--line);border-right:3px solid var(--primary);padding:12px 14px;border-radius:8px;overflow-x:auto;direction:ltr;text-align:left;line-height:1.6;font-size:12.5px}
+.doc-code code{background:none;padding:0}
 .doc-body hr{border:0;border-top:1px solid var(--line);margin:22px 0}
 .doc-table-wrap{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:10px}
 table{width:100%;border-collapse:collapse;font-size:13px}
 th{background:var(--primary);color:var(--cream);padding:9px 10px;text-align:right}
 td{border-top:1px solid var(--line);padding:8px 10px;vertical-align:top}
 tr:nth-child(even) td{background:var(--paper)}
-.doc-footer{padding:14px 32px;background:var(--cream);border-top:1px solid var(--line);font-size:12px;color:var(--primary);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
-@media(max-width:860px){.shell{grid-template-columns:1fr}.toc{position:static}.doc-body,.doc-cover{padding:20px}}
-@media print{@page{size:A4;margin:16mm}.toolbar{display:none!important}html,body{background:#fff!important}.shell{display:block;margin:0;padding:0}.toc{position:static;margin-bottom:16px;border-radius:0;break-after:avoid}.doc-card{box-shadow:none;border:0}.doc-cover,th,.doc-footer{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.chart-box{margin:14px 0;padding:12px 14px;background:var(--paper);border:1px solid var(--line);border-radius:0 16px 0 16px;overflow-x:auto;break-inside:avoid}
+.chart-box-title{font-size:12.5px;font-weight:700;color:var(--primary);margin-bottom:8px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.chart-box svg{display:block;max-width:100%;height:auto}
+.doc-footer{padding:14px 30px;background:var(--cream);border-top:1px solid var(--line);font-size:12px;color:var(--primary);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media(max-width:860px){.shell{grid-template-columns:1fr}.toc{position:static}.doc-body,.doc-cover{padding:18px}}
+@media print{@page{size:A4;margin:16mm}.toolbar{display:none!important}html,body{background:#fff!important}.shell{display:block;margin:0;padding:0}.toc{position:static;margin-bottom:16px;border-radius:0;break-after:avoid}.doc-card{box-shadow:none;border:0}.doc-cover,th,.doc-footer,.chart-box{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 </head>
 <body>
-<div class="toolbar">
+${forPreview ? '' : `<div class="toolbar">
   <span class="t-title">تمام متن سند مستقیماً قابل ویرایش است</span>
   <div class="t-btns">
     <button type="button" class="primary" onclick="saveEditedHTML()">ذخیره / دانلود HTML</button>
     <button type="button" class="accent" onclick="window.print()">چاپ / ذخیره PDF</button>
-    <button type="button" onclick="resetEdits()">بازنشانی ویرایش‌ها</button>
+    <button type="button" id="resetEditBtn" onclick="resetEdits()">بازنشانی ویرایش‌ها</button>
   </div>
-</div>
+</div>`}
 <div class="shell">
   <nav class="toc" aria-label="فهرست مطالب">
     <h3>فهرست مطالب / راهبری سند</h3>
@@ -3303,21 +4361,26 @@ tr:nth-child(even) td{background:var(--paper)}
     <a class="toc-link" href="#top-cover" style="margin-top:8px;border-top:1px solid var(--line);padding-top:8px">↑ بازگشت به ابتدا</a>
   </nav>
   <article class="doc-card" id="top-cover">
-    <header class="doc-cover" contenteditable="true">
-      <div class="meta">${docLabel} · تاریخ خروجی: ${dateLabel} · Proposal Studio ${APP_VERSION}</div>
-      <h1>${titleText}</h1>
+    <header class="doc-cover"${forPreview ? '' : ' contenteditable="true"'}>
+      <div>
+        <div class="meta">${metaParts.join(' · ')}</div>
+        <h1>${titleText}</h1>
+      </div>
+      ${logoHTML}
     </header>
-    <main class="doc-body" id="editableDoc" contenteditable="true">${bodyHTML}</main>
-    <footer class="doc-footer" contenteditable="true">
+    <main class="doc-body" id="editableDoc"${forPreview ? '' : ' contenteditable="true"'}>${bodyHTML}${chartsSectionHTML}</main>
+    <footer class="doc-footer"${forPreview ? '' : ' contenteditable="true"'}>
       <span>تولیدشده از محتوای مرجع واحد در Proposal Studio ${APP_VERSION}</span>
       <span>${state.isDemo ? 'هشدار: برگرفته از داده نمونه فرضی' : 'پیش از انتشار نهایی، اعداد و منابع بازبینی شوند'}</span>
     </footer>
   </article>
 </div>
-<script>
+${forPreview ? '' : `<script>
 const __initialCover = document.querySelector('.doc-cover').innerHTML;
 const __initialBody = document.getElementById('editableDoc').innerHTML;
-const __initialFooter = document.querySelector('.doc-footer').innerHTML;
+const __initialFooter = document.getElementById('editableDoc') ? document.querySelector('.doc-footer').innerHTML : '';
+let __resetArmed = false;
+let __resetTimer = null;
 function saveEditedHTML(){
   const html = '<!DOCTYPE html>\\n' + document.documentElement.outerHTML;
   const blob = new Blob([html], {type:'text/html;charset=utf-8'});
@@ -3328,12 +4391,21 @@ function saveEditedHTML(){
   setTimeout(() => URL.revokeObjectURL(url), 1500);
 }
 function resetEdits(){
-  if (!confirm('همه ویرایش‌های انجام‌شده در این صفحه به نسخه اولیه برگردند؟')) return;
+  const btn = document.getElementById('resetEditBtn');
+  if (!__resetArmed) {
+    __resetArmed = true;
+    if (btn) btn.textContent = 'برای بازنشانی دوباره کلیک کنید';
+    __resetTimer = setTimeout(() => { __resetArmed = false; if (btn) btn.textContent = 'بازنشانی ویرایش‌ها'; }, 4000);
+    return;
+  }
+  __resetArmed = false;
+  clearTimeout(__resetTimer);
+  if (btn) btn.textContent = 'بازنشانی ویرایش‌ها';
   document.querySelector('.doc-cover').innerHTML = __initialCover;
   document.getElementById('editableDoc').innerHTML = __initialBody;
   document.querySelector('.doc-footer').innerHTML = __initialFooter;
 }
-<\/script>
+<\/script>`}
 </body>
 </html>`;
 }
@@ -3417,55 +4489,94 @@ function zipStored(files) {
   ed.setUint32(16, localBytes.length, true);
   return concat([localBytes, centralBytes, end]);
 }
-function docxRuns(text) {
-  const parts = String(text || '').split(/(\*\*[^*]+\*\*)/g).filter(Boolean);
+function docxRuns(text, colorHex = '', forceBold = false) {
+  const parts = String(text || '').split(/(\*\*[^*]+\*\*|\*[^*\n]+\*|`[^`]+`)/g).filter(Boolean);
   if (!parts.length) return '<w:r><w:rPr><w:rtl/></w:rPr><w:t xml:space="preserve"></w:t></w:r>';
   return parts.map(part => {
-    const bold = part.startsWith('**') && part.endsWith('**') && part.length > 4;
-    const val = bold ? part.slice(2, -2) : part;
-    return `<w:r><w:rPr><w:rtl/><w:rFonts w:cs="Tahoma" w:ascii="Tahoma" w:hAnsi="Tahoma"/>${bold ? '<w:b/><w:bCs/>' : ''}</w:rPr><w:t xml:space="preserve">${xmlEscape(val)}</w:t></w:r>`;
+    const isBold = forceBold || (part.startsWith('**') && part.endsWith('**') && part.length > 4);
+    const isItalic = !part.startsWith('**') && part.startsWith('*') && part.endsWith('*') && part.length > 2;
+    const isCode = part.startsWith('`') && part.endsWith('`') && part.length > 2;
+    const val = (part.startsWith('**') && part.endsWith('**') && part.length > 4) ? part.slice(2, -2) : (isItalic || isCode ? part.slice(1, -1) : part);
+    const font = isCode ? 'Courier New' : 'Tahoma';
+    const rPr = [
+      '<w:rtl/>',
+      `<w:rFonts w:cs="${font}" w:ascii="${font}" w:hAnsi="${font}"/>`,
+      isBold ? '<w:b/><w:bCs/>' : '',
+      isItalic ? '<w:i/><w:iCs/>' : '',
+      isCode ? '<w:shd w:val="clear" w:color="auto" w:fill="FEEBD4"/>' : '',
+      colorHex ? `<w:color w:val="${colorHex}"/>` : ''
+    ].join('');
+    return `<w:r><w:rPr>${rPr}</w:rPr><w:t xml:space="preserve">${xmlEscape(val)}</w:t></w:r>`;
   }).join('');
 }
 function docxParagraph(text, style = '') {
   return `<w:p><w:pPr><w:bidi/>${style ? `<w:pStyle w:val="${style}"/>` : ''}</w:pPr>${docxRuns(text)}</w:p>`;
 }
-function docxTable(mdRows) {
+function docxCodeBlock(lines) {
+  const body = lines.map(l =>
+    `<w:p><w:pPr><w:spacing w:after="20" w:line="240" w:lineRule="auto"/><w:shd w:val="clear" w:color="auto" w:fill="F9F5EE"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/><w:sz w:val="18"/><w:szCs w:val="18"/></w:rPr><w:t xml:space="preserve">${xmlEscape(l)}</w:t></w:r></w:p>`
+  ).join('');
+  return body;
+}
+function docxTable(mdRows, primaryHex = '1A4350') {
   const rows = mdRows.filter(r => !/^\|?[\s:-]+\|[\s|:-]*$/.test(r.trim()));
   if (!rows.length) return '';
   const parseCells = r => r.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => c.trim());
-  const xmlRows = rows.map((r, ri) => {
-    const cells = parseCells(r).map(c =>
-      `<w:tc><w:tcPr>${ri === 0 ? '<w:shd w:val="clear" w:color="auto" w:fill="1A4350"/>' : ri % 2 === 0 ? '<w:shd w:val="clear" w:color="auto" w:fill="F9F5EE"/>' : ''}</w:tcPr>` +
-      `<w:p><w:pPr><w:bidi/></w:pPr><w:r><w:rPr><w:rtl/><w:rFonts w:cs="Tahoma" w:ascii="Tahoma" w:hAnsi="Tahoma"/>${ri === 0 ? '<w:b/><w:bCs/><w:color w:val="FEEBD4"/>' : '<w:color w:val="1A4350"/>'}</w:rPr><w:t xml:space="preserve">${xmlEscape(c)}</w:t></w:r></w:p></w:tc>`
+  const parsed = rows.map(parseCells);
+  const colCount = Math.max(...parsed.map(r => r.length), 1);
+  const colW = Math.floor(9866 / colCount);
+  const tblGrid = '<w:tblGrid>' + Array(colCount).fill(`<w:gridCol w:w="${colW}"/>`).join('') + '</w:tblGrid>';
+  const xmlRows = parsed.map((rowCells, ri) => {
+    const padded = Array.from({ length: colCount }, (_, ci) => rowCells[ci] ?? '');
+    const cells = padded.map(c =>
+      `<w:tc><w:tcPr><w:tcW w:w="${colW}" w:type="dxa"/>${ri === 0 ? `<w:shd w:val="clear" w:color="auto" w:fill="${primaryHex}"/>` : ri % 2 === 0 ? '<w:shd w:val="clear" w:color="auto" w:fill="F9F5EE"/>' : ''}</w:tcPr>` +
+      `<w:p><w:pPr><w:bidi/><w:spacing w:after="40" w:line="260" w:lineRule="auto"/></w:pPr>${docxRuns(c, ri === 0 ? 'FEEBD4' : primaryHex, ri === 0)}</w:p></w:tc>`
     ).join('');
-    return `<w:tr>${cells}</w:tr>`;
+    return `<w:tr>${ri === 0 ? '<w:trPr><w:tblHeader/></w:trPr>' : ''}${cells}</w:tr>`;
   }).join('');
-  return `<w:tbl><w:tblPr><w:bidiVisual/><w:tblW w:w="5000" w:type="pct"/><w:tblBorders>` +
+  return `<w:tbl><w:tblPr><w:bidiVisual/><w:tblW w:w="9866" w:type="dxa"/><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="70" w:type="dxa"/><w:bottom w:w="70" w:type="dxa"/><w:left w:w="90" w:type="dxa"/><w:right w:w="90" w:type="dxa"/></w:tblCellMar><w:tblBorders>` +
     `<w:top w:val="single" w:sz="4" w:color="B9C6C9"/><w:bottom w:val="single" w:sz="4" w:color="B9C6C9"/>` +
     `<w:left w:val="single" w:sz="4" w:color="B9C6C9"/><w:right w:val="single" w:sz="4" w:color="B9C6C9"/>` +
     `<w:insideH w:val="single" w:sz="4" w:color="D8E0E2"/><w:insideV w:val="single" w:sz="4" w:color="D8E0E2"/>` +
-    `</w:tblBorders></w:tblPr>${xmlRows}</w:tbl>`;
+    `</w:tblBorders></w:tblPr>${tblGrid}${xmlRows}</w:tbl>`;
 }
 function exportDocumentDOCX() {
   try {
+    const brand = sanitizeBranding(state.branding);
+    const primaryHex = brand.primaryColor.slice(1);
+    const accentHex = brand.accentColor.slice(1);
     const lines = getDocumentText().split(/\r?\n/);
     const blocks = [];
+    const headerMeta = [brand.orgName, brand.docCode && 'کد سند: ' + brand.docCode, 'تاریخ: ' + formatPersianDate(), brand.authorName && 'تهیه‌کننده: ' + brand.authorName].filter(Boolean);
+    if (headerMeta.length) blocks.push(docxParagraph(headerMeta.join('  ·  '), 'Meta'));
     let tRows = [];
-    const flushT = () => { if (tRows.length) { blocks.push(docxTable(tRows)); tRows = []; } };
+    let inCode = false;
+    let codeBuf = [];
+    const flushT = () => { if (tRows.length) { blocks.push(docxTable(tRows, primaryHex)); tRows = []; } };
+    const flushC = () => { if (inCode) { blocks.push(docxCodeBlock(codeBuf)); inCode = false; codeBuf = []; } };
     lines.forEach(line => {
       const tr = line.trim();
+      if (tr.startsWith('```')) { flushT(); if (inCode) flushC(); else { inCode = true; codeBuf = []; } return; }
+      if (inCode) { codeBuf.push(line); return; }
+      if (!tr) { flushT(); return; }
       if (tr.startsWith('|') && tr.includes('|')) { tRows.push(tr); return; }
       flushT();
-      const hm = tr.match(/^(#{1,3})\s+(.*)$/);
+      if (/^---+$/.test(tr)) { blocks.push('<w:p><w:pPr><w:pBdr><w:bottom w:val="single" w:sz="6" w:color="B9C6C9"/></w:pBdr></w:pPr></w:p>'); return; }
+      const hm = tr.match(/^(#{1,4})\s+(.*)$/);
       if (hm) {
-        const style = hm[1].length === 1 ? 'Title' : hm[1].length === 2 ? 'Heading1' : 'Heading2';
+        const style = hm[1].length === 1 ? 'Title' : hm[1].length === 2 ? 'Heading1' : hm[1].length === 3 ? 'Heading2' : 'Heading3';
         blocks.push(docxParagraph(hm[2], style));
       } else if (/^[-*•]\s+/.test(tr)) {
         blocks.push(docxParagraph('• ' + tr.replace(/^[-*•]\s+/, ''), 'Normal'));
+      } else if (/^[0-9۰-۹]+[.)]\s+/.test(tr)) {
+        blocks.push(docxParagraph(tr, 'Normal'));
+      } else if (tr.startsWith('>')) {
+        blocks.push(docxParagraph(tr.replace(/^>\s*/, ''), 'Quote'));
       } else {
-        blocks.push(docxParagraph(line.replace(/^>\s*/, ''), 'Normal'));
+        blocks.push(docxParagraph(line, 'Normal'));
       }
     });
+    flushC();
     flushT();
 
     const doc = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
@@ -3476,10 +4587,13 @@ function exportDocumentDOCX() {
 
     const styles = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
       '<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">' +
-      '<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:pPr><w:bidi/><w:spacing w:after="120" w:line="320" w:lineRule="auto"/></w:pPr><w:rPr><w:rtl/><w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/><w:color w:val="1A4350"/><w:sz w:val="22"/><w:szCs w:val="22"/></w:rPr></w:style>' +
-      '<w:style w:type="paragraph" w:styleId="Title"><w:name w:val="Title"/><w:basedOn w:val="Normal"/><w:pPr><w:bidi/><w:spacing w:before="200" w:after="180"/></w:pPr><w:rPr><w:b/><w:bCs/><w:color w:val="1A4350"/><w:sz w:val="36"/><w:szCs w:val="36"/></w:rPr></w:style>' +
-      '<w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/><w:basedOn w:val="Normal"/><w:pPr><w:bidi/><w:spacing w:before="240" w:after="120"/><w:pBdr><w:bottom w:val="single" w:sz="8" w:color="A64932"/></w:pBdr></w:pPr><w:rPr><w:b/><w:bCs/><w:color w:val="1A4350"/><w:sz w:val="28"/><w:szCs w:val="28"/></w:rPr></w:style>' +
-      '<w:style w:type="paragraph" w:styleId="Heading2"><w:name w:val="heading 2"/><w:basedOn w:val="Normal"/><w:pPr><w:bidi/><w:spacing w:before="180" w:after="80"/></w:pPr><w:rPr><w:b/><w:bCs/><w:color w:val="A64932"/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr></w:style>' +
+      `<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:pPr><w:bidi/><w:spacing w:after="110" w:line="300" w:lineRule="auto"/></w:pPr><w:rPr><w:rtl/><w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/><w:color w:val="${primaryHex}"/><w:sz w:val="22"/><w:szCs w:val="22"/></w:rPr></w:style>` +
+      `<w:style w:type="paragraph" w:styleId="Meta"><w:name w:val="Meta"/><w:basedOn w:val="Normal"/><w:pPr><w:bidi/><w:spacing w:after="120"/></w:pPr><w:rPr><w:color w:val="4E666B"/><w:sz w:val="18"/><w:szCs w:val="18"/></w:rPr></w:style>` +
+      `<w:style w:type="paragraph" w:styleId="Quote"><w:name w:val="Quote"/><w:basedOn w:val="Normal"/><w:pPr><w:bidi/><w:shd w:val="clear" w:color="auto" w:fill="FEEBD4"/><w:pBdr><w:right w:val="single" w:sz="16" w:color="${accentHex}"/></w:pBdr><w:ind w:right="160" w:left="160"/></w:pPr><w:rPr><w:sz w:val="20"/><w:szCs w:val="20"/></w:rPr></w:style>` +
+      `<w:style w:type="paragraph" w:styleId="Title"><w:name w:val="Title"/><w:basedOn w:val="Normal"/><w:pPr><w:bidi/><w:spacing w:before="180" w:after="160"/></w:pPr><w:rPr><w:b/><w:bCs/><w:color w:val="${primaryHex}"/><w:sz w:val="36"/><w:szCs w:val="36"/></w:rPr></w:style>` +
+      `<w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/><w:basedOn w:val="Normal"/><w:pPr><w:bidi/><w:spacing w:before="220" w:after="110"/><w:pBdr><w:bottom w:val="single" w:sz="8" w:color="${accentHex}"/></w:pBdr></w:pPr><w:rPr><w:b/><w:bCs/><w:color w:val="${primaryHex}"/><w:sz w:val="28"/><w:szCs w:val="28"/></w:rPr></w:style>` +
+      `<w:style w:type="paragraph" w:styleId="Heading2"><w:name w:val="heading 2"/><w:basedOn w:val="Normal"/><w:pPr><w:bidi/><w:spacing w:before="170" w:after="75"/></w:pPr><w:rPr><w:b/><w:bCs/><w:color w:val="${accentHex}"/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr></w:style>` +
+      `<w:style w:type="paragraph" w:styleId="Heading3"><w:name w:val="heading 3"/><w:basedOn w:val="Normal"/><w:pPr><w:bidi/><w:spacing w:before="130" w:after="55"/></w:pPr><w:rPr><w:b/><w:bCs/><w:color w:val="${primaryHex}"/><w:sz w:val="22"/><w:szCs w:val="22"/></w:rPr></w:style>` +
       '</w:styles>';
 
     const types = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
@@ -3538,7 +4652,30 @@ window.downloadBlob = downloadBlob;
 function downloadApp() {
   const clone = document.documentElement.cloneNode(true);
   clone.querySelector('#psPrintFrame')?.remove();
+  clone.querySelector('body')?.classList.remove('quick-mode');
+  const tm = clone.querySelector('#toolsMenu');
+  if (tm) {
+    tm.removeAttribute('open');
+    const dd = tm.querySelector('.tools-dropdown');
+    if (dd) { dd.style.left = ''; dd.style.right = ''; }
+  }
+  clone.querySelector('#brandingBox')?.removeAttribute('open');
+  clone.querySelector('#libraryPanel')?.classList.remove('open');
+  clone.querySelector('#appDialog')?.classList.remove('open');
+  clone.querySelector('#toast')?.classList.remove('show');
+  clone.querySelector('#demoRibbon')?.classList.remove('hidden');
+  clone.querySelector('#realRibbon')?.classList.add('hidden');
+  clone.querySelector('#autosaveBanner')?.classList.add('hidden');
+  clone.querySelector('#privacyAlert')?.classList.add('hidden');
+  clone.querySelector('#livePreviewFrame')?.removeAttribute('srcdoc');
+  clone.querySelector('#livePreviewFrame')?.classList.add('hidden');
+  clone.querySelector('#documentOutput')?.classList.remove('hidden');
+  const sp = clone.querySelector('#specialFields');
+  if (sp) sp.textContent = '';
   clone.querySelectorAll('input,textarea,select').forEach(e => {
+    if (e.id === 'brandPrimaryColor') { e.value = DEFAULT_BRANDING.primaryColor; e.setAttribute('value', DEFAULT_BRANDING.primaryColor); return; }
+    if (e.id === 'brandAccentColor') { e.value = DEFAULT_BRANDING.accentColor; e.setAttribute('value', DEFAULT_BRANDING.accentColor); return; }
+    if (e.id === 'includeChartsInExport') { e.checked = true; e.setAttribute('checked', ''); return; }
     e.value = '';
     e.removeAttribute('value');
     if (e.type === 'checkbox' || e.type === 'radio') { e.checked = false; e.removeAttribute('checked'); }
@@ -3547,7 +4684,7 @@ function downloadApp() {
   });
   clone.querySelectorAll('.stage').forEach((e, i) => e.classList.toggle('hidden', i !== 0));
   clone.querySelector('#outputPanel')?.classList.add('hidden');
-  clone.querySelector('#autosaveBanner')?.classList.add('hidden');
+  clone.querySelector('#stageNavBar')?.classList.remove('hidden');
   const docType = clone.querySelector('#documentTypeSelect');
   if (docType) docType.value = 'final-dossier';
   downloadBlob('<!DOCTYPE html>\n' + clone.outerHTML, `Proposal-Studio-Offline-${APP_VERSION}.html`, 'text/html;charset=utf-8');
@@ -3561,7 +4698,7 @@ function normalizeProjectData(data) {
   if (data.schema !== undefined) {
     if (data.schema !== 'proposal-studio-project') throw new Error('این فایل، فایل پشتیبان Proposal Studio نیست.');
     const version = Number(data.schema_version || 0);
-    if (![2, 3, 4].includes(version)) throw new Error('نسخه فایل پشتیبان پشتیبانی نمی‌شود.');
+    if (![2, 3, 4, 5].includes(version)) throw new Error('نسخه فایل پشتیبان پشتیبانی نمی‌شود.');
     obj = data.project;
   } else if (data.project && typeof data.project === 'object' && !Array.isArray(data.project)) {
     obj = data.project;
@@ -3609,12 +4746,13 @@ function normalizeProjectData(data) {
     if (!parsedStructured || typeof parsedStructured !== 'object' || Array.isArray(parsedStructured)) {
       throw new Error('داده‌های ساختاریافته باید یک شیء JSON باشند.');
     }
-    for (const key of ['budget', 'risks', 'kpis', 'evidence', 'timeline', 'raci']) {
+    for (const key of Object.keys(STRUCTURED_CONFIG)) {
       if (parsedStructured[key] !== undefined && (!Array.isArray(parsedStructured[key]) || !parsedStructured[key].every(row => row && typeof row === 'object' && !Array.isArray(row)))) {
         throw new Error('ساختار جدول ' + key + ' معتبر نیست.');
       }
     }
   }
+  if (clone.branding !== undefined) clone.branding = sanitizeBranding(clone.branding);
   return clone;
 }
 
@@ -3626,6 +4764,8 @@ function applyProjectData(data, opts = {}) {
   const obj = normalizeProjectData(data);
   state.documentDrafts = obj.documentDrafts ? JSON.parse(JSON.stringify(obj.documentDrafts)) : {};
   state.activeDocumentType = typeof obj.activeDocumentType === 'string' ? obj.activeDocumentType : 'final-dossier';
+  state.branding = sanitizeBranding(obj.branding || DEFAULT_BRANDING);
+  syncBrandingUI();
   const draft = $('#documentOutput');
   const selector = $('#documentTypeSelect');
   if (selector && !Array.from(selector.options).some(opt => opt.value === state.activeDocumentType)) {
@@ -3663,6 +4803,7 @@ function applyProjectData(data, opts = {}) {
   loadStructuredFromField();
   ensureSpecial();
   renderStageGates();
+  if (state.documentView === 'preview') refreshLivePreview();
   update();
 }
 
@@ -3674,6 +4815,7 @@ function currentProjectSnapshot() {
   snapshot.activeDocumentType = state.activeDocumentType || 'final-dossier';
   snapshot.documentDraft = area?.value || '';
   snapshot.stageGates = JSON.parse(JSON.stringify(state.stageGates));
+  snapshot.branding = sanitizeBranding(state.branding);
   snapshot.isDemo = Boolean(state.isDemo);
   return snapshot;
 }
@@ -3683,7 +4825,7 @@ function exportData() {
     const project = currentProjectSnapshot();
     const payload = {
       schema: 'proposal-studio-project',
-      schema_version: 4,
+      schema_version: 5,
       app: 'Proposal Studio',
       app_version: APP_VERSION,
       exported_at: new Date().toISOString(),
@@ -3707,11 +4849,14 @@ function importData(ev) {
     return;
   }
   const reader = new FileReader();
-  reader.onload = () => {
+  reader.onload = async () => {
     try {
       const parsed = JSON.parse(reader.result);
       const project = normalizeProjectData(parsed);
-      if (anyFieldFilled() && !confirm('اطلاعات فایل JSON جایگزین اطلاعات فعلی این فرم می‌شود. آیا ادامه می‌دهید؟')) return;
+      if (anyFieldFilled()) {
+        const ok = await uiConfirm('اطلاعات فایل JSON جایگزین اطلاعات فعلی این فرم می‌شود. ادامه می‌دهید؟', { title: 'ورود اطلاعات از فایل JSON', confirmText: 'بله، بازیابی شود' });
+        if (!ok) return;
+      }
       state.projectId = null;
       applyProjectData(project, { isDemo: Boolean(project.isDemo), isDirty: false });
       const count = Object.keys(project).filter(k => typeof project[k] === 'string' && project[k].trim()).length +
@@ -3727,12 +4872,12 @@ function importData(ev) {
   reader.readAsText(file);
 }
 
-/* ===== Local autosave & unsaved leave guard ===== */
+/* ===== Local autosave & unsaved leave guard (real projects only to avoid false demo banners) ===== */
 let autosaveTimer = null;
 function markDirty() {
   state.isDirty = true;
   updateStatusBadge();
-  scheduleAutosave();
+  if (!state.isDemo) scheduleAutosave();
 }
 function scheduleAutosave() {
   if (autosaveTimer) window.clearTimeout(autosaveTimer);
@@ -3805,7 +4950,18 @@ function writeLocalLibrary(items) {
     return false;
   }
 }
-function saveLocalProject(showMessage = true) {
+async function resolveDemoBeforeSave() {
+  if (!state.isDemo) return true;
+  const choice = await uiConfirm(
+    'فرم اکنون روی «حالت نمونه فرضی» است. آیا پیش از ذخیره در کتابخانه به‌عنوان «پروژه واقعی» ثبت شود؟',
+    { title: 'ذخیره در حالت نمونه فرضی', confirmText: 'تبدیل به پروژه واقعی و ذخیره', altText: 'ذخیره با برچسب نمونه', cancelText: 'انصراف' }
+  );
+  if (choice === null) return false;
+  if (choice === true) state.isDemo = false;
+  return true;
+}
+async function saveLocalProject(showMessage = true) {
+  if (!(await resolveDemoBeforeSave())) return false;
   const items = readLocalLibrary();
   const project = currentProjectSnapshot();
   const now = new Date().toISOString();
@@ -3818,7 +4974,7 @@ function saveLocalProject(showMessage = true) {
   if (storedJson !== nextJson) {
     item.versions.unshift({
       id: makeProjectId(),
-      label: storedJson ? 'ذخیره خودکار ' + (item.versions.length + 1) : 'نسخه اولیه',
+      label: storedJson ? 'ذخیره ' + formatNumber(item.versions.length + 1) : 'نسخه اولیه',
       createdAt: now,
       project,
       restoredFrom: null
@@ -3834,11 +4990,12 @@ function saveLocalProject(showMessage = true) {
   if (showMessage) showToast('پروژه در کتابخانه محلی ذخیره شد (نسخه #' + formatNumber(item.versions.length) + ').', 'good');
   return true;
 }
-function saveProjectVersion() {
+async function saveProjectVersion() {
+  if (!(await resolveDemoBeforeSave())) return;
   const items = readLocalLibrary();
   const now = new Date().toISOString();
   const existing = items.find(x => x.id === state.projectId);
-  const label = prompt('عنوان این نسخه را وارد کنید:', 'نسخه ' + ((existing?.versions?.length || 0) + 1));
+  const label = await uiPrompt('عنوان این نسخه را وارد کنید:', 'نسخه ' + ((existing?.versions?.length || 0) + 1), { title: 'ثبت نسخه نام‌گذاری‌شده در تاریخچه', placeholder: 'مثلاً نسخه ارسال به کارفرما', confirmText: 'ثبت نسخه' });
   if (label === null) return;
   const project = currentProjectSnapshot();
   if (!state.projectId) state.projectId = makeProjectId();
@@ -3874,20 +5031,122 @@ function setLibraryFilter(filter) {
   $$('#libraryTabs button').forEach(b => b.classList.toggle('active', b.dataset.filter === filter));
   renderProjectLibrary();
 }
+function onLibrarySearch(val) {
+  state.libraryQuery = String(val || '').trim().toLowerCase();
+  renderProjectLibrary();
+}
+function duplicateLocalProject(id) {
+  const items = readLocalLibrary();
+  const src = items.find(x => x.id === id);
+  if (!src) return;
+  const now = new Date().toISOString();
+  const clonedProj = JSON.parse(JSON.stringify(src.project || {}));
+  const copyTitle = (src.title || 'پروژه بدون عنوان') + ' (کپی)';
+  clonedProj.title = copyTitle;
+  const copyItem = {
+    id: makeProjectId(),
+    title: copyTitle,
+    createdAt: now,
+    updatedAt: now,
+    archived: false,
+    project: clonedProj,
+    versions: [{ id: makeProjectId(), label: 'نسخه اولیه (تکثیرشده)', createdAt: now, project: clonedProj, restoredFrom: null }]
+  };
+  items.unshift(copyItem);
+  if (writeLocalLibrary(items)) {
+    renderProjectLibrary();
+    showToast('نسخه مستقلی از «' + (src.title || 'پروژه') + '» ساخته شد.', 'good');
+  }
+}
+function exportFullLibrary() {
+  const items = readLocalLibrary();
+  if (!items.length) { showToast('کتابخانه محلی خالی است.', 'warn'); return; }
+  const payload = {
+    schema: 'proposal-studio-library',
+    schema_version: 1,
+    app: 'Proposal Studio',
+    app_version: APP_VERSION,
+    exported_at: new Date().toISOString(),
+    count: items.length,
+    items
+  };
+  downloadBlob(JSON.stringify(payload, null, 2), `proposal-studio-library-${todayStamp()}.json`, 'application/json;charset=utf-8');
+  showToast('پشتیبان کامل کتابخانه (' + formatNumber(items.length) + ' پروژه) دانلود شد.', 'good');
+}
+function importFullLibrary(ev) {
+  const file = ev.target.files?.[0];
+  if (!file) return;
+  if (file.size > 15 * 1024 * 1024) { showToast('حجم فایل کتابخانه بیش از ۱۵ مگابایت است.', 'bad'); ev.target.value = ''; return; }
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(reader.result);
+      if (!parsed || parsed.schema !== 'proposal-studio-library' || !Array.isArray(parsed.items)) {
+        throw new Error('این فایل، پشتیبان استاندارد کتابخانه Proposal Studio نیست.');
+      }
+      const existing = readLocalLibrary();
+      let addedCount = 0, mergedCount = 0;
+      parsed.items.forEach(inc => {
+        if (!inc || typeof inc !== 'object' || !inc.project) return;
+        const cleanProj = normalizeProjectData(inc.project);
+        const target = existing.find(x => x.id === inc.id);
+        if (!target) {
+          existing.push({
+            id: typeof inc.id === 'string' ? inc.id : makeProjectId(),
+            title: String(inc.title || cleanProj.title || 'پروژه بدون عنوان'),
+            createdAt: inc.createdAt || new Date().toISOString(),
+            updatedAt: inc.updatedAt || new Date().toISOString(),
+            archived: Boolean(inc.archived),
+            project: cleanProj,
+            versions: Array.isArray(inc.versions) ? inc.versions : []
+          });
+          addedCount++;
+        } else {
+          const seenIds = new Set((target.versions || []).map(v => v.id));
+          let addedVer = 0;
+          (inc.versions || []).forEach(v => {
+            if (v && v.id && !seenIds.has(v.id)) { target.versions.push(v); addedVer++; }
+          });
+          if (addedVer) {
+            target.versions.sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+            mergedCount++;
+          }
+        }
+      });
+      if (!addedCount && !mergedCount) { showToast('پروژه یا نسخه جدیدی برای ادغام پیدا نشد.', 'info'); return; }
+      if (writeLocalLibrary(existing)) {
+        renderProjectLibrary();
+        showToast(`کتابخانه بدون حذف داده‌های قبلی ادغام شد (${formatNumber(addedCount)} پروژه جدید، ${formatNumber(mergedCount)} پروژه به‌روزشده).`, 'good', 5000);
+      }
+    } catch (e) {
+      showToast('ورود کتابخانه ممکن نشد: ' + e.message, 'bad', 5500);
+    } finally {
+      ev.target.value = '';
+    }
+  };
+  reader.readAsText(file, 'utf-8');
+}
 function renderProjectLibrary() {
   const root = $('#libraryList');
   if (!root) return;
-  const tabs = $('#libraryTabs');
-  if (tabs) tabs.classList.remove('hidden');
+  $('#libraryTabs')?.classList.remove('hidden');
+  $('#libraryToolbar')?.classList.remove('hidden');
   const all = readLocalLibrary();
-  const items = all.filter(x => state.libraryFilter === 'all' ? true : state.libraryFilter === 'archived' ? Boolean(x.archived) : !x.archived);
+  const q = state.libraryQuery;
+  const items = all.filter(x => {
+    const matchTab = state.libraryFilter === 'all' ? true : state.libraryFilter === 'archived' ? Boolean(x.archived) : !x.archived;
+    const matchQ = !q || String(x.title || '').toLowerCase().includes(q);
+    return matchTab && matchQ;
+  });
   root.textContent = '';
   if (!items.length) {
     const empty = document.createElement('div');
     empty.className = 'library-empty';
-    empty.textContent = state.libraryFilter === 'archived'
-      ? 'هیچ پروژه بایگانی‌شده‌ای وجود ندارد.'
-      : 'هنوز پروژه فعالی در کتابخانه محلی ذخیره نشده است. ابتدا دکمه «ذخیره پروژه» را بزنید.';
+    empty.textContent = q
+      ? 'هیچ پروژه‌ای با این عبارت پیدا نشد.'
+      : state.libraryFilter === 'archived'
+        ? 'هیچ پروژه بایگانی‌شده‌ای وجود ندارد.'
+        : 'هنوز پروژه فعالی در کتابخانه محلی ذخیره نشده است. ابتدا دکمه «ذخیره پروژه» را بزنید.';
     root.appendChild(empty);
     return;
   }
@@ -3900,38 +5159,85 @@ function renderProjectLibrary() {
     const meta = document.createElement('small');
     meta.textContent = 'آخرین ذخیره: ' + new Date(item.updatedAt || item.createdAt).toLocaleString('fa-IR') +
       ' · ' + formatNumber(item.versions?.length || 0) + ' نسخه ثبت‌شده' +
+      (item.project?.isDemo ? ' · نمونه' : '') +
       (item.archived ? ' · بایگانی‌شده' : '');
     info.append(title, meta);
     const actions = document.createElement('div');
     actions.className = 'library-item-actions';
-    const openBtn = document.createElement('button');
-    openBtn.type = 'button'; openBtn.textContent = 'باز کردن';
-    openBtn.onclick = () => restoreLocalProject(item.id);
-    const verBtn = document.createElement('button');
-    verBtn.type = 'button'; verBtn.textContent = 'نسخه‌ها (' + formatNumber(item.versions?.length || 0) + ')';
-    verBtn.onclick = () => showProjectVersions(item.id);
-    const archBtn = document.createElement('button');
-    archBtn.type = 'button'; archBtn.textContent = item.archived ? 'خروج از بایگانی' : 'بایگانی';
-    archBtn.onclick = () => toggleArchiveProject(item.id);
-    actions.append(openBtn, verBtn, archBtn);
+    const mk = (txt, fn) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = txt; b.onclick = fn; return b; };
+    actions.append(
+      mk('باز کردن', () => restoreLocalProject(item.id)),
+      mk('تکثیر', () => duplicateLocalProject(item.id)),
+      mk('نسخه‌ها (' + formatNumber(item.versions?.length || 0) + ')', () => showProjectVersions(item.id)),
+      mk(item.archived ? 'خروج از بایگانی' : 'بایگانی', () => toggleArchiveProject(item.id))
+    );
     wrap.append(info, actions);
     root.appendChild(wrap);
   });
 }
-function restoreLocalProject(id) {
+async function restoreLocalProject(id) {
   const item = readLocalLibrary().find(x => x.id === id);
   if (!item) return;
-  if (anyFieldFilled() && state.isDirty && !confirm('تغییرات ذخیره‌نشده فعلی جایگزین می‌شوند. ادامه می‌دهید؟')) return;
+  if (anyFieldFilled() && state.isDirty && !state.isDemo) {
+    const ok = await uiConfirm('تغییرات ذخیره‌نشده فعلی جایگزین می‌شوند. ادامه می‌دهید؟', { title: 'باز کردن پروژه', confirmText: 'بله، باز شود' });
+    if (!ok) return;
+  }
   state.projectId = id;
   applyProjectData(item.project || {}, { isDemo: Boolean(item.project?.isDemo), isDirty: false });
   closeProjectLibrary();
   showToast('پروژه «' + (item.title || 'بدون عنوان') + '» باز شد.', 'good');
+}
+function computeProjectDiff(oldP, newP) {
+  const diffs = [];
+  const labelMap = Object.fromEntries(PROJECT_SECTION_DEFS.map(([lbl, k]) => [k, lbl]));
+  const allKeys = new Set([...Object.keys(oldP || {}), ...Object.keys(newP || {})]);
+  const skip = new Set(['structuredData', 'specialAnswers', 'documentDrafts', 'documentDraft', 'stageGates', 'branding', 'schema_version', 'saved_at', 'activeDocumentType', 'goals', 'quality', 'isDemo']);
+  allKeys.forEach(k => {
+    if (skip.has(k)) return;
+    const a = String(oldP?.[k] ?? '').trim();
+    const b = String(newP?.[k] ?? '').trim();
+    if (a !== b) diffs.push({ label: labelMap[k] || k, oldVal: a || '— (خالی)', newVal: b || '— (خالی)' });
+  });
+  const oldGoals = (oldP?.goals || []).join('، ');
+  const newGoals = (newP?.goals || []).join('، ');
+  if (oldGoals !== newGoals) diffs.push({ label: 'اهداف انتخاب‌شده', oldVal: oldGoals || '—', newVal: newGoals || '—' });
+  const oldQa = (oldP?.quality || []).length, newQa = (newP?.quality || []).length;
+  if (oldQa !== newQa || JSON.stringify(oldP?.quality || []) !== JSON.stringify(newP?.quality || [])) {
+    diffs.push({ label: 'چک‌لیست کنترل کیفیت', oldVal: formatNumber(oldQa) + ' مورد تیک‌خورده', newVal: formatNumber(newQa) + ' مورد تیک‌خورده' });
+  }
+  const parseS = p => { try { return JSON.parse(p?.structuredData || '{}'); } catch (e) { return {}; } };
+  const sA = parseS(oldP), sB = parseS(newP);
+  Object.keys(STRUCTURED_CONFIG).forEach(t => {
+    const rA = sA[t] || [], rB = sB[t] || [];
+    if (JSON.stringify(rA) !== JSON.stringify(rB)) {
+      diffs.push({ label: STRUCTURED_LABELS[t] || t, oldVal: formatNumber(rA.length) + ' ردیف', newVal: formatNumber(rB.length) + ' ردیف (محتوا یا تعداد تغییر کرده)' });
+    }
+  });
+  STAGE_META.forEach((m, i) => {
+    const gA = oldP?.stageGates?.[i] || { status: 'draft', note: '' };
+    const gB = newP?.stageGates?.[i] || { status: 'draft', note: '' };
+    if (gA.status !== gB.status || (gA.note || '') !== (gB.note || '')) {
+      diffs.push({
+        label: 'دروازه تصمیم مرحله ' + formatNumber(i + 1) + ' (' + m.name + ')',
+        oldVal: (GATE_STATUS_LABELS[gA.status] || gA.status) + (gA.note ? ' — ' + gA.note : ''),
+        newVal: (GATE_STATUS_LABELS[gB.status] || gB.status) + (gB.note ? ' — ' + gB.note : '')
+      });
+    }
+  });
+  const dA = oldP?.documentDrafts || {}, dB = newP?.documentDrafts || {};
+  new Set([...Object.keys(dA), ...Object.keys(dB)]).forEach(k => {
+    if ((dA[k] || '') !== (dB[k] || '')) {
+      diffs.push({ label: 'پیش‌نویس سند (' + k + ')', oldVal: formatNumber((dA[k] || '').length) + ' کاراکتر', newVal: formatNumber((dB[k] || '').length) + ' کاراکتر' });
+    }
+  });
+  return diffs;
 }
 function showProjectVersions(id) {
   const item = readLocalLibrary().find(x => x.id === id);
   if (!item) return;
   const root = $('#libraryList');
   $('#libraryTabs')?.classList.add('hidden');
+  $('#libraryToolbar')?.classList.add('hidden');
   root.textContent = '';
   const back = document.createElement('button');
   back.type = 'button';
@@ -3947,6 +5253,67 @@ function showProjectVersions(id) {
     root.appendChild(empty);
     return;
   }
+  if (item.versions.length >= 2) {
+    const diffBar = document.createElement('div');
+    diffBar.className = 'diff-bar';
+    const selOld = document.createElement('select');
+    const selNew = document.createElement('select');
+    selOld.setAttribute('aria-label', 'نسخه مبنا (قدیمی)');
+    selNew.setAttribute('aria-label', 'نسخه هدف (جدید)');
+    item.versions.forEach((v, idx) => {
+      const lbl = `${v.label} (${new Date(v.createdAt).toLocaleDateString('fa-IR')})`;
+      const o1 = new Option('مبنا: ' + lbl, v.id, false, idx === 1);
+      const o2 = new Option('هدف: ' + lbl, v.id, false, idx === 0);
+      selOld.add(o1);
+      selNew.add(o2);
+    });
+    const cmpBtn = document.createElement('button');
+    cmpBtn.type = 'button';
+    cmpBtn.className = 'btn sm secondary';
+    cmpBtn.textContent = 'مقایسه تفاوت‌ها';
+    const diffOut = document.createElement('div');
+    cmpBtn.onclick = () => {
+      const vA = item.versions.find(v => v.id === selOld.value);
+      const vB = item.versions.find(v => v.id === selNew.value);
+      diffOut.textContent = '';
+      if (!vA || !vB || vA.id === vB.id) { showToast('دو نسخه متفاوت برای مقایسه انتخاب کنید.', 'warn'); return; }
+      const changes = computeProjectDiff(vA.project, vB.project);
+      if (!changes.length) {
+        const none = document.createElement('div');
+        none.className = 'library-empty';
+        none.textContent = 'هیچ تفاوتی بین این دو نسخه ثبت نشده است.';
+        diffOut.appendChild(none);
+        return;
+      }
+      const summary = document.createElement('p');
+      summary.className = 'hint';
+      summary.style.margin = '0 0 8px';
+      summary.textContent = formatNumber(changes.length) + ' مورد تفاوت بین «' + vA.label + '» و «' + vB.label + '»:';
+      diffOut.appendChild(summary);
+      changes.forEach(c => {
+        const card = document.createElement('div');
+        card.className = 'diff-card';
+        const head = document.createElement('div');
+        head.className = 'diff-head';
+        head.textContent = c.label;
+        const cols = document.createElement('div');
+        cols.className = 'diff-cols';
+        const colOld = document.createElement('div');
+        colOld.className = 'diff-old';
+        const smOld = document.createElement('small'); smOld.textContent = vA.label;
+        colOld.append(smOld, document.createTextNode(c.oldVal));
+        const colNew = document.createElement('div');
+        colNew.className = 'diff-new';
+        const smNew = document.createElement('small'); smNew.textContent = vB.label;
+        colNew.append(smNew, document.createTextNode(c.newVal));
+        cols.append(colOld, colNew);
+        card.append(head, cols);
+        diffOut.appendChild(card);
+      });
+    };
+    diffBar.append(selOld, selNew, cmpBtn);
+    root.append(diffBar, diffOut);
+  }
   item.versions.forEach(version => {
     const wrap = document.createElement('div');
     wrap.className = 'library-item';
@@ -3960,8 +5327,9 @@ function showProjectVersions(id) {
     restore.type = 'button';
     restore.className = 'btn sm secondary';
     restore.textContent = 'بازیابی به‌عنوان نسخه جدید';
-    restore.onclick = () => {
-      if (!confirm('وضعیت فعلی و نسخه بازیابی‌شده هر دو در تاریخچه حفظ می‌شوند. ادامه می‌دهید؟')) return;
+    restore.onclick = async () => {
+      const ok = await uiConfirm('وضعیت فعلی و نسخه بازیابی‌شده هر دو در تاریخچه حفظ می‌شوند. ادامه می‌دهید؟', { title: 'بازیابی نسخه', confirmText: 'بله، بازیابی شود' });
+      if (!ok) return;
       const all = readLocalLibrary();
       const now = new Date().toISOString();
       const current = currentProjectSnapshot();
@@ -4004,18 +5372,24 @@ function toggleArchiveProject(id) {
   }
 }
 
-function applySelectedTemplate() {
+async function applySelectedTemplate() {
   const type = $('#templateSelect').value;
   if (!type) { showToast('ابتدا یک قالب آغازین انتخاب کنید.', 'warn'); return; }
-  if (anyFieldFilled() && !confirm('قالب انتخابی جایگزین اطلاعات فعلی می‌شود (پروژه‌های ذخیره‌شده در کتابخانه دست‌نخورده می‌مانند). ادامه می‌دهید؟')) return;
+  if (anyFieldFilled()) {
+    const ok = await uiConfirm('قالب انتخابی جایگزین اطلاعات فعلی می‌شود (پروژه‌های ذخیره‌شده در کتابخانه دست‌نخورده می‌مانند). ادامه می‌دهید؟', { title: 'اعمال قالب آغازین', confirmText: 'بله، اعمال شود' });
+    if (!ok) return;
+  }
   loadDemoData(type, true);
   $('#templateSelect').value = '';
   closeToolsMenu();
-  showToast('قالب آغازین بارگذاری شد. برای شروع پروژه جدید، projectId ریست شد.', 'good');
+  showToast('قالب آغازین بارگذاری شد.', 'good');
 }
 
-function clearProject() {
-  if (anyFieldFilled() && !confirm('تمام فیلدهای فرم برای شروع یک پروژه واقعی و خالی پاک می‌شوند. ادامه می‌دهید؟')) return;
+async function clearProject() {
+  if (anyFieldFilled()) {
+    const ok = await uiConfirm('تمام فیلدهای فرم برای شروع یک پروژه واقعی و خالی پاک می‌شوند. ادامه می‌دهید؟', { title: 'شروع پروژه واقعی (خالی)', confirmText: 'بله، پاک‌سازی شود' });
+    if (!ok) return;
+  }
   $$('[data-k]').forEach(el => { el.value = ''; });
   $$('[data-q],[data-group]').forEach(el => { el.checked = false; });
   state.specialValues = {};
@@ -4055,8 +5429,11 @@ function exportAIHandoff() {
 }
 
 /* ===== Demo loader (resets projectId, leaves QA checklist unchecked) ===== */
-function loadDemoData(template = 'technical', force = false) {
-  if (!force && anyFieldFilled() && !confirm('اطلاعات فعلی با داده‌های نمونه جایگزین می‌شود. ادامه می‌دهید؟')) return false;
+async function loadDemoData(template = 'technical', force = false) {
+  if (!force && anyFieldFilled()) {
+    const ok = await uiConfirm('اطلاعات فعلی با داده‌های نمونه جایگزین می‌شود. ادامه می‌دهید؟', { title: 'بازگشت به حالت نمونه فرضی', confirmText: 'بله، بارگذاری نمونه' });
+    if (!ok) return false;
+  }
   $('#specialFields').textContent = '';
   state.specialValues = {};
   state.projectId = null;
@@ -4114,6 +5491,8 @@ document.addEventListener('change', e => {
 
 /* ===== Boot ===== */
 (function init() {
+  wireFormAccessibility();
+  syncBrandingUI();
   try {
     const savedMode = localStorage.getItem(MODE_KEY);
     if (savedMode === 'quick' || savedMode === 'full') setFormMode(savedMode, false);

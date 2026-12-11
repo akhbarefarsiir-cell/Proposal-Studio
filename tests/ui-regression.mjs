@@ -59,7 +59,7 @@ try {
   const countBeforeAdd = await page.locator("#filled").textContent();
   await page.evaluate(() => addStructuredRow("budget"));
   const countAfterAdd = await page.locator("#filled").textContent();
-  assert.notEqual(countAfterAdd, countBeforeAdd, "adding an empty structured row should refresh the completion denominator");
+  assert.equal(countAfterAdd, countBeforeAdd, "adding an unedited blank structured row must not distort the completion denominator");
   const budgetInputs = page.locator('#budgetRows input[data-field="quantity"]');
   const budgetIndex = await budgetInputs.count() - 1;
   await budgetInputs.nth(budgetIndex).fill("2");
@@ -91,17 +91,20 @@ try {
   assert.equal(importCheck.rejected, true, "invalid structured JSON must be rejected");
 
   // Local save and restore should preserve project data.
-  const saved = await page.evaluate(() => {
+  const saved = await page.evaluate(async () => {
+    state.isDemo = false;
     state.projectId = null;
-    return saveLocalProject(false);
+    return await saveLocalProject(false);
   });
   assert.equal(saved, true, "local project should save");
   const libraryCount = await page.evaluate(() => readLocalLibrary().length);
   assert.ok(libraryCount >= 1, "saved project should exist in local library");
 
-  // Clearing and reloading the sample must work without selector errors.
-  page.on("dialog", dialog => dialog.accept());
-  await page.evaluate(() => clearProject());
+  // Clearing and reloading the sample must work via the in-page confirmation dialog.
+  const clearPromise = page.evaluate(() => clearProject());
+  await page.locator("#appDialogConfirmBtn").waitFor({ state: "visible" });
+  await page.locator("#appDialogConfirmBtn").click();
+  await clearPromise;
   assert.match(await page.locator("#percent").textContent(), /۰/);
   await page.evaluate(() => loadDemoData("technical", true));
   assert.match(await page.locator("#percent").textContent(), /[1-9۰-۹]/);
@@ -120,12 +123,13 @@ try {
   assert.ok(await page.locator('[data-k="launchCriteria"]').count(), "project launch criteria field should be present");
 
   // Project snapshots must remain append-only beyond the former 40-version limit.
-  const historyCount = await page.evaluate(() => {
+  const historyCount = await page.evaluate(async () => {
+    state.isDemo = false;
     state.projectId = "history-regression";
     set("title", "Version history regression");
     for (let i = 0; i < 45; i++) {
       set("problem", "Revision " + i);
-      if (!saveLocalProject(false)) throw new Error("local snapshot failed");
+      if (!(await saveLocalProject(false))) throw new Error("local snapshot failed");
     }
     const item = readLocalLibrary().find(x => x.id === "history-regression");
     return item.versions.length;
@@ -149,17 +153,22 @@ try {
   assert.equal(drafts.contract, "Contract draft");
 
   // Restoring one project's version must not attach another active project's state to it.
-  const restoreIsolation = await page.evaluate(() => {
+  await page.evaluate(() => {
     const now = new Date().toISOString();
     writeLocalLibrary([
       { id: "restore-target", title: "Target", createdAt: now, updatedAt: now, project: { title: "Target current" }, versions: [{ id: "target-old", label: "Target old", createdAt: now, project: { title: "Target old" } }] },
       { id: "active-current", title: "Active", createdAt: now, updatedAt: now, project: { title: "Active saved" }, versions: [] }
     ]);
+    state.isDemo = false;
     state.projectId = "active-current";
     set("title", "Active unsaved state");
-    window.confirm = () => true;
     showProjectVersions("restore-target");
     document.querySelector("#libraryList .library-item button").click();
+  });
+  await page.locator("#appDialogConfirmBtn").waitFor({ state: "visible" });
+  await page.locator("#appDialogConfirmBtn").click();
+  await page.waitForFunction(() => readLocalLibrary().find(x => x.id === "restore-target")?.project?.title === "Target old");
+  const restoreIsolation = await page.evaluate(() => {
     const items = readLocalLibrary();
     return {
       targetTitle: items.find(x => x.id === "restore-target").project.title,
@@ -189,7 +198,7 @@ try {
   assert.equal(await page.locator("#documentOutput").inputValue(), "# Test Proposal\\n\\n## Scope\\n\\nA Persian document sample.");
   // Final release metadata and generated AI prompt requirements.
   const releaseVersion = await page.locator('meta[name="application-version"]').getAttribute("content");
-  assert.equal(releaseVersion, "3.2.0", "HTML must expose the final application version");
+  assert.equal(releaseVersion, "3.3.0", "HTML must expose the final application version");
   await page.evaluate(() => { set("workflowRoute", "proposal"); go(5); document.getElementById("includeFontInPrompt").checked = true; generatePrompt(); });
   const generatedPrompt = await page.locator("#promptOutput").inputValue();
   assert.ok(generatedPrompt.length > 10000, "generated prompt with font toggle enabled should contain the complete instruction set and embedded font data");
