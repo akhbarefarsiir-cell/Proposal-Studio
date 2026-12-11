@@ -743,155 +743,7 @@ function documentBaseName(){const label=document.getElementById('documentTypeSel
 function getDocumentText(){const value=document.getElementById('documentOutput')?.value||'';if(!value.trim())throw new Error('ابتدا متن سند نهایی را وارد کنید.');return value}
 function exportDocumentTXT(){try{downloadBlob(getDocumentText(),documentBaseName()+'.txt','text/plain;charset=utf-8')}catch(e){alert(e.message)}}
 function exportDocumentHTML(){try{const text=getDocumentText(),safe=text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');const html='<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+documentBaseName()+'</title><style>body{font-family:Tahoma,Arial,sans-serif;direction:rtl;text-align:right;max-width:900px;margin:40px auto;padding:24px;color:#1A4350;line-height:2;white-space:pre-wrap}</style></head><body><h1>'+documentBaseName()+'</h1><main>'+safe+'</main>
-<script>
-/* ===== V4 additive layer: non-destructive modular workflow ===== */
-const PS4_MODULES={
- idea:{label:'ایده و شناخت',steps:[0],keys:['title','idea','maturity','current','domain','nature','problem','consequence','urgency','location','audience','audienceType','decisionMaker','solicitation','ask','docFamily','dataStatus']},
- feasibility:{label:'طرح و امکان‌سنجی',steps:[1],keys:['solution','outputDescription','generalObjective','specificObjectives','targetGroups','stakeholders','inScope','outScope','method','phases','humanResources','technicalResources','resources','sustainability','duration','dependencies','risks','feasibility','feasibilityTechnical','feasibilityOperational','feasibilityLegal','feasibilityOptions']},
- proposal:{label:'پروپوزال و اقناع',steps:[2],keys:['proposer','contact','capability','trackRecord','audienceNeeds','value','benefits','guidelines','appendices']},
- planning:{label:'برنامه اجرایی',steps:[3],keys:['implementation','governance','responsibilities','milestones','monitoring','acceptance','training','changeManagement','openIssues','launchCriteria','launchGovernance','reportingCycle','handoverAcceptance','postEvaluation']},
- contract:{label:'توافق و قرارداد',steps:[4],keys:['contractPartyA','contractPartyB','contractScope','contractPrice','contractTerm','contractIP','contractConfidentiality','contractChangeExit','contractDispute','contractSpecial']},
- execution:{label:'مدیریت اجرا',steps:[5],keys:['launchCriteria','launchGovernance','reportingCycle','changeControl','handoverAcceptance','postEvaluation']}
-};
-const ps4={selected:{idea:true,feasibility:true,proposal:true,planning:true,contract:false,execution:false},status:{},revisions:[],activeModule:'idea'};
-const PS4_STATUS_LABEL={not_started:'شروع نشده',in_progress:'در حال انجام',draft:'پیش‌نویس',review:'در حال بازبینی',approved:'تأییدشده',on_hold:'متوقف موقت',archived:'بایگانی'};
-function ps4StageForModule(m){return PS4_MODULES[m]?.steps?.[0]??0}
-function ps4ActiveModules(){return Object.keys(PS4_MODULES).filter(m=>ps4.selected[m]||m==='idea')}
-function ps4SetActiveModuleFromStep(step){const m=Object.keys(PS4_MODULES).find(k=>PS4_MODULES[k].steps.includes(step));if(m){ps4.activeModule=m;const el=document.getElementById('moduleStatusSelect');if(el)el.value=ps4.status[m]||'not_started';}}
-function ps4ApplyVisibility(){
- document.querySelectorAll('[data-module]').forEach(el=>{const m=el.dataset.module;if(m!=='idea')el.checked=!!ps4.selected[m]});
- document.querySelectorAll('.stepbtn[data-step]').forEach(el=>{const m=Object.keys(PS4_MODULES).find(k=>PS4_MODULES[k].steps[0]===Number(el.dataset.step));el.classList.toggle('module-hidden',!!m&&m!=='idea'&&!ps4.selected[m])});
- document.querySelectorAll('.stage[id^="stage"]').forEach(el=>{const step=Number(el.id.replace('stage',''));const m=Object.keys(PS4_MODULES).find(k=>PS4_MODULES[k].steps[0]===step);if(m&&m!=='idea')el.classList.toggle('module-hidden',!ps4.selected[m])});
-}
-function ps4Go(step){
- let target=Math.max(0,Math.min(5,step));
- const active=ps4ActiveModules().map(ps4StageForModule).sort((a,b)=>a-b);
- if(!active.includes(target))target=active.find(x=>x>target)??active.filter(x=>x<target).pop()??0;
- ps4SetActiveModuleFromStep(target);go(target);
-}
-function ps4StatusChanged(value){ps4.status[ps4.activeModule]=value;document.getElementById('moduleStatusHint').textContent=PS4_STATUS_LABEL[value]||value;saveLocalProject(false)}
-function ps4CollectData(){
- const all=getAll(),out={};Object.keys(PS4_MODULES).forEach(m=>{out[m]={};PS4_MODULES[m].keys.forEach(k=>{if(all[k]&&String(all[k]).trim())out[m][k]=all[k]})});
- out.idea={};PS4_MODULES.idea.keys.forEach(k=>{if(all[k]&&String(all[k]).trim())out.idea[k]=all[k]});
- out.structured={};Object.keys(structured).forEach(k=>{out.structured[k]=structured[k].filter(structuredRowHasValue)});
- out.special=all.specialAnswers||{};return out;
-}
-function ps4ModulePrompt(module){
- const cfg=PS4_MODULES[module];if(!cfg)return '';
- const data=ps4CollectData(),content=data[module]||{};
- const rows=module==='feasibility'?{budget:data.structured.budget,risks:data.structured.risks}:module==='proposal'?{kpis:data.structured.kpis,evidence:data.structured.evidence}:module==='planning'?{timeline:data.structured.timeline,raci:data.structured.raci}:{};
- const relevantSpecial=module==='feasibility'?data.special:{};
- return [
- 'نقش: مشاور ارشد و متخصص '+cfg.label+'؛ خروجی باید دقیق، ساختاریافته، قابل ارزیابی و متناسب با حوزه پروژه باشد.',
- 'قواعد: هیچ واقعیت، عدد، منبع، مجوز، قیمت یا تعهدی را جعل نکن. داده‌های ناموجود را «نیازمند اطلاعات» بنویس. فرض، برآورد و واقعیت مستند را جدا کن. تناقض‌ها را فهرست کن و قبل از نتیجه قطعی، سؤال‌های ضروری را مطرح کن.',
- 'هسته مشترک پروژه: '+JSON.stringify(data.idea,null,2),
- 'داده‌های ماژول '+cfg.label+': '+JSON.stringify(content,null,2),
- 'جدول‌ها و داده‌های ساختاریافته مرتبط: '+JSON.stringify(rows,null,2),
- 'اطلاعات تخصصی: '+JSON.stringify(relevantSpecial,null,2),
- 'خروجی مورد انتظار: ۱) خلاصه مدیریتی ۲) تحلیل تخصصی ۳) ساختار پیشنهادی سند ۴) جدول‌ها و محاسبات با نمایش فرضیات ۵) خلأها و تناقض‌ها ۶) شواهد موردنیاز ۷) ریسک‌ها و اقدامات ۸) پرسش‌های باز ۹) متن قابل استفاده در سند.',
- 'در پایان وضعیت هر بخش را با یکی از برچسب‌های «مستند»، «اظهار کاربر»، «فرض»، «برآورد» یا «نیازمند بررسی» مشخص کن.'
- ].join('\n\n');
-}
-function generateActiveModulePrompt(){
- const m=ps4.activeModule||'idea',prompt=ps4ModulePrompt(m);
- const panel=document.getElementById('outputPanel');panel.classList.remove('hidden');
- document.getElementById('promptOutput').value=prompt;document.getElementById('outputStatus').textContent='پرامپت مستقل: '+PS4_MODULES[m].label;
- document.getElementById('documentTypeSelect').value='final-dossier';changeDocumentType('final-dossier');
- panel.scrollIntoView({behavior:'smooth',block:'start'});
-}
-function generateSelectedModulesPrompt(){
- const modules=ps4ActiveModules(),all=ps4CollectData();
- const prompt=['نقش: مدیر دفتر مدیریت پروژه و ویراستار ارشد اسناد. یکپارچه‌سازی بین ماژول‌ها را انجام بده، اما مرز داده‌های مشترک و تخصصی را حفظ کن.',
- 'هسته مشترک پروژه: '+JSON.stringify(all.idea,null,2),
- ...modules.map(m=>'ماژول '+PS4_MODULES[m].label+':\n'+ps4ModulePrompt(m)),
- 'کنترل یکپارچگی اجباری: ناسازگاری اهداف و خروجی‌ها، تعارض دامنه و زمان/بودجه، تعارض نقش‌ها، عدم تطابق ادعا با شواهد، KPI بدون خط مبنا/منبع، ریسک بدون مالک/پاسخ، وابستگی‌های حل‌نشده و شروط قراردادی مبهم را استخراج کن.',
- 'هیچ خلأیی را با حدس پر نکن. گزارش نهایی شامل تصمیم‌های لازم، مالک هر اقدام و اولویت باشد.'].join('\n\n');
- document.getElementById('outputPanel').classList.remove('hidden');document.getElementById('promptOutput').value=prompt;
- document.getElementById('outputStatus').textContent='پرامپت ترکیبی برای '+modules.length+' ماژول';
- document.getElementById('outputPanel').scrollIntoView({behavior:'smooth',block:'start'});
-}
-function runProjectQA(){
- const d=getAll(),issues=[],warnings=[],good=[];
- const add=(arr,code,msg)=>arr.push({code,msg});
- const required=[['عنوان پروژه','title'],['شرح ایده','idea'],['مسئله/نیاز','problem'],['مخاطب','audience'],['درخواست مشخص','ask']];
- required.forEach(([label,key])=>d[key]?.trim()?good.push(label):add(issues,'MISSING_'+key,'اطلاعات پایه ناقص: '+label));
- const pairs=[['هدف','generalObjective'],['راهکار','solution'],['محدوده داخل پروژه','inScope'],['روش اجرا','method'],['مدت','duration'],['منابع','resources']];
- if(ps4.selected.feasibility)pairs.forEach(([l,k])=>d[k]?.trim()?good.push(l):add(warnings,'GAP_'+k,'برای امکان‌سنجی/طرح، '+l+' ثبت نشده است.'));
- if(ps4.selected.proposal){['value','capability','audienceNeeds'].forEach(k=>d[k]?.trim()?good.push(k):add(warnings,'GAP_'+k,'بخش پروپوزال نیازمند تکمیل است: '+k));}
- if(ps4.selected.contract){['contractPartyA','contractPartyB','contractScope','contractTerm'].forEach(k=>d[k]?.trim()?good.push(k):add(issues,'CONTRACT_'+k,'پیش‌نویس قرارداد بدون '+k+' کامل نیست.'));}
- const risks=(structured.risks||[]).filter(structuredRowHasValue);
- risks.forEach((r,i)=>{if(!r.owner)add(warnings,'RISK_OWNER_'+i,'برای ریسک شماره '+(i+1)+' مالک تعیین نشده است.');if(!r.response)add(warnings,'RISK_RESPONSE_'+i,'برای ریسک شماره '+(i+1)+' پاسخ کنترلی ثبت نشده است.');if(Number(r.probability)>0&&Number(r.impact)>0&&Number(r.probability)*Number(r.impact)>=15)add(issues,'HIGH_RISK_'+i,'ریسک با امتیاز بالا ('+(Number(r.probability)*Number(r.impact))+') نیازمند تصمیم و اقدام فوری است.');});
- (structured.evidence||[]).filter(structuredRowHasValue).forEach((e,i)=>{const v=(e.verification||'').toLowerCase();if(!e.reference)add(warnings,'EVIDENCE_REF_'+i,'برای ادعای مدرک شماره '+(i+1)+' شناسه/پیوند منبع درج نشده است.');if(!v||/تأیید|verified|معتبر/.test(v)===false)add(warnings,'EVIDENCE_VERIFY_'+i,'وضعیت راستی‌آزمایی مدرک شماره '+(i+1)+' روشن یا تأییدشده نیست.');});
- (structured.kpis||[]).filter(structuredRowHasValue).forEach((k,i)=>{if(!k.baseline||!k.target||!k.method||!k.source)add(warnings,'KPI_GAP_'+i,'شاخص شماره '+(i+1)+' باید خط مبنا، هدف، روش و منبع داده داشته باشد.');});
- const budget=(structured.budget||[]).filter(structuredRowHasValue);
- budget.forEach((b,i)=>{if(b.quantity&&b.unitCost&&!Number.isFinite(Number(b.quantity)*Number(b.unitCost)))add(issues,'BUDGET_INVALID_'+i,'مقادیر هزینه در ردیف '+(i+1)+' عددی معتبر نیستند.');});
- if(d.duration&&/ماه|هفته|روز/.test(d.duration)===false)add(warnings,'DURATION_UNIT','مدت پروژه بهتر است همراه با واحد زمانی روشن ثبت شود.');
- if(d.inScope&&d.outScope&&d.inScope.trim()===d.outScope.trim())add(issues,'SCOPE_CONFLICT','متن محدوده داخل و خارج پروژه یکسان است؛ احتمال تعارض دامنه وجود دارد.');
- if(d.ask&&d.generalObjective&&d.ask.trim()===d.generalObjective.trim())add(warnings,'ASK_OBJECTIVE','درخواست نهایی با هدف کلی یکسان ثبت شده؛ تمایز «هدف» و «درخواست از مخاطب» را بررسی کنید.');
- if(d.contractPrice&&!/\d/.test(d.contractPrice))add(warnings,'CONTRACT_PRICE','مبلغ قرارداد فاقد عدد یا روش محاسبه قابل تشخیص است؛ اگر توافق نشده، وضعیت را صریحاً نامشخص ثبت کنید.');
- if(!budget.length&&ps4.selected.feasibility)add(warnings,'BUDGET_EMPTY','جدول بودجه هنوز ردیف قابل استفاده ندارد.');
- const selected=ps4ActiveModules();
- const statuses=selected.map(m=>({m,s:ps4.status[m]||'not_started'}));
- const score=Math.round(100*good.length/Math.max(1,good.length+issues.length*2+warnings.length));
- const root=document.getElementById('qaResults');
- const escHtml=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
- root.innerHTML='<div class="statusrow"><b>امتیاز پوشش فیلدهای بررسی‌شده: '+score+' از ۱۰۰</b> · '+issues.length+' مورد مهم · '+warnings.length+' هشدار · '+good.length+' مورد ثبت‌شده</div>'+
- (issues.length?'<h4 class="qa-error">موارد مهم</h4><ul class="qa-list">'+issues.map(x=>'<li>'+escHtml(x.msg)+'</li>').join('')+'</ul>':'<p class="qa-ok">مورد بحرانی در کنترل‌های فعلی شناسایی نشد.</p>')+
- (warnings.length?'<h4 class="qa-warn">خلأها و هشدارها</h4><ul class="qa-list">'+warnings.map(x=>'<li>'+escHtml(x.msg)+'</li>').join('')+'</ul>':'')+
- '<h4>وضعیت ماژول‌ها</h4><ul class="qa-list">'+statuses.map(x=>'<li>'+PS4_MODULES[x.m].label+': '+(PS4_STATUS_LABEL[x.s]||x.s)+'</li>').join('')+'</ul>'+
- '<p class="hint">این امتیاز، سنجه پوشش فیلدها و قواعد ساده است؛ امتیاز امکان‌سنجی، صحت ادعاها یا کیفیت علمی/حقوقی پروژه محسوب نمی‌شود.</p>';
- return {issues,warnings,good,score};
-}
-function saveDocumentRevision(){
- const area=document.getElementById('documentOutput'),type=document.getElementById('documentTypeSelect')?.value||'final-dossier';
- const content=area?.value||'';if(!content.trim()){alert('متن سند خالی است؛ ابتدا متن را وارد کنید.');return}
- const key='proposal-studio-doc-revisions-v1',all=JSON.parse(localStorage.getItem(key)||'{}');
- const projectKey=state.projectId||get('title')||'unsaved-project';all[projectKey]=all[projectKey]||[];
- all[projectKey].unshift({id:'doc-'+Date.now().toString(36),type,label:document.getElementById('documentTypeSelect')?.selectedOptions?.[0]?.textContent||type,createdAt:new Date().toISOString(),content});
- localStorage.setItem(key,JSON.stringify(all));alert('نسخه سند در تاریخچه محلی ثبت شد.');showDocumentRevisions();
-}
-function showDocumentRevisions(){
- const panel=document.getElementById('documentRevisionPanel'),root=document.getElementById('documentRevisionList');
- const all=JSON.parse(localStorage.getItem('proposal-studio-doc-revisions-v1')||'{}'),key=state.projectId||get('title')||'unsaved-project';
- const rows=(all[key]||[]).filter(x=>x.type===(document.getElementById('documentTypeSelect')?.value||'final-dossier'));
- root.innerHTML='';panel.classList.remove('hidden');
- if(!rows.length){root.textContent='برای این سند نسخه‌ای ثبت نشده است.';return}
- rows.forEach(v=>{const row=document.createElement('div');row.className='revision-item';const info=document.createElement('span');info.textContent=v.label+' · '+new Date(v.createdAt).toLocaleString('fa-IR');const btn=document.createElement('button');btn.className='btn ghost';btn.textContent='بازیابی متن';btn.onclick=()=>{if(confirm('متن فعلی سند با نسخه انتخابی جایگزین شود؟')){document.getElementById('documentOutput').value=v.content;state.documentDrafts[v.type]=v.content;}};row.append(info,btn);root.appendChild(row)});
-}
-function ps4ExportMetadata(snapshot){snapshot.moduleSelection={...ps4.selected};snapshot.moduleStatus={...ps4.status};snapshot.moduleActive=ps4.activeModule;return snapshot}
-const ps4OldSnapshot=currentProjectSnapshot;
-currentProjectSnapshot=function(){const snap=ps4OldSnapshot();return ps4ExportMetadata(snap)};
-const ps4OldApply=applyProjectData;
-applyProjectData=function(data){ps4OldApply(data);if(data.moduleSelection&&typeof data.moduleSelection==='object')Object.keys(ps4.selected).forEach(k=>{if(k!=='idea'&&typeof data.moduleSelection[k]==='boolean')ps4.selected[k]=data.moduleSelection[k]});if(data.moduleStatus&&typeof data.moduleStatus==='object')ps4.status={...data.moduleStatus};if(PS4_MODULES[data.moduleActive])ps4.activeModule=data.moduleActive;ps4ApplyVisibility();};
-const ps4OldNormalize=normalizeProjectData;
-normalizeProjectData=function(data){
- if(data&&data.schema==='proposal-studio-project'&&![1,2,3,4,5].includes(Number(data.schema_version||0)))throw new Error('نسخه فایل پشتیبان پشتیبانی نمی‌شود.');
- let obj=ps4OldNormalize(data);
- // Legacy field aliases from early exports.
- const aliases={projectTitle:'title',projectIdea:'idea',problemStatement:'problem',targetAudience:'audience',request:'ask',projectDuration:'duration'};
- Object.entries(aliases).forEach(([oldKey,newKey])=>{if(!obj[newKey]&&typeof obj[oldKey]==='string')obj[newKey]=obj[oldKey]});
- if(obj.moduleSelection!==undefined&&(!obj.moduleSelection||typeof obj.moduleSelection!=='object'||Array.isArray(obj.moduleSelection)))throw new Error('ساختار انتخاب ماژول‌ها معتبر نیست.');
- if(obj.moduleStatus!==undefined&&(!obj.moduleStatus||typeof obj.moduleStatus!=='object'||Array.isArray(obj.moduleStatus)))throw new Error('ساختار وضعیت ماژول‌ها معتبر نیست.');
- return obj;
-};
-const ps4OldExport=exportData;
-exportData=function(){
- const project=currentProjectSnapshot(),payload={schema:'proposal-studio-project',schema_version:5,app:'Proposal Studio',exported_at:new Date().toISOString(),project_title:project.title||'',project};
- const base=(project.title||'proposal-studio-project').replace(/[\\/:*?"<>|]+/g,'-').replace(/\s+/g,'-').slice(0,60)||'proposal-studio-project';
- downloadBlob(JSON.stringify(payload,null,2),base+'-backup.json','application/json;charset=utf-8');
- alert('پشتیبان نسخه ۵ ذخیره شد؛ داده‌های فرم، جدول‌ها، انتخاب ماژول‌ها، وضعیت ماژول‌ها و پیش‌نویس اسناد در فایل قرار دارند.');
-};
-const ps4OldGo=go;
-go=function(i){ps4OldGo(i);ps4SetActiveModuleFromStep(state.step);const s=document.getElementById('moduleStatusSelect');if(s)s.value=ps4.status[ps4.activeModule]||'not_started';};
-next=function(){const active=ps4ActiveModules().map(ps4StageForModule).sort((a,b)=>a-b),idx=active.indexOf(state.step);if(idx>=0&&idx<active.length-1)ps4Go(active[idx+1]);else if(state.step!==5&&active.includes(5))ps4Go(5);else generatePrompt()};
-prev=function(){const active=ps4ActiveModules().map(ps4StageForModule).sort((a,b)=>a-b),idx=active.indexOf(state.step);if(idx>0)ps4Go(active[idx-1]);};
-document.addEventListener('change',e=>{
- if(e.target.matches('[data-module]')){const m=e.target.dataset.module;if(m!=='idea'){ps4.selected[m]=e.target.checked;ps4ApplyVisibility();if(!ps4.selected[m]&&PS4_MODULES[m].steps.includes(state.step))ps4Go(0);}}
- if(e.target.id==='moduleStatusSelect')ps4StatusChanged(e.target.value);
-});
-ps4ApplyVisibility();ps4SetActiveModuleFromStep(state.step);
-document.addEventListener('input',e=>{if(e.target.matches('[data-k]')){clearTimeout(window.__ps4qaTimer);window.__ps4qaTimer=setTimeout(()=>runProjectQA(),500)}});
-</script>
+
 
 </body></html>';downloadBlob(html,documentBaseName()+'.html','text/html;charset=utf-8')}catch(e){alert(e.message)}}
 function exportDocumentPDF(){try{const text=getDocumentText(),w=window.open('','_blank');if(!w)throw new Error('مرورگر پنجره چاپ را مسدود کرده است.');const safe=text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');w.document.write('<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><title>'+documentBaseName()+'</title><style>@page{size:A4;margin:18mm}body{font-family:Tahoma,Arial,sans-serif;direction:rtl;text-align:right;line-height:2;color:#1A4350;white-space:pre-wrap}</style></head><body>'+safe+'</body></html>');w.document.close();w.focus();w.print()}catch(e){alert(e.message)}}
@@ -1397,5 +1249,154 @@ function loadDemoData(template='technical',force=false){
 }
 
 loadDemoData('technical');renderLive();
+</script>
+<script>
+/* ===== V4 additive layer: non-destructive modular workflow ===== */
+const PS4_MODULES={
+ idea:{label:'ایده و شناخت',steps:[0],keys:['title','idea','maturity','current','domain','nature','problem','consequence','urgency','location','audience','audienceType','decisionMaker','solicitation','ask','docFamily','dataStatus']},
+ feasibility:{label:'طرح و امکان‌سنجی',steps:[1],keys:['solution','outputDescription','generalObjective','specificObjectives','targetGroups','stakeholders','inScope','outScope','method','phases','humanResources','technicalResources','resources','sustainability','duration','dependencies','risks','feasibility','feasibilityTechnical','feasibilityOperational','feasibilityLegal','feasibilityOptions']},
+ proposal:{label:'پروپوزال و اقناع',steps:[2],keys:['proposer','contact','capability','trackRecord','audienceNeeds','value','benefits','guidelines','appendices']},
+ planning:{label:'برنامه اجرایی',steps:[3],keys:['implementation','governance','responsibilities','milestones','monitoring','acceptance','training','changeManagement','openIssues','launchCriteria','launchGovernance','reportingCycle','handoverAcceptance','postEvaluation']},
+ contract:{label:'توافق و قرارداد',steps:[4],keys:['contractPartyA','contractPartyB','contractScope','contractPrice','contractTerm','contractIP','contractConfidentiality','contractChangeExit','contractDispute','contractSpecial']},
+ execution:{label:'مدیریت اجرا',steps:[5],keys:['launchCriteria','launchGovernance','reportingCycle','changeControl','handoverAcceptance','postEvaluation']}
+};
+const ps4={selected:{idea:true,feasibility:true,proposal:true,planning:true,contract:false,execution:false},status:{},revisions:[],activeModule:'idea'};
+const PS4_STATUS_LABEL={not_started:'شروع نشده',in_progress:'در حال انجام',draft:'پیش‌نویس',review:'در حال بازبینی',approved:'تأییدشده',on_hold:'متوقف موقت',archived:'بایگانی'};
+function ps4StageForModule(m){return PS4_MODULES[m]?.steps?.[0]??0}
+function ps4ActiveModules(){return Object.keys(PS4_MODULES).filter(m=>ps4.selected[m]||m==='idea')}
+function ps4SetActiveModuleFromStep(step){const m=Object.keys(PS4_MODULES).find(k=>PS4_MODULES[k].steps.includes(step));if(m){ps4.activeModule=m;const el=document.getElementById('moduleStatusSelect');if(el)el.value=ps4.status[m]||'not_started';}}
+function ps4ApplyVisibility(){
+ document.querySelectorAll('[data-module]').forEach(el=>{const m=el.dataset.module;if(m!=='idea')el.checked=!!ps4.selected[m]});
+ document.querySelectorAll('.stepbtn[data-step]').forEach(el=>{const m=Object.keys(PS4_MODULES).find(k=>PS4_MODULES[k].steps[0]===Number(el.dataset.step));el.classList.toggle('module-hidden',!!m&&m!=='idea'&&!ps4.selected[m])});
+ document.querySelectorAll('.stage[id^="stage"]').forEach(el=>{const step=Number(el.id.replace('stage',''));const m=Object.keys(PS4_MODULES).find(k=>PS4_MODULES[k].steps[0]===step);if(m&&m!=='idea')el.classList.toggle('module-hidden',!ps4.selected[m])});
+}
+function ps4Go(step){
+ let target=Math.max(0,Math.min(5,step));
+ const active=ps4ActiveModules().map(ps4StageForModule).sort((a,b)=>a-b);
+ if(!active.includes(target))target=active.find(x=>x>target)??active.filter(x=>x<target).pop()??0;
+ ps4SetActiveModuleFromStep(target);go(target);
+}
+function ps4StatusChanged(value){ps4.status[ps4.activeModule]=value;document.getElementById('moduleStatusHint').textContent=PS4_STATUS_LABEL[value]||value;saveLocalProject(false)}
+function ps4CollectData(){
+ const all=getAll(),out={};Object.keys(PS4_MODULES).forEach(m=>{out[m]={};PS4_MODULES[m].keys.forEach(k=>{if(all[k]&&String(all[k]).trim())out[m][k]=all[k]})});
+ out.idea={};PS4_MODULES.idea.keys.forEach(k=>{if(all[k]&&String(all[k]).trim())out.idea[k]=all[k]});
+ out.structured={};Object.keys(structured).forEach(k=>{out.structured[k]=structured[k].filter(structuredRowHasValue)});
+ out.special=all.specialAnswers||{};return out;
+}
+function ps4ModulePrompt(module){
+ const cfg=PS4_MODULES[module];if(!cfg)return '';
+ const data=ps4CollectData(),content=data[module]||{};
+ const rows=module==='feasibility'?{budget:data.structured.budget,risks:data.structured.risks}:module==='proposal'?{kpis:data.structured.kpis,evidence:data.structured.evidence}:module==='planning'?{timeline:data.structured.timeline,raci:data.structured.raci}:{};
+ const relevantSpecial=module==='feasibility'?data.special:{};
+ return [
+ 'نقش: مشاور ارشد و متخصص '+cfg.label+'؛ خروجی باید دقیق، ساختاریافته، قابل ارزیابی و متناسب با حوزه پروژه باشد.',
+ 'قواعد: هیچ واقعیت، عدد، منبع، مجوز، قیمت یا تعهدی را جعل نکن. داده‌های ناموجود را «نیازمند اطلاعات» بنویس. فرض، برآورد و واقعیت مستند را جدا کن. تناقض‌ها را فهرست کن و قبل از نتیجه قطعی، سؤال‌های ضروری را مطرح کن.',
+ 'هسته مشترک پروژه: '+JSON.stringify(data.idea,null,2),
+ 'داده‌های ماژول '+cfg.label+': '+JSON.stringify(content,null,2),
+ 'جدول‌ها و داده‌های ساختاریافته مرتبط: '+JSON.stringify(rows,null,2),
+ 'اطلاعات تخصصی: '+JSON.stringify(relevantSpecial,null,2),
+ 'خروجی مورد انتظار: ۱) خلاصه مدیریتی ۲) تحلیل تخصصی ۳) ساختار پیشنهادی سند ۴) جدول‌ها و محاسبات با نمایش فرضیات ۵) خلأها و تناقض‌ها ۶) شواهد موردنیاز ۷) ریسک‌ها و اقدامات ۸) پرسش‌های باز ۹) متن قابل استفاده در سند.',
+ 'در پایان وضعیت هر بخش را با یکی از برچسب‌های «مستند»، «اظهار کاربر»، «فرض»، «برآورد» یا «نیازمند بررسی» مشخص کن.'
+ ].join('\n\n');
+}
+function generateActiveModulePrompt(){
+ const m=ps4.activeModule||'idea',prompt=ps4ModulePrompt(m);
+ const panel=document.getElementById('outputPanel');panel.classList.remove('hidden');
+ document.getElementById('promptOutput').value=prompt;document.getElementById('outputStatus').textContent='پرامپت مستقل: '+PS4_MODULES[m].label;
+ document.getElementById('documentTypeSelect').value='final-dossier';changeDocumentType('final-dossier');
+ panel.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function generateSelectedModulesPrompt(){
+ const modules=ps4ActiveModules(),all=ps4CollectData();
+ const prompt=['نقش: مدیر دفتر مدیریت پروژه و ویراستار ارشد اسناد. یکپارچه‌سازی بین ماژول‌ها را انجام بده، اما مرز داده‌های مشترک و تخصصی را حفظ کن.',
+ 'هسته مشترک پروژه: '+JSON.stringify(all.idea,null,2),
+ ...modules.map(m=>'ماژول '+PS4_MODULES[m].label+':\n'+ps4ModulePrompt(m)),
+ 'کنترل یکپارچگی اجباری: ناسازگاری اهداف و خروجی‌ها، تعارض دامنه و زمان/بودجه، تعارض نقش‌ها، عدم تطابق ادعا با شواهد، KPI بدون خط مبنا/منبع، ریسک بدون مالک/پاسخ، وابستگی‌های حل‌نشده و شروط قراردادی مبهم را استخراج کن.',
+ 'هیچ خلأیی را با حدس پر نکن. گزارش نهایی شامل تصمیم‌های لازم، مالک هر اقدام و اولویت باشد.'].join('\n\n');
+ document.getElementById('outputPanel').classList.remove('hidden');document.getElementById('promptOutput').value=prompt;
+ document.getElementById('outputStatus').textContent='پرامپت ترکیبی برای '+modules.length+' ماژول';
+ document.getElementById('outputPanel').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function runProjectQA(){
+ const d=getAll(),issues=[],warnings=[],good=[];
+ const add=(arr,code,msg)=>arr.push({code,msg});
+ const required=[['عنوان پروژه','title'],['شرح ایده','idea'],['مسئله/نیاز','problem'],['مخاطب','audience'],['درخواست مشخص','ask']];
+ required.forEach(([label,key])=>d[key]?.trim()?good.push(label):add(issues,'MISSING_'+key,'اطلاعات پایه ناقص: '+label));
+ const pairs=[['هدف','generalObjective'],['راهکار','solution'],['محدوده داخل پروژه','inScope'],['روش اجرا','method'],['مدت','duration'],['منابع','resources']];
+ if(ps4.selected.feasibility)pairs.forEach(([l,k])=>d[k]?.trim()?good.push(l):add(warnings,'GAP_'+k,'برای امکان‌سنجی/طرح، '+l+' ثبت نشده است.'));
+ if(ps4.selected.proposal){['value','capability','audienceNeeds'].forEach(k=>d[k]?.trim()?good.push(k):add(warnings,'GAP_'+k,'بخش پروپوزال نیازمند تکمیل است: '+k));}
+ if(ps4.selected.contract){['contractPartyA','contractPartyB','contractScope','contractTerm'].forEach(k=>d[k]?.trim()?good.push(k):add(issues,'CONTRACT_'+k,'پیش‌نویس قرارداد بدون '+k+' کامل نیست.'));}
+ const risks=(structured.risks||[]).filter(structuredRowHasValue);
+ risks.forEach((r,i)=>{if(!r.owner)add(warnings,'RISK_OWNER_'+i,'برای ریسک شماره '+(i+1)+' مالک تعیین نشده است.');if(!r.response)add(warnings,'RISK_RESPONSE_'+i,'برای ریسک شماره '+(i+1)+' پاسخ کنترلی ثبت نشده است.');if(Number(r.probability)>0&&Number(r.impact)>0&&Number(r.probability)*Number(r.impact)>=15)add(issues,'HIGH_RISK_'+i,'ریسک با امتیاز بالا ('+(Number(r.probability)*Number(r.impact))+') نیازمند تصمیم و اقدام فوری است.');});
+ (structured.evidence||[]).filter(structuredRowHasValue).forEach((e,i)=>{const v=(e.verification||'').toLowerCase();if(!e.reference)add(warnings,'EVIDENCE_REF_'+i,'برای ادعای مدرک شماره '+(i+1)+' شناسه/پیوند منبع درج نشده است.');if(!v||/تأیید|verified|معتبر/.test(v)===false)add(warnings,'EVIDENCE_VERIFY_'+i,'وضعیت راستی‌آزمایی مدرک شماره '+(i+1)+' روشن یا تأییدشده نیست.');});
+ (structured.kpis||[]).filter(structuredRowHasValue).forEach((k,i)=>{if(!k.baseline||!k.target||!k.method||!k.source)add(warnings,'KPI_GAP_'+i,'شاخص شماره '+(i+1)+' باید خط مبنا، هدف، روش و منبع داده داشته باشد.');});
+ const budget=(structured.budget||[]).filter(structuredRowHasValue);
+ budget.forEach((b,i)=>{if(b.quantity&&b.unitCost&&!Number.isFinite(Number(b.quantity)*Number(b.unitCost)))add(issues,'BUDGET_INVALID_'+i,'مقادیر هزینه در ردیف '+(i+1)+' عددی معتبر نیستند.');});
+ if(d.duration&&/ماه|هفته|روز/.test(d.duration)===false)add(warnings,'DURATION_UNIT','مدت پروژه بهتر است همراه با واحد زمانی روشن ثبت شود.');
+ if(d.inScope&&d.outScope&&d.inScope.trim()===d.outScope.trim())add(issues,'SCOPE_CONFLICT','متن محدوده داخل و خارج پروژه یکسان است؛ احتمال تعارض دامنه وجود دارد.');
+ if(d.ask&&d.generalObjective&&d.ask.trim()===d.generalObjective.trim())add(warnings,'ASK_OBJECTIVE','درخواست نهایی با هدف کلی یکسان ثبت شده؛ تمایز «هدف» و «درخواست از مخاطب» را بررسی کنید.');
+ if(d.contractPrice&&!/\d/.test(d.contractPrice))add(warnings,'CONTRACT_PRICE','مبلغ قرارداد فاقد عدد یا روش محاسبه قابل تشخیص است؛ اگر توافق نشده، وضعیت را صریحاً نامشخص ثبت کنید.');
+ if(!budget.length&&ps4.selected.feasibility)add(warnings,'BUDGET_EMPTY','جدول بودجه هنوز ردیف قابل استفاده ندارد.');
+ const selected=ps4ActiveModules();
+ const statuses=selected.map(m=>({m,s:ps4.status[m]||'not_started'}));
+ const score=Math.round(100*good.length/Math.max(1,good.length+issues.length*2+warnings.length));
+ const root=document.getElementById('qaResults');
+ const escHtml=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ root.innerHTML='<div class="statusrow"><b>امتیاز پوشش فیلدهای بررسی‌شده: '+score+' از ۱۰۰</b> · '+issues.length+' مورد مهم · '+warnings.length+' هشدار · '+good.length+' مورد ثبت‌شده</div>'+
+ (issues.length?'<h4 class="qa-error">موارد مهم</h4><ul class="qa-list">'+issues.map(x=>'<li>'+escHtml(x.msg)+'</li>').join('')+'</ul>':'<p class="qa-ok">مورد بحرانی در کنترل‌های فعلی شناسایی نشد.</p>')+
+ (warnings.length?'<h4 class="qa-warn">خلأها و هشدارها</h4><ul class="qa-list">'+warnings.map(x=>'<li>'+escHtml(x.msg)+'</li>').join('')+'</ul>':'')+
+ '<h4>وضعیت ماژول‌ها</h4><ul class="qa-list">'+statuses.map(x=>'<li>'+PS4_MODULES[x.m].label+': '+(PS4_STATUS_LABEL[x.s]||x.s)+'</li>').join('')+'</ul>'+
+ '<p class="hint">این امتیاز، سنجه پوشش فیلدها و قواعد ساده است؛ امتیاز امکان‌سنجی، صحت ادعاها یا کیفیت علمی/حقوقی پروژه محسوب نمی‌شود.</p>';
+ return {issues,warnings,good,score};
+}
+function saveDocumentRevision(){
+ const area=document.getElementById('documentOutput'),type=document.getElementById('documentTypeSelect')?.value||'final-dossier';
+ const content=area?.value||'';if(!content.trim()){alert('متن سند خالی است؛ ابتدا متن را وارد کنید.');return}
+ const key='proposal-studio-doc-revisions-v1',all=JSON.parse(localStorage.getItem(key)||'{}');
+ const projectKey=state.projectId||get('title')||'unsaved-project';all[projectKey]=all[projectKey]||[];
+ all[projectKey].unshift({id:'doc-'+Date.now().toString(36),type,label:document.getElementById('documentTypeSelect')?.selectedOptions?.[0]?.textContent||type,createdAt:new Date().toISOString(),content});
+ localStorage.setItem(key,JSON.stringify(all));alert('نسخه سند در تاریخچه محلی ثبت شد.');showDocumentRevisions();
+}
+function showDocumentRevisions(){
+ const panel=document.getElementById('documentRevisionPanel'),root=document.getElementById('documentRevisionList');
+ const all=JSON.parse(localStorage.getItem('proposal-studio-doc-revisions-v1')||'{}'),key=state.projectId||get('title')||'unsaved-project';
+ const rows=(all[key]||[]).filter(x=>x.type===(document.getElementById('documentTypeSelect')?.value||'final-dossier'));
+ root.innerHTML='';panel.classList.remove('hidden');
+ if(!rows.length){root.textContent='برای این سند نسخه‌ای ثبت نشده است.';return}
+ rows.forEach(v=>{const row=document.createElement('div');row.className='revision-item';const info=document.createElement('span');info.textContent=v.label+' · '+new Date(v.createdAt).toLocaleString('fa-IR');const btn=document.createElement('button');btn.className='btn ghost';btn.textContent='بازیابی متن';btn.onclick=()=>{if(confirm('متن فعلی سند با نسخه انتخابی جایگزین شود؟')){document.getElementById('documentOutput').value=v.content;state.documentDrafts[v.type]=v.content;}};row.append(info,btn);root.appendChild(row)});
+}
+function ps4ExportMetadata(snapshot){snapshot.moduleSelection={...ps4.selected};snapshot.moduleStatus={...ps4.status};snapshot.moduleActive=ps4.activeModule;return snapshot}
+const ps4OldSnapshot=currentProjectSnapshot;
+currentProjectSnapshot=function(){const snap=ps4OldSnapshot();return ps4ExportMetadata(snap)};
+const ps4OldApply=applyProjectData;
+applyProjectData=function(data){ps4OldApply(data);if(data.moduleSelection&&typeof data.moduleSelection==='object')Object.keys(ps4.selected).forEach(k=>{if(k!=='idea'&&typeof data.moduleSelection[k]==='boolean')ps4.selected[k]=data.moduleSelection[k]});if(data.moduleStatus&&typeof data.moduleStatus==='object')ps4.status={...data.moduleStatus};if(PS4_MODULES[data.moduleActive])ps4.activeModule=data.moduleActive;ps4ApplyVisibility();};
+const ps4OldNormalize=normalizeProjectData;
+normalizeProjectData=function(data){
+ if(data&&data.schema==='proposal-studio-project'&&![1,2,3,4,5].includes(Number(data.schema_version||0)))throw new Error('نسخه فایل پشتیبان پشتیبانی نمی‌شود.');
+ let obj=ps4OldNormalize(data);
+ // Legacy field aliases from early exports.
+ const aliases={projectTitle:'title',projectIdea:'idea',problemStatement:'problem',targetAudience:'audience',request:'ask',projectDuration:'duration'};
+ Object.entries(aliases).forEach(([oldKey,newKey])=>{if(!obj[newKey]&&typeof obj[oldKey]==='string')obj[newKey]=obj[oldKey]});
+ if(obj.moduleSelection!==undefined&&(!obj.moduleSelection||typeof obj.moduleSelection!=='object'||Array.isArray(obj.moduleSelection)))throw new Error('ساختار انتخاب ماژول‌ها معتبر نیست.');
+ if(obj.moduleStatus!==undefined&&(!obj.moduleStatus||typeof obj.moduleStatus!=='object'||Array.isArray(obj.moduleStatus)))throw new Error('ساختار وضعیت ماژول‌ها معتبر نیست.');
+ return obj;
+};
+const ps4OldExport=exportData;
+exportData=function(){
+ const project=currentProjectSnapshot(),payload={schema:'proposal-studio-project',schema_version:5,app:'Proposal Studio',exported_at:new Date().toISOString(),project_title:project.title||'',project};
+ const base=(project.title||'proposal-studio-project').replace(/[\\/:*?"<>|]+/g,'-').replace(/\s+/g,'-').slice(0,60)||'proposal-studio-project';
+ downloadBlob(JSON.stringify(payload,null,2),base+'-backup.json','application/json;charset=utf-8');
+ alert('پشتیبان نسخه ۵ ذخیره شد؛ داده‌های فرم، جدول‌ها، انتخاب ماژول‌ها، وضعیت ماژول‌ها و پیش‌نویس اسناد در فایل قرار دارند.');
+};
+const ps4OldGo=go;
+go=function(i){ps4OldGo(i);ps4SetActiveModuleFromStep(state.step);const s=document.getElementById('moduleStatusSelect');if(s)s.value=ps4.status[ps4.activeModule]||'not_started';};
+next=function(){const active=ps4ActiveModules().map(ps4StageForModule).sort((a,b)=>a-b),idx=active.indexOf(state.step);if(idx>=0&&idx<active.length-1)ps4Go(active[idx+1]);else if(state.step!==5&&active.includes(5))ps4Go(5);else generatePrompt()};
+prev=function(){const active=ps4ActiveModules().map(ps4StageForModule).sort((a,b)=>a-b),idx=active.indexOf(state.step);if(idx>0)ps4Go(active[idx-1]);};
+document.addEventListener('change',e=>{
+ if(e.target.matches('[data-module]')){const m=e.target.dataset.module;if(m!=='idea'){ps4.selected[m]=e.target.checked;ps4ApplyVisibility();if(!ps4.selected[m]&&PS4_MODULES[m].steps.includes(state.step))ps4Go(0);}}
+ if(e.target.id==='moduleStatusSelect')ps4StatusChanged(e.target.value);
+});
+ps4ApplyVisibility();ps4SetActiveModuleFromStep(state.step);
+document.addEventListener('input',e=>{if(e.target.matches('[data-k]')){clearTimeout(window.__ps4qaTimer);window.__ps4qaTimer=setTimeout(()=>runProjectQA(),500)}});
 </script>
 </body></html>
