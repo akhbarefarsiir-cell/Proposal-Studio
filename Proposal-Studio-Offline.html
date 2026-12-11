@@ -57,6 +57,7 @@ body.quick-mode [data-level="advanced"]{display:none!important}
 /* Header */
 .top{
   position:relative;
+  z-index:60;
   isolation:isolate;
   background:var(--primary);
   color:var(--cream);
@@ -156,14 +157,17 @@ body.quick-mode [data-level="advanced"]{display:none!important}
 
 /* Tools dropdown menu inside header */
 .tools-menu{position:relative}
+.tools-menu[open]{z-index:90}
 .tools-menu summary{list-style:none}
 .tools-menu summary::-webkit-details-marker{display:none}
 .tools-dropdown{
   position:absolute;
   left:0;
   top:calc(100% + 8px);
-  z-index:80;
+  z-index:90;
   width:min(330px,90vw);
+  max-height:calc(100vh - 110px);
+  overflow-y:auto;
   background:var(--surface);
   color:var(--ink);
   border:1px solid var(--line-strong);
@@ -215,6 +219,7 @@ body.quick-mode [data-level="advanced"]{display:none!important}
   box-shadow:var(--shadow-sm);
 }
 .banner.recovery{background:var(--good-bg);border-right-color:var(--good);color:#144435}
+.banner.real-ribbon{background:var(--surface);border-right-color:var(--primary);color:var(--ink)}
 .banner-text{flex:1;min-width:220px}
 .banner-actions{display:flex;gap:8px;flex-wrap:wrap}
 
@@ -884,7 +889,7 @@ body.quick-mode [data-level="advanced"]{display:none!important}
             </select>
             <button type="button" class="btn sm secondary" style="width:auto" onclick="applySelectedTemplate()">اعمال</button>
           </div>
-          <button type="button" class="btn sm soft" onclick="loadDemoData();closeToolsMenu()">بارگذاری مجدد پروژه نمونه</button>
+          <button type="button" class="btn sm soft" onclick="returnToDemoMode();closeToolsMenu()">بازگشت به حالت نمونه فرضی</button>
 
           <div class="tools-group-label">پشتیبان‌گیری و انتقال (شامل تمام پیش‌نویس‌ها)</div>
           <button type="button" class="btn sm soft" id="exportJsonBtn" onclick="exportData();closeToolsMenu()">⬇ دانلود فایل پشتیبان JSON</button>
@@ -917,6 +922,12 @@ body.quick-mode [data-level="advanced"]{display:none!important}
     <div class="banner-actions">
       <button type="button" class="btn sm accent" onclick="clearProject()">شروع پروژه واقعی (خالی)</button>
       <button type="button" class="btn sm soft" onclick="markAsRealProject(true)">تبدیل همین متن به پروژه واقعی</button>
+    </div>
+  </div>
+  <div class="banner real-ribbon hidden" id="realRibbon" role="note">
+    <div class="banner-text"><strong>حالت پروژه واقعی:</strong> فرم روی حالت پروژه واقعی است و داده‌ها فقط در همین مرورگر ذخیره می‌شوند.</div>
+    <div class="banner-actions">
+      <button type="button" class="btn sm soft" id="returnToDemoBtn" onclick="returnToDemoMode()">بازگشت به حالت نمونه فرضی</button>
     </div>
   </div>
 </div>
@@ -1789,6 +1800,24 @@ function closeToolsMenu() {
   const m = $('#toolsMenu');
   if (m) m.removeAttribute('open');
 }
+function positionToolsMenu() {
+  const m = $('#toolsMenu');
+  const panel = m ? m.querySelector('.tools-dropdown') : null;
+  if (!m || !panel || !m.hasAttribute('open')) return;
+  panel.style.left = '';
+  panel.style.right = '';
+  const rect = panel.getBoundingClientRect();
+  if (rect.right > window.innerWidth - 12) {
+    panel.style.left = 'auto';
+    panel.style.right = '0';
+  } else if (rect.left < 12) {
+    panel.style.right = 'auto';
+    panel.style.left = '0';
+  }
+}
+const toolsMenuEl = $('#toolsMenu');
+if (toolsMenuEl) toolsMenuEl.addEventListener('toggle', positionToolsMenu);
+window.addEventListener('resize', positionToolsMenu);
 document.addEventListener('click', e => {
   const m = $('#toolsMenu');
   if (m && m.hasAttribute('open') && !m.contains(e.target)) m.removeAttribute('open');
@@ -2540,7 +2569,9 @@ function toggleAllIssues() {
 function updateStatusBadge() {
   const badge = $('#projectStatusBadge');
   const ribbon = $('#demoRibbon');
+  const realRibbon = $('#realRibbon');
   if (ribbon) ribbon.classList.toggle('hidden', !state.isDemo);
+  if (realRibbon) realRibbon.classList.toggle('hidden', state.isDemo);
   if (!badge) return;
   if (state.isDemo) {
     badge.className = 'mode-badge';
@@ -2560,6 +2591,12 @@ function markAsRealProject(notify = false) {
   updateStatusBadge();
   scheduleAutosave();
   if (notify) showToast('حالت نمونه غیرفعال شد؛ این فرم اکنون به‌عنوان پروژه واقعی تلقی می‌شود.', 'good');
+}
+
+function returnToDemoMode() {
+  if (loadDemoData('technical', false)) {
+    showToast('حالت نمونه فرضی دوباره بارگذاری شد.', 'good');
+  }
 }
 
 function renderLive() {
@@ -4019,7 +4056,7 @@ function exportAIHandoff() {
 
 /* ===== Demo loader (resets projectId, leaves QA checklist unchecked) ===== */
 function loadDemoData(template = 'technical', force = false) {
-  if (!force && anyFieldFilled() && !confirm('اطلاعات فعلی با داده‌های نمونه جایگزین می‌شود. ادامه می‌دهید؟')) return;
+  if (!force && anyFieldFilled() && !confirm('اطلاعات فعلی با داده‌های نمونه جایگزین می‌شود. ادامه می‌دهید؟')) return false;
   $('#specialFields').textContent = '';
   state.specialValues = {};
   state.projectId = null;
@@ -4055,6 +4092,7 @@ function loadDemoData(template = 'technical', force = false) {
   renderStructured();
   renderStageGates();
   go(0);
+  return true;
 }
 
 /* ===== Global form input listeners ===== */
