@@ -4292,7 +4292,7 @@ function ensureEditableHTML(source, baseName) {
 }
 function finalizeHTMLDocument(source) {
   const doc = new DOMParser().parseFromString(String(source), 'text/html');
-  doc.querySelectorAll('[data-ps-working-toolbar], .toolbar, .editor-toolbar, .edit-toolbar, [data-editor-ui], #resetEditBtn').forEach(el => el.remove());
+  doc.querySelectorAll('[data-ps-working-toolbar], .toolbar, .editor-toolbar, .edit-toolbar, .top-nav, .topbar, nav.top, .rail, [data-editor-ui], #resetEditBtn').forEach(el => el.remove());
   doc.querySelectorAll('button, input, textarea, select').forEach(el => el.remove());
   doc.querySelectorAll('script').forEach(el => el.remove());
   doc.querySelectorAll('*').forEach(el => {
