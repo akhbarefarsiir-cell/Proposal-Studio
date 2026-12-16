@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta name="application-version" content="3.3.0">
+<meta name="application-version" content="3.4.0">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="سامانه آفلاین تشخیص نیاز، طراحی ساختار، کنترل تناقض و تولید خروجی استاندارد برای شش مرحله ایده تا اجرای پروژه">
@@ -1989,7 +1989,7 @@ const DEMO_STRUCTURED = {
     { date: 'هفته ۱ (نمونه)', kind: 'تصمیم', summary: 'اجرای پروژه در قالب پایلوت محدود به دو واحد پیش از تعمیم سازمانی', impact: 'کاهش ریسک تغییر بدون افزایش بودجه', approver: 'کمیته راهبری', status: 'تصویب‌شده' }
   ]
 };
-const APP_VERSION = '3.3.0';
+const APP_VERSION = '3.4.0';
 const LIBRARY_KEY = 'proposal-studio-library-v1';
 const AUTOSAVE_KEY = 'proposal-studio-autosave-v1';
 const MODE_KEY = 'proposal-studio-ui-mode-v1';
@@ -2002,7 +2002,7 @@ const state = {
   documentDrafts: {},
   activeDocumentType: 'final-dossier',
   documentView: 'edit',
-  isDemo: true,
+  isDemo: false,
   isDirty: false,
   formMode: 'full',
   showAllIssues: false,
@@ -5548,6 +5548,31 @@ document.addEventListener('change', e => {
   }
 });
 
+/* ===== First-run workspace: intentionally blank, demo templates remain opt-in ===== */
+function initializeBlankProject() {
+  $('[data-k]').forEach(el => { el.value = ''; });
+  $('[data-q],[data-group]').forEach(el => { el.checked = false; });
+  $('#specialFields').textContent = '';
+  state.specialValues = {};
+  state.projectId = null;
+  state.documentDrafts = {};
+  state.activeDocumentType = 'final-dossier';
+  state.isDemo = false;
+  state.isDirty = false;
+  resetStageGates();
+  Object.keys(structured).forEach(key => { structured[key] = []; });
+  const draft = $('#documentOutput');
+  const selector = $('#documentTypeSelect');
+  if (draft) draft.value = '';
+  if (selector) selector.value = 'final-dossier';
+  ensureSpecial();
+  renderStructured();
+  persistStructured();
+  renderStageGates();
+  updateStatusBadge();
+  update();
+}
+
 /* ===== Boot ===== */
 (function init() {
   wireFormAccessibility();
@@ -5556,7 +5581,7 @@ document.addEventListener('change', e => {
     const savedMode = localStorage.getItem(MODE_KEY);
     if (savedMode === 'quick' || savedMode === 'full') setFormMode(savedMode, false);
   } catch (e) { /* ignore */ }
-  loadDemoData('technical', true);
+  initializeBlankProject();
   checkAutosaveOnBoot();
 })();
 </script>
